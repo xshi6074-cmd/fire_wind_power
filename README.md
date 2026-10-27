@@ -1,1 +1,36 @@
 # fire_wind_power
+
+风机冷启动与工业 AI 协作仓库。当前先建立六个方向的工作空间和协作规范，技术路线与各方向任务继续调研。
+
+## 开始使用
+
+先读本页及 [Protocol 入口](Protocol/README.md)，再读所涉及方向的 handoff.md。handoff 以外的细节按当前任务读取。
+
+| 方向 | 工作目录 | 当前交接 |
+| --- | --- | --- |
+| 风速预测 | [parts/wind_prediction/](parts/wind_prediction/) | [handoff.md](parts/wind_prediction/handoff.md) |
+| 尾流 | [parts/wake/](parts/wake/) | [handoff.md](parts/wake/handoff.md) |
+| 硬件配件问题 | [parts/hardware/](parts/hardware/) | [handoff.md](parts/hardware/handoff.md) |
+| 并网 | [parts/grid/](parts/grid/) | [handoff.md](parts/grid/handoff.md) |
+| 数据问题 | [parts/data_quality/](parts/data_quality/) | [handoff.md](parts/data_quality/handoff.md) |
+| 综合决策 | [parts/decision/](parts/decision/) | [handoff.md](parts/decision/handoff.md) |
+
+## 每个方向的文件
+
+| 位置 | 用途 |
+| --- | --- |
+| code/ | 当前维护源码、配置、执行与绘图入口；依赖随实际代码建立 |
+| results/ | 主图、主要汇总结果及其复现记录 |
+| docs/ | 当前设计、依据、流程图、阶段报告及有必要保留的历史结论 |
+| ideas/ | 尚未验证的想法；写明问题和依据，开始实施后链接到正式设计 |
+| handoff.md | 面向未参与者的摘要，以及当前状态、关键入口、阻塞与下一步 |
+
+数据、模型权重、全量预测、日志和全量图片放在仓库外。仓库保留必要的数据说明、外部位置、关键图表和复现入口，见 [数据与结果](Protocol/data-and-results.md)。
+
+跨方向接口见 [接口约定](docs/interfaces.md)。共享实现从真实复用中提取，出现需要时再建立 shared/。
+
+已有调研入口：[风机冷启动：业务切口与研究入口](https://app.notion.com/p/406aaacddef181dd8953e0a8b27b0593)。该页提供阅读入口，尚未形成已验证的技术路线。本仓库中的代码、运行结果和当前交接以 Git 中的版本为准；外部笔记引用其位置，避免两边维护同一份“当前结论”。
+
+## 当前状态
+
+初始化阶段：尚未迁入实验代码、数据或历史结果。各方向的实际状态以对应 handoff.md 为准。
