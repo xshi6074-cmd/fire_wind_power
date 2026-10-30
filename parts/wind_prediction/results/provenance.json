@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "method": "raw grid and station history, CNN/GRU/MLP, strong underprediction penalty 1",
+  "training_labels": "2022-01-02 through 2022-12-31",
+  "validation": "2023 exploratory, CNC station",
+  "forecast": "72 points at 20-minute intervals",
+  "main_prediction_output": "continuous, no below-3-knot publication cutoff",
+  "label_preprocessing": "historical labels below 3 knots set to zero; missing excluded by mask",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "selected_epochs": [
+    8,
+    8,
+    12
+  ],
+  "artifacts": "Raw data, full predictions, training weights and detailed logs are not included; supply independently when needed.",
+  "training_code_git_commit": "not recorded; repository code is a later reorganization"
+}

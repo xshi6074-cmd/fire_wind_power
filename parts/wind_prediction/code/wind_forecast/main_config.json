@@ -1,0 +1,17 @@
+{
+  "method": "raw_grid_history_cnn_gru_mlp",
+  "parameters": 79761,
+  "forecast_points": 72,
+  "station_history_hours": 48,
+  "strong_cutoff_ms": 8,
+  "strong_underprediction_weight": 1,
+  "dropout": 0.05,
+  "fusion": "mlp",
+  "train_label_range": ["2022-01-02", "2023-01-01"],
+  "validation": "2023 exploratory",
+  "target_low_wind_handling": "historical labels below 3 knots set to zero",
+  "prediction_publication_cutoff_knots": null,
+  "seeds": [0, 1, 2],
+  "selected_epochs": [8, 8, 12],
+  "model_selection": "original frozen runs; see external records"
+}
