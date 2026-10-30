@@ -6,7 +6,7 @@ from wind_forecast.grid import bracket, sample_physical
 from wind_forecast.losses import strong_bce, wind_loss
 from wind_forecast.metrics import score
 from wind_forecast.model import StrongWindHead, direct_vote, probabilities72
-from wind_forecast.training import vote_step
+from wind_forecast.training import fit_wind, vote_step
 
 
 class ContractTests(unittest.TestCase):
@@ -64,6 +64,19 @@ class ContractTests(unittest.TestCase):
         self.assertTrue(np.isfinite(value))
         self.assertTrue(any(not torch.equal(p, old) for p, old in zip(head.parameters(), before)))
         self.assertTrue(all(p.grad is None for mod in [c, a, provider] for p in mod.parameters()))
+
+    def test_wind_fit_uses_valid_points_and_restores_best_epoch(self):
+        class Model(torch.nn.Module):
+            def __init__(self):
+                super().__init__(); self.value = torch.nn.Parameter(torch.tensor(1.))
+            def predict_speed(self, batch, probability=None):
+                return self.value.expand_as(batch['y'])
+        model = Model(); opt = torch.optim.SGD(model.parameters(), lr=.1)
+        batch = {'y':torch.tensor([[2.,99.]]), 'mask':torch.tensor([[True,False]])}
+        result = fit_wind(model, [batch], [batch], opt, epochs=2, patience=2, clip=100)
+        self.assertEqual(result['best_epoch'], 2)
+        self.assertAlmostEqual(model.value.item(), 1.36, places=5)
+        self.assertEqual(len(result['history']), 2)
 
 
 if __name__ == '__main__':
