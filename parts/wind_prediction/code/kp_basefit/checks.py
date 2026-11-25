@@ -133,7 +133,7 @@ def check_hand_aggregation(cfg: dict) -> dict:
     rmse_a = float(np.sqrt((4 + 16 + 0) / 3))
     mae_a = (2 + 4 + 0) / 3
     rmse_b = float(np.sqrt((1 + 9) / 2))
-    mae_b = 1.5
+    mae_b = (1 + 3) / 2
     expected = {
         "A": {"n": 3, "rmse": rmse_a, "mae": mae_a, "nrmse": rmse_a / 2000.0},
         "B": {"n": 2, "rmse": rmse_b, "mae": mae_b, "nrmse": rmse_b / 1000.0},
