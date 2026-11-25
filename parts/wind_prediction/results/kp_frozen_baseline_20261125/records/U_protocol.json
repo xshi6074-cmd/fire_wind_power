@@ -1,0 +1,96 @@
+{
+  "cohort": "all_turbines_seasonal_v1",
+  "dates_utc": [
+    "2023-02-08",
+    "2023-05-08",
+    "2023-08-08",
+    "2023-11-08"
+  ],
+  "farms": [
+    "Kelmarsh",
+    "Penmanshiel"
+  ],
+  "turbines": {
+    "Kelmarsh": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "Penmanshiel": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "history_days": [
+    1,
+    2,
+    3,
+    7
+  ],
+  "models": [
+    "TimesFM-3.0",
+    "Timestral-209M",
+    "Timestral-123M",
+    "Chronos-2",
+    "Timestral-28M",
+    "Timestral-5M"
+  ],
+  "group": "U",
+  "targets": {
+    "wind_speed": "m/s",
+    "power_kw": "kW"
+  },
+  "issue_frequency": "hourly on the fixed dates",
+  "forecast_steps": 144,
+  "step_minutes": 10,
+  "fine_tuning": false,
+  "input_fill": "none externally; missing values go to native model mechanism",
+  "target_fill": "none",
+  "eligibility": "at least one observed input in every history window",
+  "timestamp_assumption": "raw stamp +10min as bin end; immediate bin-end availability, unconfirmed",
+  "common_WQL_quantiles": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "protocol_WQL_quantiles": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.95
+  ],
+  "WQL_note": "9-quantile intersection for fair model comparison; original 11-quantile WQL also reported where available; TimesFM11=N/A",
+  "postprocessing": "official inference defaults per model; no extra clipping, calibration or weight fitting",
+  "selection": "All 20 cleaned turbines; same February/May/August/November 8th dates as the previous seasonal cohort",
+  "limitation": "All turbines, four fixed calendar days only; not a full-year evaluation; no weather/static inputs",
+  "farm_aggregation": "Score each turbine first, then arithmetic mean of turbine metrics within each farm; farms reported separately",
+  "reuse": "WT01 seasonal predictions may be reused only after input, truth, model and settings checks"
+}

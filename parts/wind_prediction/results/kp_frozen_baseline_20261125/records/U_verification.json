@@ -1,0 +1,25 @@
+{
+  "models_complete": [
+    "TimesFM-3.0",
+    "Timestral-209M",
+    "Timestral-123M",
+    "Chronos-2",
+    "Timestral-28M",
+    "Timestral-5M"
+  ],
+  "models_pending": [],
+  "turbines": 20,
+  "metric_rows_per_turbine": 960,
+  "metric_rows_farm": 96,
+  "forecasts": 91584,
+  "prediction_rows": 13188096,
+  "scored_points": 13176000,
+  "common_input_exclusions_per_model": 24,
+  "source_labels_rechecked": true,
+  "origins_and_labels_paired": true,
+  "all_outputs_144_steps": true,
+  "all_point_scores_crosschecked_sklearn": true,
+  "all_weights_unchanged": true,
+  "farm_aggregation": "equal weight of per-turbine metric values; farms kept separate",
+  "timestamp_storage_unit": "ns explicitly; original timestamp semantics still unconfirmed"
+}

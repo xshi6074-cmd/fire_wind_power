@@ -1,0 +1,12 @@
+{
+  "formal_M_complete": true,
+  "checkpoints": 6,
+  "static_data_turbines": 20,
+  "formal_M_plus_S": "N/A under tested native constant encoding",
+  "reason": "Rated power, hub height and rotor diameter constants lost their value differences under per-variable centering; all tested output quantiles unchanged when any one was doubled.",
+  "condition_from_user_workbook": "模型原生支持时运行",
+  "machine_type_note": "Single binary code is retained by Timestral in these cases, but this is not complete numeric static conditioning.",
+  "scope": "Six checkpoints, two fixed cases each plus pinned implementation review; no claim about every possible encoding.",
+  "weights_unchanged": true,
+  "diagnostic_source": "static_information_check.json"
+}

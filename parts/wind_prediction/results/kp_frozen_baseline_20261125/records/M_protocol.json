@@ -1,0 +1,128 @@
+{
+  "cohort": "multivariate_seasonal_v1",
+  "dates_utc": [
+    "2023-02-08",
+    "2023-05-08",
+    "2023-08-08",
+    "2023-11-08"
+  ],
+  "farms": [
+    "Kelmarsh",
+    "Penmanshiel"
+  ],
+  "turbines": {
+    "Kelmarsh": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "Penmanshiel": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "history_days": [
+    1,
+    2,
+    3,
+    7
+  ],
+  "models": [
+    "TimesFM-3.0",
+    "Timestral-209M",
+    "Timestral-123M",
+    "Chronos-2",
+    "Timestral-28M",
+    "Timestral-5M"
+  ],
+  "group": "M",
+  "targets": {
+    "wind_speed": "m/s",
+    "power_kw": "kW"
+  },
+  "issue_frequency": "hourly on the fixed dates",
+  "forecast_steps": 144,
+  "step_minutes": 10,
+  "fine_tuning": false,
+  "input_fill": "none externally; missing values go to native model mechanism",
+  "target_fill": "none",
+  "eligibility": "at least one observed input in every history window",
+  "timestamp_assumption": "raw stamp +10min as bin end; immediate bin-end availability, unconfirmed",
+  "common_WQL_quantiles": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "protocol_WQL_quantiles": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.95
+  ],
+  "WQL_note": "9-quantile intersection for fair model comparison; original 11-quantile WQL also reported where available; TimesFM11=N/A",
+  "postprocessing": "official inference defaults per model; no extra clipping, calibration or weight fitting",
+  "selection": "All 20 cleaned turbines; same February/May/August/November 8th dates as the previous seasonal cohort",
+  "limitation": "Same 20 turbines and four test dates as U; not full-year. SCADA interval timing and GEFS 6h dissemination lag remain assumptions.",
+  "farm_aggregation": "Score each turbine first, then arithmetic mean of turbine metrics within each farm; farms reported separately",
+  "reuse": "Only U inputs/truth reused; all M predictions must be new",
+  "known_features": [
+    "gefs_u80_mean",
+    "gefs_v80_mean",
+    "gefs_t80_mean",
+    "gefs_p80_mean",
+    "gefs_speed80_mean",
+    "gefs_speed80_std",
+    "gefs_speed80_p10",
+    "gefs_speed80_p50",
+    "gefs_speed80_p90",
+    "gefs_dir_sin",
+    "gefs_dir_cos"
+  ],
+  "past_wind_features": [
+    "direction_sin",
+    "direction_cos",
+    "ambient_temperature"
+  ],
+  "past_power_features": [
+    "wind_speed",
+    "direction_sin",
+    "direction_cos",
+    "ambient_temperature"
+  ],
+  "direction_encoding": "sin/cos of meteorological direction; GEFS direction from member-mean u/v",
+  "gefs_interpolation": "Linear within batch for each member u/v/T/P, then derive speed and statistics",
+  "gefs_history": "Latest available initialization at each historical timestamp (causal archive series)",
+  "gefs_future": "One latest available initialization at origin, fixed across all 144 future steps",
+  "gefs_assumed_available_hours": 6,
+  "gefs_pressure_temperature_height_m": 80,
+  "gefs_spread_ddof": 0,
+  "M_plus_S": "Separate constant-channel encoded control through native covariate APIs; no dedicated pretrained static encoder is claimed"
+}

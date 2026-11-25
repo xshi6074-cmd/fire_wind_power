@@ -34,4 +34,4 @@
 
 ## 当前状态
 
-初始化阶段：尚未迁入实验代码、数据或历史结果。各方向的实际状态以对应 handoff.md 为准。
+风速预测方向已整理[CNC站研究结果](parts/wind_prediction/results/README.md)，并新增[Kelmarsh／Penmanshiel冻结模型评测](parts/wind_prediction/results/kp_frozen_baseline_20261125/README.md)：六模型、U/M输入对照、四张主图与结果表。后者仅覆盖四个测试日；两项任务的站点、单位和评测条件不同。其余方向以对应 handoff.md 为准。

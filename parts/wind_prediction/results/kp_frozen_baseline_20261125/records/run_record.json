@@ -1,0 +1,934 @@
+{
+  "run_id": "kp_frozen_U_M_four_dates_20261125",
+  "status": "已运行及核验的阶段结果；时间可用性假设待确认",
+  "base_repository_commit": "0f1ea30f7afddc8d01e885a0a79743f89cc9f87b",
+  "original_run_code_commit": null,
+  "code_note": "原运行未登记Git提交；本次保存导出时源码快照和文件指纹，未在干净环境重跑。",
+  "scope": {
+    "farms": {
+      "Kelmarsh": 6,
+      "Penmanshiel": 14
+    },
+    "dates_utc": [
+      "2023-02-08",
+      "2023-05-08",
+      "2023-08-08",
+      "2023-11-08"
+    ],
+    "history_days": [
+      1,
+      2,
+      3,
+      7
+    ],
+    "origin_interval_hours": 1,
+    "forecast_steps": 144,
+    "step_minutes": 10,
+    "forecasts_per_model_per_group": 15264,
+    "full_year": false,
+    "fine_tuning": false,
+    "figure_history_days": 7,
+    "figure_origin_utc": "2023-02-08T00:00:00Z",
+    "figure_turbine": "WT02 in each farm"
+  },
+  "data": {
+    "SCADA": {
+      "16807551": [
+        {
+          "file": "Kelmarsh_SCADA_2023_5961.zip",
+          "record": "16807551",
+          "url": "https://zenodo.org/records/16807551/files/Kelmarsh_SCADA_2023_5961.zip?download=1",
+          "downloaded_utc": "2026-11-24T09:39:26.433528+00:00",
+          "bytes": 716099870,
+          "source_checksum": "md5:685d9589347d1866f6f2cfe45b9af4f4",
+          "sha256": "3321f24015551546dfecc6686fa462571c8d3e717ed135b14aa73fcea494afb7"
+        },
+        {
+          "file": "Kelmarsh_WT_dataSignalMapping.csv",
+          "record": "16807551",
+          "url": "https://zenodo.org/api/records/16807551/files/Kelmarsh_WT_dataSignalMapping.csv/content",
+          "downloaded_utc": "2026-11-24T09:26:25.098952+00:00",
+          "bytes": 3150,
+          "source_checksum": "md5:ca8fe399ab15ae7111d3214c632efd36",
+          "sha256": "2dad8552ba4d45d59b9a778c68025b8c3614179d48dfb938c3af07c90ebd06af"
+        },
+        {
+          "file": "Kelmarsh_WT_static.csv",
+          "record": "16807551",
+          "url": "https://zenodo.org/api/records/16807551/files/Kelmarsh_WT_static.csv/content",
+          "downloaded_utc": "2026-11-24T09:25:34.024949+00:00",
+          "bytes": 807,
+          "source_checksum": "md5:af3a038f0f7fddfc1608ad0bfc8cf5ba",
+          "sha256": "a249919471580244d41a547e407ef371d45f2d5347a59bc23cf3c980f607ee93"
+        }
+      ],
+      "16807304": [
+        {
+          "file": "Penmanshiel_SCADA_2023_02_WT_01-10_5981.zip",
+          "record": "16807304",
+          "url": "https://zenodo.org/records/16807304/files/Penmanshiel_SCADA_2023_02_WT_01-10_5981.zip?download=1",
+          "downloaded_utc": "2026-11-24T09:32:28.783157+00:00",
+          "bytes": 63977489,
+          "source_checksum": "md5:05ac6e90b516fa30db05dfe6361099a7",
+          "sha256": "8068087be360e624da3fbdb2dfd2f17112534b81adc3895d2498d550a3c83ee9"
+        },
+        {
+          "file": "Penmanshiel_SCADA_2023_03_WT_01-10_5982.zip",
+          "record": "16807304",
+          "url": "https://zenodo.org/records/16807304/files/Penmanshiel_SCADA_2023_03_WT_01-10_5982.zip?download=1",
+          "downloaded_utc": "2026-11-24T09:35:25.481085+00:00",
+          "bytes": 68784330,
+          "source_checksum": "md5:6fae49a3603dd2a503126e5e518eaf55",
+          "sha256": "1e29fe042c9f759aead844a6249aba5f085b425b68819c34ed84f9684e8adeb4"
+        },
+        {
+          "file": "Penmanshiel_SCADA_2023_Q2_WT_01-10_5977.zip",
+          "record": "16807304",
+          "url": "https://zenodo.org/records/16807304/files/Penmanshiel_SCADA_2023_Q2_WT_01-10_5977.zip?download=1",
+          "downloaded_utc": "2026-11-24T09:30:25.120779+00:00",
+          "bytes": 205040452,
+          "source_checksum": "md5:7ed1d095183469e399054695b8c4fb5e",
+          "sha256": "32856aef64815064ca44624f83d548cffa31b36024a3ff31eb4153726c0fb2f3"
+        },
+        {
+          "file": "Penmanshiel_SCADA_2023_Q3 Q4_WT_01-10_5973.zip",
+          "record": "16807304",
+          "url": "https://zenodo.org/records/16807304/files/Penmanshiel_SCADA_2023_Q3%20Q4_WT_01-10_5973.zip?download=1",
+          "downloaded_utc": "2026-11-24T09:42:07.933498+00:00",
+          "bytes": 452196453,
+          "source_checksum": "md5:f201240d4072dd4a5a8492725eb49787",
+          "sha256": "4277f8791fae1070c8f0a57e9a61f4dc17c4c25384d5976cf09b7fc936889d6f"
+        },
+        {
+          "file": "Penmanshiel_SCADA_2023_WT_11-15_5964.zip",
+          "record": "16807304",
+          "url": "https://zenodo.org/records/16807304/files/Penmanshiel_SCADA_2023_WT_11-15_5964.zip?download=1",
+          "downloaded_utc": "2026-11-24T09:38:23.585828+00:00",
+          "bytes": 633272988,
+          "source_checksum": "md5:813ad4635cf50b9d96b253ee53175086",
+          "sha256": "a59df330d85357da1ec1a6450c1f12c8a4e62c2f7527ba4da8bc6fcac783ffe6"
+        },
+        {
+          "file": "Penmanshiel_WT_static.csv",
+          "record": "16807304",
+          "url": "https://zenodo.org/api/records/16807304/files/Penmanshiel_WT_static.csv/content",
+          "downloaded_utc": "2026-11-24T09:25:35.559429+00:00",
+          "bytes": 2029,
+          "source_checksum": "md5:c4cd4191234c1a67a391fe5d2978256b",
+          "sha256": "2a742dfd5c8486bf54c1afb647bd803954f4c56aea31635e5aa93828f56ebd7b"
+        }
+      ]
+    },
+    "weather": {
+      "collection": "https://stac.dynamical.org/noaa-gefs-forecast-35-day/collection.json",
+      "asset": "https://dynamical-noaa-gefs.s3.us-west-2.amazonaws.com/noaa-gefs-forecast-35-day/v0.2.0.icechunk",
+      "snapshot": "B5SD986ZJZWTP1ZESYJG",
+      "downloaded_utc": "2026-11-25T08:41:22.270941+00:00",
+      "grid": {
+        "Kelmarsh": {
+          "farm_centroid_lat": 52.40146083333334,
+          "farm_centroid_lon": -0.943105,
+          "latitude": 52.5,
+          "longitude": -1.0
+        },
+        "Penmanshiel": {
+          "farm_centroid_lat": 55.90367642857142,
+          "farm_centroid_lon": -2.2919617857142858,
+          "latitude": 56.0,
+          "longitude": -2.25
+        }
+      },
+      "variables": {
+        "wind_u_80m": {
+          "long_name": "80 metre U wind component",
+          "short_name": "80u",
+          "standard_name": "eastward_wind",
+          "units": "m s-1",
+          "step_type": "instant"
+        },
+        "wind_v_80m": {
+          "long_name": "80 metre V wind component",
+          "short_name": "80v",
+          "standard_name": "northward_wind",
+          "units": "m s-1",
+          "step_type": "instant"
+        },
+        "temperature_80m": {
+          "long_name": "80 metre temperature",
+          "short_name": "80t",
+          "standard_name": "air_temperature",
+          "units": "degree_Celsius",
+          "step_type": "instant"
+        },
+        "pressure_80m": {
+          "long_name": "80 metre pressure",
+          "short_name": "80sp",
+          "standard_name": "air_pressure",
+          "units": "Pa",
+          "step_type": "instant"
+        }
+      },
+      "dimensions": {
+        "init_time": 2247,
+        "ensemble_member": 31,
+        "lead_time": 181,
+        "latitude": 721,
+        "longitude": 1440
+      },
+      "availability_lag_hours": 6,
+      "availability_note": "Protocol assumption, not measured historical dissemination latency",
+      "lead_hours_kept": [
+        0,
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30,
+        33,
+        36,
+        39,
+        42,
+        45,
+        48,
+        51,
+        54,
+        57,
+        60,
+        63,
+        66,
+        69,
+        72
+      ],
+      "ensemble_members": 31
+    },
+    "clean_file_fingerprints": [
+      {
+        "farm": "Kelmarsh",
+        "turbine": 1,
+        "path": "data/clean/Kelmarsh/WT01_2023.parquet",
+        "sha256": "d9c24814ba0617afbdf760d2484e435284570faa237adf98308cb73032adc790"
+      },
+      {
+        "farm": "Kelmarsh",
+        "turbine": 2,
+        "path": "data/clean/Kelmarsh/WT02_2023.parquet",
+        "sha256": "89fc007cb022c1c3b3a80e5c95483938c8e4c1f6a882decc348913baf6947b94"
+      },
+      {
+        "farm": "Kelmarsh",
+        "turbine": 3,
+        "path": "data/clean/Kelmarsh/WT03_2023.parquet",
+        "sha256": "1a8de42c075d0509a0fd45d23934a5d71308734f6aee825a86d0e53101c7bdec"
+      },
+      {
+        "farm": "Kelmarsh",
+        "turbine": 4,
+        "path": "data/clean/Kelmarsh/WT04_2023.parquet",
+        "sha256": "eef34297d914637a5315c1185c5b64b1a3983683a198de946047cd4bd94b071f"
+      },
+      {
+        "farm": "Kelmarsh",
+        "turbine": 5,
+        "path": "data/clean/Kelmarsh/WT05_2023.parquet",
+        "sha256": "65ddbb0a0a985f16196323bac66451bafc498fa1a1f061d76e6cbb0d960a1964"
+      },
+      {
+        "farm": "Kelmarsh",
+        "turbine": 6,
+        "path": "data/clean/Kelmarsh/WT06_2023.parquet",
+        "sha256": "fab59927b7b216be29dd80acc5cf231a67dae003dc88ad7e211ae17ded590894"
+      },
+      {
+        "farm": "Penmanshiel",
+        "turbine": 1,
+        "path": "data/clean/Penmanshiel/WT01_2023.parquet",
+        "sha256": "a1940ebb1ef31df9ce3b2f8b5564769ce6562d17f0a86ed9e4c0fe855d8f57a5"
+      },
+      {
+        "farm": "Penmanshiel",
+        "turbine": 2,
+        "path": "data/clean/Penmanshiel/WT02_2023.parquet",
+        "sha256": "48d999c3bae8f741839e1d434d8177017aef5e8fdd52339428a1d5d8f4ebddf8"
+      },
+      {
+        "farm": "Penmanshiel",
+        "turbine": 4,
+        "path": "data/clean/Penmanshiel/WT04_2023.parquet",
+        "sha256": "28e66d8f7e6f9c2ac3f2df1bc5bc7ccc52082fd913ddcc2cbb797458477fe197"
+      },
+      {
+        "farm": "Penmanshiel",
+        "turbine": 5,
+        "path": "data/clean/Penmanshiel/WT05_2023.parquet",
+        "sha256": "58b6ed4e994deb434e71528604d8c762023b683a3392134c77d5ae613ed1036b"
+      },
+      {
+        "farm": "Penmanshiel",
+        "turbine": 6,
+        "path": "data/clean/Penmanshiel/WT06_2023.parquet",
+        "sha256": "646af1e8c981dfa3eeef265959da509cc1a93cde114d8c3b831f50df0a415d62"
+      },
+      {
+        "farm": "Penmanshiel",
+        "turbine": 7,
+        "path": "data/clean/Penmanshiel/WT07_2023.parquet",
+        "sha256": "4f31fbce6c5ea343a2de1dfc39d843d790f7e0e33e1b24a04d4cc33087843f50"
+      },
+      {
+        "farm": "Penmanshiel",
+        "turbine": 8,
+        "path": "data/clean/Penmanshiel/WT08_2023.parquet",
+        "sha256": "8f724b09df5c2b0139c6585ee14eb8c09926be557b22214c38335f7a747cebfe"
+      },
+      {
+        "farm": "Penmanshiel",
+        "turbine": 9,
+        "path": "data/clean/Penmanshiel/WT09_2023.parquet",
+        "sha256": "46dc2248af393fc339cceec509c65c7d9600f7d747df133229bd2cce472e81cc"
+      },
+      {
+        "farm": "Penmanshiel",
+        "turbine": 10,
+        "path": "data/clean/Penmanshiel/WT10_2023.parquet",
+        "sha256": "abc29b15e7ff3d7357f6ec3f4933134af4957125012f2eb1bef4f67756b1b2e8"
+      },
+      {
+        "farm": "Penmanshiel",
+        "turbine": 11,
+        "path": "data/clean/Penmanshiel/WT11_2023.parquet",
+        "sha256": "7f233676a4d40fcc8d980ae1d26a9d1eb3aa807a8160bcc079c4bdb490f39a43"
+      },
+      {
+        "farm": "Penmanshiel",
+        "turbine": 12,
+        "path": "data/clean/Penmanshiel/WT12_2023.parquet",
+        "sha256": "e2b178d0663e774b1da03df8062edb1e0ef6d7b7ea544da54fc9fcae976427d3"
+      },
+      {
+        "farm": "Penmanshiel",
+        "turbine": 13,
+        "path": "data/clean/Penmanshiel/WT13_2023.parquet",
+        "sha256": "1662c0f673acff8904f010254f57bc282785564e5c78211dc7860c4c319509c3"
+      },
+      {
+        "farm": "Penmanshiel",
+        "turbine": 14,
+        "path": "data/clean/Penmanshiel/WT14_2023.parquet",
+        "sha256": "5d21aa9a84d7b4a88cd6f6c540f6c909d9a41d6f3e2e63a3788432c9e9c8ad78"
+      },
+      {
+        "farm": "Penmanshiel",
+        "turbine": 15,
+        "path": "data/clean/Penmanshiel/WT15_2023.parquet",
+        "sha256": "1c6981605f623a35c75c22fb44f783bb76cab6e56b6e00f3d0142432dd1afdde"
+      }
+    ],
+    "U_input_manifest_sha256": "a4ed759749222bc9ddae44a510526b42ed5aa0a970b2fa5737b6afa4c6c13ee2",
+    "M_input_manifest_sha256": "a9553af7b9f178aa3170cbb26f923cc9f29567f8dcf4401a2384ade959d8070b"
+  },
+  "upstream_source_versions": [
+    {
+      "repository": "google-research/timesfm",
+      "commit": "918df02c9d366b2145bc5876135fa2131d3ed2a6",
+      "url": "https://codeload.github.com/google-research/timesfm/zip/918df02c9d366b2145bc5876135fa2131d3ed2a6",
+      "archive_sha256": "41d498a5e71b34ee95362c466da2af1dff0a80ed6b79da6c0a8c4e3890bd70aa"
+    },
+    {
+      "repository": "mistralai/timestral",
+      "commit": "a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+      "url": "https://codeload.github.com/mistralai/timestral/zip/a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff",
+      "archive_sha256": "c5a9ebaa267cced88c00195c2b89f70e6b7f803aa549ab21f4565f069c6ca4b6"
+    }
+  ],
+  "models": [
+    {
+      "name": "TimesFM-3.0",
+      "source": {
+        "repository": "google/timesfm-3.0-pytorch",
+        "revision": "43046b85ec22d584a13f8098c2ed39c889e129c2",
+        "downloaded_utc": "2026-11-24T16:57:49.481810+00:00",
+        "files": [
+          {
+            "file": "LICENSE",
+            "bytes": 7270,
+            "sha256": "3e36db7240d23adb6ac6d7d931892dcc5706a14a7d31581f08c35d2f25736dfd",
+            "hub_lfs_sha256": null
+          },
+          {
+            "file": "README.md",
+            "bytes": 1436,
+            "sha256": "eb66e35dd67cc44dc711b18bc2b833d8f0fcd48892b7341042a5b4a36fc37228",
+            "hub_lfs_sha256": null
+          },
+          {
+            "file": "config.json",
+            "bytes": 1273,
+            "sha256": "ff17bbc07b792c5a904cca265b8468579d736a4fe84981da25eb871b0a125bc6",
+            "hub_lfs_sha256": null
+          },
+          {
+            "file": "model.safetensors",
+            "bytes": 1322898824,
+            "sha256": "a7592b0a8432baee54483254e5647856911ce69e09d09a9bb65904b2d98f17da",
+            "hub_lfs_sha256": "a7592b0a8432baee54483254e5647856911ce69e09d09a9bb65904b2d98f17da"
+          }
+        ]
+      },
+      "runtime": {
+        "U": {
+          "name": "TimesFM-3.0",
+          "parameters": 330710976,
+          "device": "cuda",
+          "batch_size": 16,
+          "torch": "2.14.1+cu130",
+          "python": "3.12.14",
+          "levels": [
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9
+          ],
+          "official_inference_options": {
+            "use_symmetric_averaging": true,
+            "make_positive": true,
+            "sort_quantiles": true,
+            "use_znorm": false,
+            "padding_mode": "none"
+          },
+          "parameter_sha256_before": "b20ef55e020503c3fd059d624e06eb0bb0cf38108124eae4ad7f7f233fb7bf67",
+          "parameter_sha256_after": "b20ef55e020503c3fd059d624e06eb0bb0cf38108124eae4ad7f7f233fb7bf67",
+          "devices_used": [
+            "cpu",
+            "cuda"
+          ]
+        },
+        "M": {
+          "model": "TimesFM-3.0",
+          "device": "cuda",
+          "parameters": 330710976,
+          "levels": [
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9
+          ],
+          "parameter_sha256_before": "b20ef55e020503c3fd059d624e06eb0bb0cf38108124eae4ad7f7f233fb7bf67",
+          "parameter_sha256_after": "b20ef55e020503c3fd059d624e06eb0bb0cf38108124eae4ad7f7f233fb7bf67",
+          "batch_size": 32,
+          "groups_completed": 160,
+          "forecasts": 15264,
+          "filtered_scope": false
+        }
+      }
+    },
+    {
+      "name": "Timestral-209M",
+      "source": {
+        "repository": "mistralai/Timestral-209M",
+        "revision": "9874d252ab0aae16f7f7c999f98f98d6ad7d8365",
+        "downloaded_utc": "2026-11-24T16:50:31.154474+00:00",
+        "files": [
+          {
+            "file": "LICENSE",
+            "bytes": 1695,
+            "sha256": "648194727930df730890e9f9affdbcc5c930d406d6829559b25ca3d5a973fc8c",
+            "hub_lfs_sha256": null
+          },
+          {
+            "file": "README.md",
+            "bytes": 6711,
+            "sha256": "f85a2083f1bbb039b3fde4dfd0426ef5af3c1d9ee4cfb4afc3be742336ba64d5",
+            "hub_lfs_sha256": null
+          },
+          {
+            "file": "config.json",
+            "bytes": 1130,
+            "sha256": "1764139bb6d37ee5ff543f470495c086cfa6c373f7134fc61c7e3d844538bfd8",
+            "hub_lfs_sha256": null
+          },
+          {
+            "file": "model.safetensors",
+            "bytes": 837271648,
+            "sha256": "1456effb9927e3daa8c7234f10497e3424233869245a9c72b8ecebaf7ad2b7fa",
+            "hub_lfs_sha256": "1456effb9927e3daa8c7234f10497e3424233869245a9c72b8ecebaf7ad2b7fa"
+          }
+        ]
+      },
+      "runtime": {
+        "U": {
+          "name": "Timestral-209M",
+          "parameters": 209312256,
+          "device": "cuda",
+          "batch_size": 16,
+          "torch": "2.14.1+cu130",
+          "python": "3.12.14",
+          "levels": [
+            0.05,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            0.95
+          ],
+          "official_inference_options": {
+            "symmetric_averaging": true,
+            "clip_nonnegative": true,
+            "quantile_real_cap_k": 10000.0
+          },
+          "parameter_sha256_before": "c6eeed0202d62d3a81068504ac424c0b5f4a18c7562e2d24bbe1f482953472b5",
+          "parameter_sha256_after": "c6eeed0202d62d3a81068504ac424c0b5f4a18c7562e2d24bbe1f482953472b5",
+          "devices_used": [
+            "cpu",
+            "cuda"
+          ]
+        },
+        "M": {
+          "model": "Timestral-209M",
+          "device": "cuda",
+          "parameters": 209312256,
+          "levels": [
+            0.05,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            0.95
+          ],
+          "parameter_sha256_before": "c6eeed0202d62d3a81068504ac424c0b5f4a18c7562e2d24bbe1f482953472b5",
+          "parameter_sha256_after": "c6eeed0202d62d3a81068504ac424c0b5f4a18c7562e2d24bbe1f482953472b5",
+          "batch_size": 8,
+          "groups_completed": 160,
+          "forecasts": 15264,
+          "prediction_devices": {
+            "cuda": 160
+          },
+          "batch_sizes_used": [
+            8,
+            32
+          ],
+          "filtered_scope": false,
+          "numerics": "FP32 weights and IEEE FP32 arithmetic; TF32 disabled"
+        }
+      }
+    },
+    {
+      "name": "Timestral-123M",
+      "source": {
+        "repository": "mistralai/Timestral-123M",
+        "revision": "5a147287addda85f6acd8da3fb8858fe9af7e8f7",
+        "downloaded_utc": "2026-11-24T16:45:13.331620+00:00",
+        "files": [
+          {
+            "file": "LICENSE",
+            "bytes": 1695,
+            "sha256": "648194727930df730890e9f9affdbcc5c930d406d6829559b25ca3d5a973fc8c",
+            "hub_lfs_sha256": null
+          },
+          {
+            "file": "README.md",
+            "bytes": 4556,
+            "sha256": "3e7a53b77535239ea4e023e783fa0dbbbf0a1c75f112d57811873dae1460b71d",
+            "hub_lfs_sha256": null
+          },
+          {
+            "file": "config.json",
+            "bytes": 1074,
+            "sha256": "7bb4c042fb2d2ed6469b6758ba380dfeda3ab32df47690a87aec1527bdae79bf",
+            "hub_lfs_sha256": null
+          },
+          {
+            "file": "model.safetensors",
+            "bytes": 490445904,
+            "sha256": "599fafa73cadbbc800b5a346ca900fa741ee3e5fd22e3b4a4430e151e74f4bc2",
+            "hub_lfs_sha256": "599fafa73cadbbc800b5a346ca900fa741ee3e5fd22e3b4a4430e151e74f4bc2"
+          }
+        ]
+      },
+      "runtime": {
+        "U": {
+          "name": "Timestral-123M",
+          "parameters": 122606720,
+          "device": "cpu",
+          "batch_size": 16,
+          "torch": "2.14.1+cpu",
+          "python": "3.12.14",
+          "levels": [
+            0.05,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            0.95
+          ],
+          "official_inference_options": {
+            "symmetric_averaging": true,
+            "clip_nonnegative": true,
+            "quantile_real_cap_k": 10000.0
+          },
+          "parameter_sha256_before": "beb31065ab9db73dc42def57a8442f532fb1e00bbcc443ca8cb1043d3d06d670",
+          "parameter_sha256_after": "beb31065ab9db73dc42def57a8442f532fb1e00bbcc443ca8cb1043d3d06d670"
+        },
+        "M": {
+          "model": "Timestral-123M",
+          "device": "cuda",
+          "parameters": 122606720,
+          "levels": [
+            0.05,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            0.95
+          ],
+          "parameter_sha256_before": "beb31065ab9db73dc42def57a8442f532fb1e00bbcc443ca8cb1043d3d06d670",
+          "parameter_sha256_after": "beb31065ab9db73dc42def57a8442f532fb1e00bbcc443ca8cb1043d3d06d670",
+          "batch_size": 8,
+          "groups_completed": 160,
+          "forecasts": 15264,
+          "prediction_devices": {
+            "cuda": 160
+          },
+          "batch_sizes_used": [
+            8
+          ],
+          "filtered_scope": false,
+          "numerics": "FP32 weights and IEEE FP32 arithmetic; TF32 disabled"
+        }
+      }
+    },
+    {
+      "name": "Chronos-2",
+      "source": {
+        "repository": "amazon/chronos-2",
+        "revision": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+        "cached_etag": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42"
+      },
+      "runtime": {
+        "U": {
+          "name": "Chronos-2",
+          "parameters": 119477664,
+          "device": "cpu",
+          "batch_size": 16,
+          "torch": "2.14.1+cpu",
+          "python": "3.12.14",
+          "levels": [
+            0.05,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            0.95
+          ],
+          "official_inference_options": {
+            "cross_learning": false,
+            "batch_size": 16
+          },
+          "parameter_sha256_before": "a862ae6ef5cc2fe4c31f8e1d4ab7b293a72895bc2c68f1676d7d476f6c278b33",
+          "parameter_sha256_after": "a862ae6ef5cc2fe4c31f8e1d4ab7b293a72895bc2c68f1676d7d476f6c278b33"
+        },
+        "M": {
+          "model": "Chronos-2",
+          "device": "cuda",
+          "parameters": 119477664,
+          "levels": [
+            0.05,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            0.95
+          ],
+          "parameter_sha256_before": "a862ae6ef5cc2fe4c31f8e1d4ab7b293a72895bc2c68f1676d7d476f6c278b33",
+          "parameter_sha256_after": "a862ae6ef5cc2fe4c31f8e1d4ab7b293a72895bc2c68f1676d7d476f6c278b33",
+          "batch_size": 32,
+          "groups_completed": 160,
+          "forecasts": 15264,
+          "filtered_scope": false
+        }
+      }
+    },
+    {
+      "name": "Timestral-28M",
+      "source": {
+        "repository": "mistralai/Timestral-28M",
+        "revision": "49b26409ac87b5935539a5d8ffe7f397b720db47",
+        "downloaded_utc": "2026-11-24T16:36:53.108850+00:00",
+        "files": [
+          {
+            "file": "LICENSE",
+            "bytes": 1695,
+            "sha256": "648194727930df730890e9f9affdbcc5c930d406d6829559b25ca3d5a973fc8c",
+            "hub_lfs_sha256": null
+          },
+          {
+            "file": "README.md",
+            "bytes": 4552,
+            "sha256": "4e4fbb532f45c07c8537a8fe25cb666084435f70caf13ea45f20f9161d7894d7",
+            "hub_lfs_sha256": null
+          },
+          {
+            "file": "config.json",
+            "bytes": 961,
+            "sha256": "0cdf44b8ea981191de53078e0a5ecbbd437046bd939a546d5dbe17868f71281f",
+            "hub_lfs_sha256": null
+          },
+          {
+            "file": "model.safetensors",
+            "bytes": 111296464,
+            "sha256": "dfc83c6220937ce5fc6687b35a4df94cd25e28a2cfe6fb92a23dad6301b2015d",
+            "hub_lfs_sha256": "dfc83c6220937ce5fc6687b35a4df94cd25e28a2cfe6fb92a23dad6301b2015d"
+          }
+        ]
+      },
+      "runtime": {
+        "U": {
+          "name": "Timestral-28M",
+          "parameters": 27821184,
+          "device": "cpu",
+          "batch_size": 16,
+          "torch": "2.14.1+cpu",
+          "python": "3.12.14",
+          "levels": [
+            0.05,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            0.95
+          ],
+          "official_inference_options": {
+            "symmetric_averaging": true,
+            "clip_nonnegative": true,
+            "quantile_real_cap_k": 10000.0
+          },
+          "parameter_sha256_before": "1f3a187070000889e197607010a67ff1c30dcc522302fe05799e7042d74d30bc",
+          "parameter_sha256_after": "1f3a187070000889e197607010a67ff1c30dcc522302fe05799e7042d74d30bc"
+        },
+        "M": {
+          "model": "Timestral-28M",
+          "device": "cuda",
+          "parameters": 27821184,
+          "levels": [
+            0.05,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            0.95
+          ],
+          "parameter_sha256_before": "1f3a187070000889e197607010a67ff1c30dcc522302fe05799e7042d74d30bc",
+          "parameter_sha256_after": "1f3a187070000889e197607010a67ff1c30dcc522302fe05799e7042d74d30bc",
+          "batch_size": 32,
+          "groups_completed": 160,
+          "forecasts": 15264,
+          "prediction_devices": {
+            "cuda": 160
+          },
+          "batch_sizes_used": [
+            32
+          ],
+          "filtered_scope": false,
+          "numerics": "FP32 weights and IEEE FP32 arithmetic; TF32 disabled"
+        }
+      }
+    },
+    {
+      "name": "Timestral-5M",
+      "source": {
+        "repository": "mistralai/Timestral-5M",
+        "revision": "bdd20cfc15a3fea0e4cb5ccef37f8d3ca7aa335f",
+        "downloaded_utc": "2026-11-24T16:35:31.922983+00:00",
+        "files": [
+          {
+            "file": "LICENSE",
+            "bytes": 1695,
+            "sha256": "648194727930df730890e9f9affdbcc5c930d406d6829559b25ca3d5a973fc8c",
+            "hub_lfs_sha256": null
+          },
+          {
+            "file": "README.md",
+            "bytes": 4546,
+            "sha256": "295a9aa5a97eb8fe93935ab8e3736ee762fffaf869dcc41de6fcc98c77829f12",
+            "hub_lfs_sha256": null
+          },
+          {
+            "file": "config.json",
+            "bytes": 904,
+            "sha256": "b5f27f61513f8fd1a3aa996f3720d3679cb40bce5bcb08eb3dc320ce726e7c2f",
+            "hub_lfs_sha256": null
+          },
+          {
+            "file": "model.safetensors",
+            "bytes": 20843960,
+            "sha256": "7ace108c4987e7f2a99a75a445240019d1d31c2117139d1bd05ffdfd25aca738",
+            "hub_lfs_sha256": "7ace108c4987e7f2a99a75a445240019d1d31c2117139d1bd05ffdfd25aca738"
+          }
+        ]
+      },
+      "runtime": {
+        "U": {
+          "name": "Timestral-5M",
+          "parameters": 5208960,
+          "device": "cpu",
+          "batch_size": 16,
+          "torch": "2.14.1+cpu",
+          "python": "3.12.14",
+          "levels": [
+            0.05,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            0.95
+          ],
+          "official_inference_options": {
+            "symmetric_averaging": true,
+            "clip_nonnegative": true,
+            "quantile_real_cap_k": 10000.0
+          },
+          "parameter_sha256_before": "d0bf6f4075b8cb491f3b0b4b572b20d1041af4c8750ad706605ae363617490cb",
+          "parameter_sha256_after": "d0bf6f4075b8cb491f3b0b4b572b20d1041af4c8750ad706605ae363617490cb"
+        },
+        "M": {
+          "model": "Timestral-5M",
+          "device": "cpu",
+          "parameters": 5208960,
+          "levels": [
+            0.05,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            0.95
+          ],
+          "parameter_sha256_before": "d0bf6f4075b8cb491f3b0b4b572b20d1041af4c8750ad706605ae363617490cb",
+          "parameter_sha256_after": "d0bf6f4075b8cb491f3b0b4b572b20d1041af4c8750ad706605ae363617490cb",
+          "batch_size": 16,
+          "groups_completed": 160,
+          "forecasts": 15264,
+          "filtered_scope": false
+        }
+      }
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "CPU_dependencies": "../../../code/kp_frozen_baseline/requirements.lock.txt",
+    "GPU_torch": "2.14.1+cu130",
+    "GPU": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "precision": "IEEE FP32, TF32 disabled",
+    "weather_dependencies": {
+      "icechunk": "2.3.1",
+      "numpy": "2.5.5",
+      "xarray": "2026.9.0",
+      "zarr": "3.4.2"
+    },
+    "seed": 42
+  },
+  "commands": {
+    "U_inputs": "python src/run_farm_benchmark.py --prepare",
+    "U_CPU": "python src/run_farm_benchmark.py --model MODEL",
+    "U_GPU": "python src/run_gpu_benchmark.py --model MODEL",
+    "M_inputs": [
+      "python src/acquire_gefs.py",
+      "python src/prepare_multivariate.py",
+      "python src/verify_multivariate.py"
+    ],
+    "M_inference": "python src/run_multivariate.py --model MODEL --batch-size BATCH",
+    "scoring": [
+      "python src/score_farm_benchmark.py",
+      "python src/score_multivariate.py"
+    ],
+    "plotting": "python src/export_four_figures.py",
+    "note": "入口记录，非一键从零复现清单；需要外部数据、模型、第三方源码及原先WT01协议/缓存。BATCH以各模型runtime记录为准，5M的M档为CPU。"
+  },
+  "checks": {
+    "paired_truth_and_origins": true,
+    "weights_unchanged": true,
+    "independent_MAE_RMSE": true,
+    "all_160_U_M_input_groups_rechecked": true,
+    "weather_causal_under_assumed_6h_lag": true,
+    "four_figures_visually_reviewed": true,
+    "two_workbooks_visually_reviewed": true,
+    "xlsx_492_values_and_48_formulas_verified": true
+  },
+  "external_artifacts": {
+    "shared_download": null,
+    "location": "产出者本地research/cold_start_power/baseline/；未建立团队共享下载地址",
+    "needed": [
+      "data/raw",
+      "data/clean",
+      "data/weather/gefs",
+      "models",
+      "third_party",
+      "outputs/all_turbines_seasonal_v1",
+      "outputs/multivariate_seasonal_v1"
+    ],
+    "access": "接手时向产出者获取，或从公开来源重建；访问凭据不随仓库提交。"
+  }
+}

@@ -70,3 +70,7 @@
 *.key
 .DS_Store
 Thumbs.db
+
+# Four selected K/P main figures and farm-level metric summaries
+!parts/wind_prediction/results/kp_frozen_baseline_20261125/figures/*.png
+!parts/wind_prediction/results/kp_frozen_baseline_20261125/tables/*.csv

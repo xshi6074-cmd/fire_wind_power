@@ -1,0 +1,28 @@
+{
+  "models_complete": [
+    "TimesFM-3.0",
+    "Timestral-209M",
+    "Timestral-123M",
+    "Chronos-2",
+    "Timestral-28M",
+    "Timestral-5M"
+  ],
+  "models_pending": [],
+  "forecasts_per_model": {
+    "TimesFM-3.0": 15264,
+    "Timestral-209M": 15264,
+    "Timestral-123M": 15264,
+    "Chronos-2": 15264,
+    "Timestral-28M": 15264,
+    "Timestral-5M": 15264
+  },
+  "forecast_rows": 13188096,
+  "turbine_metric_rows": 960,
+  "farm_metric_rows": 96,
+  "truth_and_origins_exactly_paired_with_U": true,
+  "weights_unchanged": true,
+  "scores_independently_checked_sklearn": true,
+  "fixed_available_future_weather_batches": true,
+  "static_parameters": "20-turbine static data complete; tested native constant numeric encoding failed information retention, complete M+S N/A. See static_support_assessment.json.",
+  "scope": "All 20 turbines, same four fixed dates, 1/2/3/7 days; not full year"
+}
