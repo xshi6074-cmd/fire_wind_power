@@ -21,8 +21,9 @@ from prepare_multivariate import OUT, OLD, sha, write_json
 
 
 class MultivariateAdapter:
-    def __init__(self, name, batch_size, device):
+    def __init__(self, name, batch_size, device, allow_negative_target=False):
         self.name, self.batch_size = name, batch_size
+        self.allow_negative_target = allow_negative_target
         if name == 'TimesFM-3.0':
             from timesfm3 import TimesFM3Forecaster
             self.forecaster = TimesFM3Forecaster.from_pretrained(str(ROOT / 'models/timesfm-3.0-pytorch'),
@@ -52,13 +53,13 @@ class MultivariateAdapter:
                 result = np.stack([x.squeeze(0).cpu().numpy() for x in outputs])
             elif self.name.startswith('Timestral'):
                 outputs = self.forecaster.forecast(target, prediction_length=144, past_covariates=past,
-                              known_covariates=known, symmetric_averaging=True, clip_nonnegative=True)
+                              known_covariates=known, symmetric_averaging=True, clip_nonnegative=not self.allow_negative_target)
                 indices = [outputs.quantile_levels.index(q) for q in self.levels]
                 result = outputs.quantiles[:, 0, :, indices].cpu().numpy()
             else:
                 outputs = list(self.forecaster.predict_batch(list(target), horizon=144,
                           past_only_covariates=list(past), past_future_covariates=list(known),
-                          return_quantiles=True, use_symmetric_averaging=True, make_positive=True,
+                          return_quantiles=True, use_symmetric_averaging=True, make_positive=not self.allow_negative_target,
                           sort_quantiles=True, use_znorm=False, padding_mode='none'))
                 result = np.stack([x.quantiles for x in outputs])
         assert result.shape == (len(target), 144, len(self.levels)), result.shape

@@ -74,3 +74,7 @@ Thumbs.db
 # Four selected K/P main figures and farm-level metric summaries
 !parts/wind_prediction/results/kp_frozen_baseline_20261125/figures/*.png
 !parts/wind_prediction/results/kp_frozen_baseline_20261125/tables/*.csv
+
+# Selected physics main figures and farm-level summaries only
+!parts/wind_prediction/results/kp_physics_20261126/figures/*.png
+!parts/wind_prediction/results/kp_physics_20261126/tables/*.csv

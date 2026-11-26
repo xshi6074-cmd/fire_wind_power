@@ -1,0 +1,23 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "packages_observed_at_archive": {
+    "torch": "2.14.1+cu130",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1",
+    "chronos-forecasting": "2.3.2",
+    "windpowerlib": "0.2.2",
+    "requests": "2.34.2"
+  },
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU, 8151MiB",
+  "numerics": "Model IEEE FP32; TF32 disabled; residual add-back in float64",
+  "seed": 42,
+  "threads": 4,
+  "vendor_sources": [
+    "timestral-a534bdbd",
+    "timesfm-918df02c"
+  ],
+  "note": "Frozen model/checkpoint provenance inherited from the preceding U/M run record; this is not a new clean-environment reproduction."
+}

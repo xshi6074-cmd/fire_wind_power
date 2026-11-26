@@ -1,0 +1,170 @@
+{
+  "cohort": "physical_residual_seasonal_v1",
+  "dates_utc": [
+    "2023-02-08",
+    "2023-05-08",
+    "2023-08-08",
+    "2023-11-08"
+  ],
+  "farms": [
+    "Kelmarsh",
+    "Penmanshiel"
+  ],
+  "turbines": {
+    "Kelmarsh": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "Penmanshiel": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "history_days": [
+    1,
+    2,
+    3,
+    7
+  ],
+  "models": [
+    "TimesFM-3.0",
+    "Timestral-209M",
+    "Timestral-123M",
+    "Chronos-2",
+    "Timestral-28M",
+    "Timestral-5M"
+  ],
+  "group": "M+physical_residual",
+  "targets": {
+    "power_kw": "kW"
+  },
+  "issue_frequency": "hourly on the fixed dates",
+  "forecast_steps": 144,
+  "step_minutes": 10,
+  "fine_tuning": false,
+  "input_fill": "none externally; missing values go to native model mechanism",
+  "target_fill": "none",
+  "eligibility": "at least one observed input in every history window",
+  "timestamp_assumption": "raw stamp +10min as bin end; immediate bin-end availability, unconfirmed",
+  "common_WQL_quantiles": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "protocol_WQL_quantiles": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.95
+  ],
+  "WQL_note": "9-quantile intersection for fair model comparison; original 11-quantile WQL also reported where available; TimesFM11=N/A",
+  "postprocessing": "Disable native nonnegative target clipping; add Pref in float64 to signed residual quantiles. No final power clipping, calibration or training.",
+  "selection": "All 20 cleaned turbines; same February/May/August/November 8th dates as the previous seasonal cohort",
+  "limitation": "Same four fixed dates only. Fixed wind shear/density assumptions, generic manufacturer curves, no wake or operating-state model. Raw static numerical values are not guaranteed to survive model normalization. Residual representation and signed-output flags differ from direct prediction; not a fine-tuned model.",
+  "farm_aggregation": "Score each turbine first, then arithmetic mean of turbine metrics within each farm; farms reported separately",
+  "reuse": "Same direct-group past/known covariates, origins, actual power labels and physical reference. Original power history kept for audit only, not an extra native input channel.",
+  "known_features": [
+    "gefs_u80_mean",
+    "gefs_v80_mean",
+    "gefs_t80_mean",
+    "gefs_p80_mean",
+    "gefs_speed80_mean",
+    "gefs_speed80_std",
+    "gefs_speed80_p10",
+    "gefs_speed80_p50",
+    "gefs_speed80_p90",
+    "gefs_dir_sin",
+    "gefs_dir_cos",
+    "physical_reference_power_kw"
+  ],
+  "past_wind_features": [
+    "direction_sin",
+    "direction_cos",
+    "ambient_temperature"
+  ],
+  "past_power_features": [
+    "wind_speed",
+    "direction_sin",
+    "direction_cos",
+    "ambient_temperature"
+  ],
+  "direction_encoding": "sin/cos of meteorological direction; GEFS direction from member-mean u/v",
+  "gefs_interpolation": "Linear within batch for each member u/v/T/P, then derive speed and statistics",
+  "gefs_history": "Latest available initialization at each historical timestamp (causal archive series)",
+  "gefs_future": "One latest available initialization at origin, fixed across all 144 future steps",
+  "gefs_assumed_available_hours": 6,
+  "gefs_pressure_temperature_height_m": 80,
+  "gefs_spread_ddof": 0,
+  "M_plus_S": "Physics-derived partial static conditioning; not a dedicated full static input interface",
+  "physics": {
+    "windpowerlib_version": "0.2.2",
+    "weather_height_m": 80,
+    "wind_height_model": "Hellman power law",
+    "shear_exponent": 0.14285714285714285,
+    "shear_note": "Fixed assumption; not measured or fitted to target SCADA",
+    "temperature_model": "linear_gradient: -0.0065 K/m",
+    "density_model": "ideal_gas; Rs=287.058; pressure gradient -12.5 Pa/m",
+    "density_correction": "windpowerlib.power_curve, exponent 1/3 below7.5m/s, linear to2/3 at12.5m/s",
+    "weather_aggregation": "Use existing M GEFS ensemble-mean speed, temperature, pressure; curve(mean weather), not mean(member power)",
+    "power_unit": "kW",
+    "cut_out": "Physical hub wind >= model cut-out gives zero; no hysteresis",
+    "curve_extension": "Rated plateau at100m/s prevents density correction from moving the operational cut-out; physical cut-out mask applied explicitly",
+    "curve_site_status": "Generic unrestricted manufacturer curves; not a certified curve for either site in2023",
+    "static_usage": {
+      "model": "Select manufacturer curve",
+      "hub_height_m": "Wind/temperature/pressure height conversion",
+      "rated_power_kw": "Reference-power scale and cap; absolute scale may still be removed by backbone normalization",
+      "rotor_diameter_m": "Not independently used; rotor design implicit in selected manufacturer curve",
+      "latitude_longitude": "No new coordinate input; reuse existing M fixed weather grid"
+    },
+    "excluded_effects": [
+      "wake losses",
+      "curtailment",
+      "availability",
+      "icing",
+      "learned SCADA curve calibration"
+    ],
+    "complete_M_plus_S": false,
+    "residual_prediction": true,
+    "final_output_adds_reference": true
+  },
+  "physics_curve_sha256": "9c016afc96ac05a4250768b8fc96082a570e97ede703cca89157c694ccc21a01",
+  "source_M_protocol_sha256": "b1c88b891949f2392de9ee7ecc937611ea52a9199c7d0f488e3255de3fb379cc",
+  "experiment": "Replace target history by actual power minus historical Pref; retain identical weather and Pref; add future Pref to every residual quantile.",
+  "complete_M_plus_S": false,
+  "model_target": "power_residual_kw = actual_power_kw - physical_reference_power_kw",
+  "reported_target": "actual_power_kw",
+  "residual_prediction": true,
+  "final_output_adds_reference": true,
+  "source_direct_protocol_sha256": "085d3658ef35655848849a3adb8949a35df18ca6375c853b3467200a9cbe2f30",
+  "historical_residual": "Historical Pref from causal archived forecast available at each historical timestamp; no future observed weather or power."
+}

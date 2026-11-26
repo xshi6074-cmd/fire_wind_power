@@ -1,0 +1,32 @@
+{
+  "model": "Chronos-2",
+  "group": "M+physical_reference",
+  "groups_completed": 80,
+  "forecasts": 7680,
+  "levels": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.95
+  ],
+  "parameters": 119477664,
+  "parameter_sha256_before": "a862ae6ef5cc2fe4c31f8e1d4ab7b293a72895bc2c68f1676d7d476f6c278b33",
+  "parameter_sha256_after": "a862ae6ef5cc2fe4c31f8e1d4ab7b293a72895bc2c68f1676d7d476f6c278b33",
+  "single_vs_batch_max_abs": 0.000701904296875,
+  "protocol_sha256": "085d3658ef35655848849a3adb8949a35df18ca6375c853b3467200a9cbe2f30",
+  "input_manifest_sha256": "a813df15e4ca5b46d4bef3263a2992d4e8e2c3b74b5d49cd7414716e27b00169",
+  "batch_size": 16,
+  "device": "cuda",
+  "numerics": "IEEE FP32, TF32 disabled",
+  "fine_tuning": false,
+  "residual_prediction": false,
+  "final_output_adds_reference": false,
+  "seconds": 344.125
+}

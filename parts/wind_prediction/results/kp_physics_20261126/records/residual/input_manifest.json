@@ -1,0 +1,3847 @@
+{
+  "groups": [
+    {
+      "key": "Kelmarsh_WT01_power_kw_1d",
+      "farm": "Kelmarsh",
+      "turbine": 1,
+      "target": "power_kw",
+      "history_days": 1,
+      "origins": 96,
+      "input_file": "Kelmarsh_WT01_power_kw_1d.npz",
+      "input_sha256": "3d7b46feb92b164b7b7685cb197ae967c055585840838db8d94b382ab5b5aa62",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Kelmarsh_WT01_power_kw_1d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "af31f20920fb098fe5a8f2efe6b4cdf107e8d53138611ddb9a9326fa231cdb27",
+      "physical_static": {
+        "hub_height_m": 78.5,
+        "rated_power_kw": 2050.0,
+        "model": "MM92"
+      },
+      "direct_input_sha256": "7589237a8d8ca7ca1ac8184c9c81e1cd27d9ec7c4bbd34e9fffb5c45941225cd",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Kelmarsh_WT01_power_kw_2d",
+      "farm": "Kelmarsh",
+      "turbine": 1,
+      "target": "power_kw",
+      "history_days": 2,
+      "origins": 96,
+      "input_file": "Kelmarsh_WT01_power_kw_2d.npz",
+      "input_sha256": "aaa1af60df5cdb9b710e8d92ad2832b8ea3ee9b9bc9c8e3831650623086f911a",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Kelmarsh_WT01_power_kw_2d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "221346476554327392c5b81b8384887617a4733f50e8fb3ca20a15be10485c40",
+      "physical_static": {
+        "hub_height_m": 78.5,
+        "rated_power_kw": 2050.0,
+        "model": "MM92"
+      },
+      "direct_input_sha256": "0d49a12824a6eb39284ef2e110e22fb0c0eb3336b16a84df9c8aec29d4fffe16",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Kelmarsh_WT01_power_kw_3d",
+      "farm": "Kelmarsh",
+      "turbine": 1,
+      "target": "power_kw",
+      "history_days": 3,
+      "origins": 96,
+      "input_file": "Kelmarsh_WT01_power_kw_3d.npz",
+      "input_sha256": "61748604492f7d257bdd826d1e7371407a2844ee8a52868eae31894f9fa7205d",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Kelmarsh_WT01_power_kw_3d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "27743b04165e7c6cd06ec8e679cce6627d982b213fb1e8d58b6ad963afd1d6bd",
+      "physical_static": {
+        "hub_height_m": 78.5,
+        "rated_power_kw": 2050.0,
+        "model": "MM92"
+      },
+      "direct_input_sha256": "26de96c1dc4c0dd3d4147369785e7c3256cb891bd14ca5610e5f3ccc2b1215f0",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Kelmarsh_WT01_power_kw_7d",
+      "farm": "Kelmarsh",
+      "turbine": 1,
+      "target": "power_kw",
+      "history_days": 7,
+      "origins": 96,
+      "input_file": "Kelmarsh_WT01_power_kw_7d.npz",
+      "input_sha256": "17cfc8dfae6035c3bc8d851dcffbe4410db1e23cfe416623451cbe2a0c4af17f",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Kelmarsh_WT01_power_kw_7d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "72ccf0e5eb88daab7b315bae333784d78f799431e9d0806e59d199f2b06c69f2",
+      "physical_static": {
+        "hub_height_m": 78.5,
+        "rated_power_kw": 2050.0,
+        "model": "MM92"
+      },
+      "direct_input_sha256": "310de640c539a67d1ee5f769680e43dfe8d9e8c8e623db8866a0dd090631a1ab",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Kelmarsh_WT02_power_kw_1d",
+      "farm": "Kelmarsh",
+      "turbine": 2,
+      "target": "power_kw",
+      "history_days": 1,
+      "origins": 96,
+      "input_file": "Kelmarsh_WT02_power_kw_1d.npz",
+      "input_sha256": "2be445811c0250abda6d7ad5a2fa6bcc6d280c534c3462a60a8ccb82da4e45c5",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Kelmarsh_WT02_power_kw_1d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "68b40ea009f002caf8de9e8e88b73e9d19743d34fd7a577703c835d29a262132",
+      "physical_static": {
+        "hub_height_m": 78.5,
+        "rated_power_kw": 2050.0,
+        "model": "MM92"
+      },
+      "direct_input_sha256": "a29ff6130d4db84b29fb5f3ef25256206050a24eaf1f7e95f422db5f485b38f9",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Kelmarsh_WT02_power_kw_2d",
+      "farm": "Kelmarsh",
+      "turbine": 2,
+      "target": "power_kw",
+      "history_days": 2,
+      "origins": 96,
+      "input_file": "Kelmarsh_WT02_power_kw_2d.npz",
+      "input_sha256": "f8fb3a0c596710dddde0caa7adc32c26235faf1d1b12692552c7ec3a063ea1ba",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Kelmarsh_WT02_power_kw_2d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "46d9629bdbba2dbff281cb02fbe220b15d52252c5b5e41af30e00b9973722cc0",
+      "physical_static": {
+        "hub_height_m": 78.5,
+        "rated_power_kw": 2050.0,
+        "model": "MM92"
+      },
+      "direct_input_sha256": "07b8cec9457f18b0925085b2d0b18adc56f30b9747a04ba2511f8e8b89996d79",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Kelmarsh_WT02_power_kw_3d",
+      "farm": "Kelmarsh",
+      "turbine": 2,
+      "target": "power_kw",
+      "history_days": 3,
+      "origins": 96,
+      "input_file": "Kelmarsh_WT02_power_kw_3d.npz",
+      "input_sha256": "1a7983eb975a8b5ed31159bb069277522a709d3212f83b074b4eeaead8a4be2b",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Kelmarsh_WT02_power_kw_3d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "551b95076999472d4eeb63ce3b1e9a16b726f741dd39ae8dc5199739af342cdb",
+      "physical_static": {
+        "hub_height_m": 78.5,
+        "rated_power_kw": 2050.0,
+        "model": "MM92"
+      },
+      "direct_input_sha256": "305cb8dd8f752de109c0d7b68cbbb922a64c2f4536256d8237e8b0d267fabeeb",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Kelmarsh_WT02_power_kw_7d",
+      "farm": "Kelmarsh",
+      "turbine": 2,
+      "target": "power_kw",
+      "history_days": 7,
+      "origins": 96,
+      "input_file": "Kelmarsh_WT02_power_kw_7d.npz",
+      "input_sha256": "14b043fe0d82eab317170eeb6fad13d6d2663942f02dc63a0c5dfb4be16f46fa",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Kelmarsh_WT02_power_kw_7d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "c07dc9125ac56f6b22d0ab302adff7e7389f2ac43bd02229bfc401b12464f55f",
+      "physical_static": {
+        "hub_height_m": 78.5,
+        "rated_power_kw": 2050.0,
+        "model": "MM92"
+      },
+      "direct_input_sha256": "4bc4a150fff45e3808cb817614e11e0a27d1db3651953331f10d905f1fec99e6",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Kelmarsh_WT03_power_kw_1d",
+      "farm": "Kelmarsh",
+      "turbine": 3,
+      "target": "power_kw",
+      "history_days": 1,
+      "origins": 96,
+      "input_file": "Kelmarsh_WT03_power_kw_1d.npz",
+      "input_sha256": "57c2d96aa6bdafad38aab72c7da7405c0c37cadf298b274df384fff8aa9f1fb9",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Kelmarsh_WT03_power_kw_1d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "6d66c8ef08796e2d084c70f9f57ba6907664d08e05a3dd3c75337a12ffdb3f59",
+      "physical_static": {
+        "hub_height_m": 68.5,
+        "rated_power_kw": 2050.0,
+        "model": "MM92"
+      },
+      "direct_input_sha256": "2f62d15f73123b5f5afa0e79f3bcd5cb03e8902cf8892037894411daa36f2e6e",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Kelmarsh_WT03_power_kw_2d",
+      "farm": "Kelmarsh",
+      "turbine": 3,
+      "target": "power_kw",
+      "history_days": 2,
+      "origins": 96,
+      "input_file": "Kelmarsh_WT03_power_kw_2d.npz",
+      "input_sha256": "8fa5fc710252325339c1034dc5bf77f9665ccc473d1ae5e0fa6f4e3412c6be27",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Kelmarsh_WT03_power_kw_2d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "d52ef16260e4c6ede23717ec8d89ec94fc7c3835b57ef0e21fd72ec7d63fb5fb",
+      "physical_static": {
+        "hub_height_m": 68.5,
+        "rated_power_kw": 2050.0,
+        "model": "MM92"
+      },
+      "direct_input_sha256": "b3d67db93afa275ccb25ec64bc60309086644cc595d0e47022d02e95ed28a339",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Kelmarsh_WT03_power_kw_3d",
+      "farm": "Kelmarsh",
+      "turbine": 3,
+      "target": "power_kw",
+      "history_days": 3,
+      "origins": 96,
+      "input_file": "Kelmarsh_WT03_power_kw_3d.npz",
+      "input_sha256": "0bf4edb0916b626f5007e7b74a65fedf5540e0ad59961d1fb75ad83a70841ab3",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Kelmarsh_WT03_power_kw_3d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "e09fb3b703d2223e64a574719c64aa4574e5bb4839da1e255004e4441d054000",
+      "physical_static": {
+        "hub_height_m": 68.5,
+        "rated_power_kw": 2050.0,
+        "model": "MM92"
+      },
+      "direct_input_sha256": "97fd586037a860a4c788f83ca3cc7343f2b3740560d1a5b875ac9e33c4272990",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Kelmarsh_WT03_power_kw_7d",
+      "farm": "Kelmarsh",
+      "turbine": 3,
+      "target": "power_kw",
+      "history_days": 7,
+      "origins": 96,
+      "input_file": "Kelmarsh_WT03_power_kw_7d.npz",
+      "input_sha256": "e6b255c13736b820051a5608548d9e725db3879ccb65419da4fb1a6cc5c266ca",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Kelmarsh_WT03_power_kw_7d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "82a3d1dfc252861b9663765eeb062ccd3f2c14a33848f95ab7c987c02f0e6b62",
+      "physical_static": {
+        "hub_height_m": 68.5,
+        "rated_power_kw": 2050.0,
+        "model": "MM92"
+      },
+      "direct_input_sha256": "ea18fe0f98d3da233ff8b606affb68eb4d883d218395a209ea09611eb67d5377",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Kelmarsh_WT04_power_kw_1d",
+      "farm": "Kelmarsh",
+      "turbine": 4,
+      "target": "power_kw",
+      "history_days": 1,
+      "origins": 96,
+      "input_file": "Kelmarsh_WT04_power_kw_1d.npz",
+      "input_sha256": "4b79bb7da327e77fb26e6ab19dc24fbbdba7e1f50b12c7d5343d96dd5f9a6d7c",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Kelmarsh_WT04_power_kw_1d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "5c9098e82fa6d1f22dd17749a1b04ecc1fafc6edea0a53ca26b3ac4d92291777",
+      "physical_static": {
+        "hub_height_m": 78.5,
+        "rated_power_kw": 2050.0,
+        "model": "MM92"
+      },
+      "direct_input_sha256": "efdcbdbc4a5c9ba8db1130d6925944531faae71b1ba04f4e5e77e4b42f576740",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Kelmarsh_WT04_power_kw_2d",
+      "farm": "Kelmarsh",
+      "turbine": 4,
+      "target": "power_kw",
+      "history_days": 2,
+      "origins": 96,
+      "input_file": "Kelmarsh_WT04_power_kw_2d.npz",
+      "input_sha256": "2cab090c943422279228878d157b6ac3ad9dfcccc7fff0782a1cbca01a9af03b",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Kelmarsh_WT04_power_kw_2d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "9f2108b953a0452c49cb9d1d6005288139c740aec540e59081015e918440d362",
+      "physical_static": {
+        "hub_height_m": 78.5,
+        "rated_power_kw": 2050.0,
+        "model": "MM92"
+      },
+      "direct_input_sha256": "34010efa12d981e2c4b8ab081c9ebc7e458e16822538cb8a3e347cc5f223ea93",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Kelmarsh_WT04_power_kw_3d",
+      "farm": "Kelmarsh",
+      "turbine": 4,
+      "target": "power_kw",
+      "history_days": 3,
+      "origins": 96,
+      "input_file": "Kelmarsh_WT04_power_kw_3d.npz",
+      "input_sha256": "aa2fd08d9918b80c53f7c9e569c2f4425cecd15d396cedf96cabc59f790f8508",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Kelmarsh_WT04_power_kw_3d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "18d5e4607b32084de33ab3c76b6cb95d10ca8e3eadd5bc8aaff10eb9008e5859",
+      "physical_static": {
+        "hub_height_m": 78.5,
+        "rated_power_kw": 2050.0,
+        "model": "MM92"
+      },
+      "direct_input_sha256": "e1a95809af040458433c76b14e54011e4879a8d186e9ccb09a720745b98eaa28",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Kelmarsh_WT04_power_kw_7d",
+      "farm": "Kelmarsh",
+      "turbine": 4,
+      "target": "power_kw",
+      "history_days": 7,
+      "origins": 96,
+      "input_file": "Kelmarsh_WT04_power_kw_7d.npz",
+      "input_sha256": "b37a467de60bf665d804258dbca76e676aa460d8ef66e7447a5c6cc0eaaa8eee",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Kelmarsh_WT04_power_kw_7d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "d8a23af84d3fb4c77aa8d4ae9a8d729289024528ffa8af9379f1f432dc21408b",
+      "physical_static": {
+        "hub_height_m": 78.5,
+        "rated_power_kw": 2050.0,
+        "model": "MM92"
+      },
+      "direct_input_sha256": "db490ccc83386390bc491ff38ce7c352dd0f8b740836113842a3c5bf0f95bf55",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Kelmarsh_WT05_power_kw_1d",
+      "farm": "Kelmarsh",
+      "turbine": 5,
+      "target": "power_kw",
+      "history_days": 1,
+      "origins": 96,
+      "input_file": "Kelmarsh_WT05_power_kw_1d.npz",
+      "input_sha256": "8e98d8913b79d9c99473d4a5be6f3452f56049bcc92f707a18225cbc3e04400b",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Kelmarsh_WT05_power_kw_1d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "adf2facd8abe9a8ce08ffcfc68bd96b2a4934d3a6835a67971640fd2f2979f1b",
+      "physical_static": {
+        "hub_height_m": 78.5,
+        "rated_power_kw": 2050.0,
+        "model": "MM92"
+      },
+      "direct_input_sha256": "df739838208ab0e3249b6274f46cc760ff750919e2fc7b1f65d39b34d48e80b1",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Kelmarsh_WT05_power_kw_2d",
+      "farm": "Kelmarsh",
+      "turbine": 5,
+      "target": "power_kw",
+      "history_days": 2,
+      "origins": 96,
+      "input_file": "Kelmarsh_WT05_power_kw_2d.npz",
+      "input_sha256": "56b50bfdfdc12def5f1a6fdd7df63098f6392fdea896c389f770f378724cbcde",
+      "windows_with_missing": 13,
+      "missing_input_values": 39,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Kelmarsh_WT05_power_kw_2d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 46,
+        "direction_sin": 39,
+        "direction_cos": 39,
+        "ambient_temperature": 39
+      },
+      "M_input_sha256": "cfa764b89813810a572ae57645c6f50ecf94b475bf037116d326312c8f8c023e",
+      "physical_static": {
+        "hub_height_m": 78.5,
+        "rated_power_kw": 2050.0,
+        "model": "MM92"
+      },
+      "direct_input_sha256": "8d02f2ae587c7305f325ab05f0bf4f01d357535eee21104cf284f6fcec6b9e26",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Kelmarsh_WT05_power_kw_3d",
+      "farm": "Kelmarsh",
+      "turbine": 5,
+      "target": "power_kw",
+      "history_days": 3,
+      "origins": 96,
+      "input_file": "Kelmarsh_WT05_power_kw_3d.npz",
+      "input_sha256": "3edecbe6860b3378a3d6e8101cdad560961da0d2ab9c9b2577e00bc69dd02925",
+      "windows_with_missing": 24,
+      "missing_input_values": 72,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Kelmarsh_WT05_power_kw_3d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 96,
+        "direction_sin": 72,
+        "direction_cos": 72,
+        "ambient_temperature": 72
+      },
+      "M_input_sha256": "aac269063ce7b524b56b39c1c759b5de0f9c1843ffde7a9d653a55254c665484",
+      "physical_static": {
+        "hub_height_m": 78.5,
+        "rated_power_kw": 2050.0,
+        "model": "MM92"
+      },
+      "direct_input_sha256": "607d6dc61893c6c9e89b54506cbeea63e9ed7e65e082b3db39e49bea70d92179",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Kelmarsh_WT05_power_kw_7d",
+      "farm": "Kelmarsh",
+      "turbine": 5,
+      "target": "power_kw",
+      "history_days": 7,
+      "origins": 96,
+      "input_file": "Kelmarsh_WT05_power_kw_7d.npz",
+      "input_sha256": "0074c3d08445558827f2de6bccb9f4bfee4732be547b78465b9b607c8546ae54",
+      "windows_with_missing": 24,
+      "missing_input_values": 72,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Kelmarsh_WT05_power_kw_7d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 388,
+        "direction_sin": 72,
+        "direction_cos": 72,
+        "ambient_temperature": 72
+      },
+      "M_input_sha256": "9f828c5d0b4a91728e80a6025dd86503bf576385f3164b7c854e2c9fa728415a",
+      "physical_static": {
+        "hub_height_m": 78.5,
+        "rated_power_kw": 2050.0,
+        "model": "MM92"
+      },
+      "direct_input_sha256": "283609b40ad839fd449b8859fc558789e4b376230190c4e47d98c062c0c589d0",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Kelmarsh_WT06_power_kw_1d",
+      "farm": "Kelmarsh",
+      "turbine": 6,
+      "target": "power_kw",
+      "history_days": 1,
+      "origins": 96,
+      "input_file": "Kelmarsh_WT06_power_kw_1d.npz",
+      "input_sha256": "29281aaff8fd905323048e4189182f99674de44313cd8522b30a2d719e529bf4",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Kelmarsh_WT06_power_kw_1d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "9a8277ccc8e799c528a7218175dc820e5b2497842ae8fb51025010bd2bfed6b3",
+      "physical_static": {
+        "hub_height_m": 68.5,
+        "rated_power_kw": 2050.0,
+        "model": "MM92"
+      },
+      "direct_input_sha256": "4ee646e9c337ea76d2615dbd5c48c6b95ac0a97b13892b3af2316c5153c3e8df",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Kelmarsh_WT06_power_kw_2d",
+      "farm": "Kelmarsh",
+      "turbine": 6,
+      "target": "power_kw",
+      "history_days": 2,
+      "origins": 96,
+      "input_file": "Kelmarsh_WT06_power_kw_2d.npz",
+      "input_sha256": "38dab74a62bfc2356585cd25c9b860323e6cfb6c2e507381c4510ac4dec6c0c6",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Kelmarsh_WT06_power_kw_2d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "48f6bc8b955a0923718a1ad5bd29689385232e44edeb2b8d40d3b051f89b41ae",
+      "physical_static": {
+        "hub_height_m": 68.5,
+        "rated_power_kw": 2050.0,
+        "model": "MM92"
+      },
+      "direct_input_sha256": "35f41bdd63132bea1e5882c25fdcba9bd945e5ddac0d8d875cf15ac0b17c3c6e",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Kelmarsh_WT06_power_kw_3d",
+      "farm": "Kelmarsh",
+      "turbine": 6,
+      "target": "power_kw",
+      "history_days": 3,
+      "origins": 96,
+      "input_file": "Kelmarsh_WT06_power_kw_3d.npz",
+      "input_sha256": "69995e3dbabf9edd847cfff4b400b9f322c57a7ab80408bd9243ec07ec900953",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Kelmarsh_WT06_power_kw_3d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "a14cf53ad1b3f1a244436679417ef70d459a1d6a6021e91f594708015fc87aba",
+      "physical_static": {
+        "hub_height_m": 68.5,
+        "rated_power_kw": 2050.0,
+        "model": "MM92"
+      },
+      "direct_input_sha256": "2c20b0a7b33876135abec19c040b55f0332677dbf2f5b43adcb7032680761d32",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Kelmarsh_WT06_power_kw_7d",
+      "farm": "Kelmarsh",
+      "turbine": 6,
+      "target": "power_kw",
+      "history_days": 7,
+      "origins": 96,
+      "input_file": "Kelmarsh_WT06_power_kw_7d.npz",
+      "input_sha256": "c201a1196065025dcb004ee7c8a98343440146b00ea38f2edd872c8ee6c29e2d",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Kelmarsh_WT06_power_kw_7d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "725e45711650ae354b94747cad6ba1e3b6d896fc4589d553d9f356dab1070367",
+      "physical_static": {
+        "hub_height_m": 68.5,
+        "rated_power_kw": 2050.0,
+        "model": "MM92"
+      },
+      "direct_input_sha256": "da2f7a6d595e18c0c89096fbdc95fa8f628d5e49147f86151be595096bc0323b",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT01_power_kw_1d",
+      "farm": "Penmanshiel",
+      "turbine": 1,
+      "target": "power_kw",
+      "history_days": 1,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT01_power_kw_1d.npz",
+      "input_sha256": "00f4b43fb4588ba40b87edb21f0200933c7a62a7eaff8391612de14c9a602893",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13812,
+      "input_path": "inputs\\Penmanshiel_WT01_power_kw_1d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "62f9ebb0fc90b5f00d577d2a710041a03a9afe1304fd636aa1e12585025965aa",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "273fde678c757f8c798e569d77a71a73f088a6eca641db873ad6ccf26b568ddb",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT01_power_kw_2d",
+      "farm": "Penmanshiel",
+      "turbine": 1,
+      "target": "power_kw",
+      "history_days": 2,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT01_power_kw_2d.npz",
+      "input_sha256": "dfad34e7f9a532656b7edf7153e345f889b99e9ab03ae3d5b016000bf6fb4138",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13812,
+      "input_path": "inputs\\Penmanshiel_WT01_power_kw_2d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "6293a08c46e0c1565b516c1c1650f328d62e716193047c383e1dd64ff64ea8b2",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "43c180a7f99e875f60c174b3dcdcc8bb4b874ac3ed5f74b7a3fd04c8c8bf497d",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT01_power_kw_3d",
+      "farm": "Penmanshiel",
+      "turbine": 1,
+      "target": "power_kw",
+      "history_days": 3,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT01_power_kw_3d.npz",
+      "input_sha256": "66bd8e606dc16dad9fe0f202863dab8edfb09a82d3e8429652d969a7a203eeda",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13812,
+      "input_path": "inputs\\Penmanshiel_WT01_power_kw_3d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "e6378768ca252c4fc144004f6ef2afa5be976309f87d32645bb2de4bfdbcb9ce",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "23fe9b5751d6e7945766f481f5ea6ca658715cd425d34af6a1e93fb640ba483f",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT01_power_kw_7d",
+      "farm": "Penmanshiel",
+      "turbine": 1,
+      "target": "power_kw",
+      "history_days": 7,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT01_power_kw_7d.npz",
+      "input_sha256": "676a772ab2d802e2385ebd7505648686bdbf47f23860b759d305e20cea1ec428",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13812,
+      "input_path": "inputs\\Penmanshiel_WT01_power_kw_7d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "6542dcb46ef442afed4fa50020cf3f35c7d1a3c18c9717a9c2fba8b9e404f2b2",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "553fdf98410467ad35aaba8d40e6b7c92bef84463deeb2586e514c9a734415dc",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT02_power_kw_1d",
+      "farm": "Penmanshiel",
+      "turbine": 2,
+      "target": "power_kw",
+      "history_days": 1,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT02_power_kw_1d.npz",
+      "input_sha256": "d7caafd96ff2b7570dd64d60725648d2d7cce788212abfd81088f528eb2fea5d",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT02_power_kw_1d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "ea327fbd6a62d96d19ca5e418b916e7844b33a9fc5ee4c5cfcb6cf21be1227c1",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "6ce3eba208f2053522db1db5a3e2c1fe1a03f1711ecf5c61e12964bd2f530e55",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT02_power_kw_2d",
+      "farm": "Penmanshiel",
+      "turbine": 2,
+      "target": "power_kw",
+      "history_days": 2,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT02_power_kw_2d.npz",
+      "input_sha256": "8a2e801a6b902632649c92bfb20c99696d1e3931f7c015fe2df7cd34d552d665",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT02_power_kw_2d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "66ab303358f33928678cfee3ee8ddf3492b4f105e1d28629d5c8cf46d30d99a9",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "068cf8f66a8431ab1a3cd0e9510112d62940ca044d6d8ff25fc787ab2254651e",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT02_power_kw_3d",
+      "farm": "Penmanshiel",
+      "turbine": 2,
+      "target": "power_kw",
+      "history_days": 3,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT02_power_kw_3d.npz",
+      "input_sha256": "46d44ca06f53d40d5fbd3fe45b7ef9bd161109b4ff68ee31fd68aa7145af805a",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT02_power_kw_3d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "5211845836e243e1068643d542e37ef4b45b331fd02b69265660094d669a52cd",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "a8ffdf844db88e7ec02ac8dc1aafdcf09ac30b9c4e7f67778949333207a5b519",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT02_power_kw_7d",
+      "farm": "Penmanshiel",
+      "turbine": 2,
+      "target": "power_kw",
+      "history_days": 7,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT02_power_kw_7d.npz",
+      "input_sha256": "819104a8e878607de42e06d1c0a932fdb8576599ff2e46baea88ab71a4a74f3b",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT02_power_kw_7d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "4dd7d8b88d0ed29865bd291a6ece643d25139f39d24075a3f4f91f9175590daf",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "e12e8c7528eba7b5f20d9075df4aaf8a402921dbe2af24b0ddd7fff06f95ab0e",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT04_power_kw_1d",
+      "farm": "Penmanshiel",
+      "turbine": 4,
+      "target": "power_kw",
+      "history_days": 1,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT04_power_kw_1d.npz",
+      "input_sha256": "76d5cd54d2512279742eab0d95f380c7b3270b00710ba54f95a3aea27e036337",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT04_power_kw_1d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "c001ba6d0e97dd9791c4ad1f3e9f227f597df8b505d9353bcef85a8aa561adf5",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "f86f26c32e8b2fe1cdea2ba2da166c09daf2c35fce311531e206d5c2db1f801f",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT04_power_kw_2d",
+      "farm": "Penmanshiel",
+      "turbine": 4,
+      "target": "power_kw",
+      "history_days": 2,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT04_power_kw_2d.npz",
+      "input_sha256": "c93a4b4428b83fc08ca0026f57044dd58192cbcb379aa0714578d22747da881a",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT04_power_kw_2d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "7206412f0cbf0bbdaa9a8d9005207b0776d075e518db9897c5ed764eefa0072b",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "d5b55caf25150c95ee2ca4189b21129a8d420fd109e50fabef23dee067b7d9f8",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT04_power_kw_3d",
+      "farm": "Penmanshiel",
+      "turbine": 4,
+      "target": "power_kw",
+      "history_days": 3,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT04_power_kw_3d.npz",
+      "input_sha256": "cac816604d99f3a5b46dc6183e1c6e99b8e46071c774e07ed633144829f0fb88",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT04_power_kw_3d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "0515a8211aa4290e26a242f859b9b3879bb5143fc9b88b56cc1230904c0e8595",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "5eaa9ff23cca5a28c4a27509b9caca6e520029c51ce2075f2e74521548deeabe",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT04_power_kw_7d",
+      "farm": "Penmanshiel",
+      "turbine": 4,
+      "target": "power_kw",
+      "history_days": 7,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT04_power_kw_7d.npz",
+      "input_sha256": "713935f5b8be51228101c3cf2b9c96ae96bf7e6c9803302e32bacd681ddc3031",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT04_power_kw_7d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "4540acb549106a6e47c9c7af7e9b0dda7f160bdc7d973c5c0f10388f1857daa5",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "6b90e73f74a359586290bfb351f7334d33a07cc6f802683fe85acd51f7a40cf0",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT05_power_kw_1d",
+      "farm": "Penmanshiel",
+      "turbine": 5,
+      "target": "power_kw",
+      "history_days": 1,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT05_power_kw_1d.npz",
+      "input_sha256": "3e6e0e915a0ee6748e0976b34846c1b1aad90adff39bc9d2a25f25bfe5753914",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT05_power_kw_1d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "3f6a757d832d01b02ef2be4bc27bec71d258ab0427c678cbe0517aeda069b776",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "480480bae0778d930808029ee31eaa43f93b855d335edede018d00bbbbd35b1c",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT05_power_kw_2d",
+      "farm": "Penmanshiel",
+      "turbine": 5,
+      "target": "power_kw",
+      "history_days": 2,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT05_power_kw_2d.npz",
+      "input_sha256": "400c5a2de7edc8291497d3cac933d3caca7c124514c1df888221d6b2fea9b03d",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT05_power_kw_2d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "ce01ac47caca16b1ce8245b048f5dc434d5d017aae5842c71b311c5a4b9da49a",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "128ccc38ca9e627857d85c3b9369c57dd13b94a673edb6a2946f77eaec348241",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT05_power_kw_3d",
+      "farm": "Penmanshiel",
+      "turbine": 5,
+      "target": "power_kw",
+      "history_days": 3,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT05_power_kw_3d.npz",
+      "input_sha256": "5040fe215ceb14252f26dbc59c30da3c19fc9cc09974997bb4eec7678d002c63",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT05_power_kw_3d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "4be69c1de74f859da5aada89a2db68fa603b1ccb9461eaebc8e3088ba41d64c4",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "a68ca1649dcd5ecaa3907aff5ce036503f7fb05997bdf8e032e9c82a9da60add",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT05_power_kw_7d",
+      "farm": "Penmanshiel",
+      "turbine": 5,
+      "target": "power_kw",
+      "history_days": 7,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT05_power_kw_7d.npz",
+      "input_sha256": "5d770181b82b709b4bdfecb931547196a1ccaa4f8abfea15dfae8d287b935089",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT05_power_kw_7d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "0eee31128e6f528aa38770ea0f72835bef093403c3f8368435a8905d6ab508dc",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "98cf2831110f62375ef5bf7fd67d1c5e777caf223df8a44f543bd79150f04ae7",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT06_power_kw_1d",
+      "farm": "Penmanshiel",
+      "turbine": 6,
+      "target": "power_kw",
+      "history_days": 1,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT06_power_kw_1d.npz",
+      "input_sha256": "183b96848cc3aaf6490fec19de90636225874a6135196ac628c576313a3899b8",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT06_power_kw_1d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "c718ecbecdb399856dcd21b58f3ee170be934f7dbc3215ba4c242d88ddebb894",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "b891bd2ad9462d6fa45453758f384944dc07ebb232829490d9fa404136f4e31a",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT06_power_kw_2d",
+      "farm": "Penmanshiel",
+      "turbine": 6,
+      "target": "power_kw",
+      "history_days": 2,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT06_power_kw_2d.npz",
+      "input_sha256": "85565c02f20d0bff3be9f556ed27097576e236596534f5b12468ec913898f1b5",
+      "windows_with_missing": 18,
+      "missing_input_values": 18,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT06_power_kw_2d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 18,
+        "direction_sin": 18,
+        "direction_cos": 18,
+        "ambient_temperature": 18
+      },
+      "M_input_sha256": "6ae45340ea60539e29177ea8ff586b855b41e698392153645f3ca01d54410700",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "164d877d38a3690b79153ff35e04670133129c9c559605613498f9f5147d242b",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT06_power_kw_3d",
+      "farm": "Penmanshiel",
+      "turbine": 6,
+      "target": "power_kw",
+      "history_days": 3,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT06_power_kw_3d.npz",
+      "input_sha256": "00209aa67516b1093a02336df8bba3aa6a3a36f1f9beec72fb5cc46d081a9564",
+      "windows_with_missing": 24,
+      "missing_input_values": 24,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT06_power_kw_3d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 24,
+        "direction_sin": 24,
+        "direction_cos": 24,
+        "ambient_temperature": 24
+      },
+      "M_input_sha256": "78d670af31e5697e27dbe18d9aec4b6bb4f3c242cf69b31510b393c878cefc05",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "02262a2d55331e18c300d8e3d1a5e1a1ad79f3863569a4dbb10b1631f2e3df6b",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT06_power_kw_7d",
+      "farm": "Penmanshiel",
+      "turbine": 6,
+      "target": "power_kw",
+      "history_days": 7,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT06_power_kw_7d.npz",
+      "input_sha256": "44b2cf98442b465ef3ea3e2ea0f8b7a1b33bdae420608c1d8bae3f13c849d29d",
+      "windows_with_missing": 24,
+      "missing_input_values": 24,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT06_power_kw_7d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 24,
+        "direction_sin": 24,
+        "direction_cos": 24,
+        "ambient_temperature": 24
+      },
+      "M_input_sha256": "0ed7250ece79e18320ccc2f586c0a0fb7f59807a5d41ce92b3e1e37807d0d0a9",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "1babdeb2e6e04f7099784ff461dd2091f130826a668191544334b3e81b1e6a3f",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT07_power_kw_1d",
+      "farm": "Penmanshiel",
+      "turbine": 7,
+      "target": "power_kw",
+      "history_days": 1,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT07_power_kw_1d.npz",
+      "input_sha256": "300a9ad5fe59e4099472fec4cb857c15e19c3ef53d8c95a12573f3c75ee4c830",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT07_power_kw_1d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "5aa4bc8b96331fa7da3b3f1825284b5a83fa7b8f0b695b79ce900625a62379ca",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "8678ef69746120b17441118da9364b69023165a9019f1039aec16ac382f2117b",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT07_power_kw_2d",
+      "farm": "Penmanshiel",
+      "turbine": 7,
+      "target": "power_kw",
+      "history_days": 2,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT07_power_kw_2d.npz",
+      "input_sha256": "b01815756d4e6ea3d6f7e31af426954817651ba662cb24a0d2d71b28b24f8012",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT07_power_kw_2d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "4d9eef0b5ddd28ff623feb073c9967ff05ec452c304acba5a4048b9c3573853e",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "c54c70cbdc4b4e154a21821f767d33f140a98fea9139fcda53b74883fde79040",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT07_power_kw_3d",
+      "farm": "Penmanshiel",
+      "turbine": 7,
+      "target": "power_kw",
+      "history_days": 3,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT07_power_kw_3d.npz",
+      "input_sha256": "1f822222e378f041a685d44043ad503aeb13e82659b009b199b4916f2028c88f",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT07_power_kw_3d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "d4888c6010b58e8c091099febead6024e255409b057e1b92a7ad97350e82492e",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "1d7a28a0fbc69a2c1729a7f8d1fc99ca578ab57dea2d468bd9c36e1397161223",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT07_power_kw_7d",
+      "farm": "Penmanshiel",
+      "turbine": 7,
+      "target": "power_kw",
+      "history_days": 7,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT07_power_kw_7d.npz",
+      "input_sha256": "c7113bea63547ee3fc86147ba5a404c021d3546b23a85c2b2f5d6a7585d23084",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT07_power_kw_7d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "8a3016b811bbd77c52d4a980bf4746ce4fd69917eea641cd728d90ba6b38d44e",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "c3ca97162e2573a627bd714ce64da17c4605e7543a0cd4904e14ae3d54102ceb",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT08_power_kw_1d",
+      "farm": "Penmanshiel",
+      "turbine": 8,
+      "target": "power_kw",
+      "history_days": 1,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT08_power_kw_1d.npz",
+      "input_sha256": "e734574fdba38c61407ba4d67c7ecf752e66dfb0e4710d984fbae49dcb1c9ca2",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT08_power_kw_1d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "4a41cf7f837325e791163478001be211437d870d9c7c80f6e9794bacf03d3254",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "ab11ab93f152ba93d8fa6a4c395dcedaa7e644d890af80666972df08724b492b",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT08_power_kw_2d",
+      "farm": "Penmanshiel",
+      "turbine": 8,
+      "target": "power_kw",
+      "history_days": 2,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT08_power_kw_2d.npz",
+      "input_sha256": "5e3a9bec114cf0bc22185b2f8a6b41ac2b496c8525abfce5003a99e9d52e1fe5",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT08_power_kw_2d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "517cf0f664bff312b5a67bb2acb908a45a6f221623c9105c652458873a33c9c3",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "913029e4e8860c801b1dbebafb1ab28cb8aa8068f540d1cd42683240ef28f71f",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT08_power_kw_3d",
+      "farm": "Penmanshiel",
+      "turbine": 8,
+      "target": "power_kw",
+      "history_days": 3,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT08_power_kw_3d.npz",
+      "input_sha256": "0064e81bdc10d98cbb64b3b432b9c75e42026765d7adef055399b4c6f0955793",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT08_power_kw_3d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "d02978f5f8d0d9b5f3cd220e378043f6ffabeaa94f34ba80cd2ed29a08f3c817",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "f3bc986cd67ef0ba49d184503429c5c8aa008855a274a48fd48e66e1d203c200",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT08_power_kw_7d",
+      "farm": "Penmanshiel",
+      "turbine": 8,
+      "target": "power_kw",
+      "history_days": 7,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT08_power_kw_7d.npz",
+      "input_sha256": "bc01aaf4e1ebc22b0117d1b054a51af77c9da2a3884b52592cbdad9e4e4bd1da",
+      "windows_with_missing": 24,
+      "missing_input_values": 168,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT08_power_kw_7d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 168,
+        "direction_sin": 168,
+        "direction_cos": 168,
+        "ambient_temperature": 168
+      },
+      "M_input_sha256": "afa26e20c9e8b04b9bfc015002e01fccfc1d5219ce7b600c28fc08e71b12843e",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "87a96db1134d358672c171e129054ec820cdb1218dc7e73fdd3f031229021b2b",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT09_power_kw_1d",
+      "farm": "Penmanshiel",
+      "turbine": 9,
+      "target": "power_kw",
+      "history_days": 1,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT09_power_kw_1d.npz",
+      "input_sha256": "8b52ca9a8f999f6a950b525b3def7cc0433c8ef1d52693899d8c09eba96bc03e",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT09_power_kw_1d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "77d0bc24ed385f5a1f23961a75b5eaceb2096f721a4365bb2434a6fde3e7bb76",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "700f36212203f4164c749ac2da07462add45a3309d7787956d182c25014d2a86",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT09_power_kw_2d",
+      "farm": "Penmanshiel",
+      "turbine": 9,
+      "target": "power_kw",
+      "history_days": 2,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT09_power_kw_2d.npz",
+      "input_sha256": "1ce2d96e3039bd3cc98469329a57bbb66662882fc51988c6514f1987251917a0",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT09_power_kw_2d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "b87c32dca24149bfa3e428440de1ac2afd07e3486aa0147b3502f1ad4a90fd1f",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "953b2a64953a34667be2306624cdae1573f4ce217b2e630b5c3faaeb78f8710b",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT09_power_kw_3d",
+      "farm": "Penmanshiel",
+      "turbine": 9,
+      "target": "power_kw",
+      "history_days": 3,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT09_power_kw_3d.npz",
+      "input_sha256": "f4771c78bd0d3a003bb7c8a27ee3b1b82080a32eb903b41166991c87c515c2bf",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT09_power_kw_3d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "3e92de089de8d27ab5ed04d57776cfed409bf99deb6c6af8813653d289cc604b",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "183bf749efe3cf8599d1196d828b6d4c4a55e1a2cff6e4345f70f73681105420",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT09_power_kw_7d",
+      "farm": "Penmanshiel",
+      "turbine": 9,
+      "target": "power_kw",
+      "history_days": 7,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT09_power_kw_7d.npz",
+      "input_sha256": "ce9ffa2db467b33f5f223f14e23644dc844a6b9bfa65cdd25edecc878cbc611c",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT09_power_kw_7d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "8587760623a2010721515b1335bbeff6b096e9077fd719a919385388f51b9302",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "de5c0e1ecbe5f5b3d18d3067428384028cb2c744e69ec33000057ab1bc55ac9a",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT10_power_kw_1d",
+      "farm": "Penmanshiel",
+      "turbine": 10,
+      "target": "power_kw",
+      "history_days": 1,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT10_power_kw_1d.npz",
+      "input_sha256": "e40ddf2302631dbd8bfdcf6e61b866dfbc58a587cf4f5766330c786f7d891aff",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT10_power_kw_1d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 3456,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "1f2aa8825194895ab219b0a96792384051c9ca8971d0813abb10e7a048d59b63",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "17d2a0a0194a816413ebc6a1b1c7a4338d5ee2225bfadbe4755762bb45d56f60",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT10_power_kw_2d",
+      "farm": "Penmanshiel",
+      "turbine": 10,
+      "target": "power_kw",
+      "history_days": 2,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT10_power_kw_2d.npz",
+      "input_sha256": "d9569d0f30abbe300354cde26c8fbf52f9785d3ed7ef1371add0b3b69fa799af",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT10_power_kw_2d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 6912,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "de3e20f85310220f3ab8cdbbb63958082389f7e0e1a753e7e1701977e93924b4",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "cefeac9441d7ee059ff3f21bfeebc5560975ece3e87039fadebec4f4d33415a9",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT10_power_kw_3d",
+      "farm": "Penmanshiel",
+      "turbine": 10,
+      "target": "power_kw",
+      "history_days": 3,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT10_power_kw_3d.npz",
+      "input_sha256": "1fe97f4a8d324c222be2d0fddb66288b7f6868ab0e2bda19cd6e9ce823130c5e",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT10_power_kw_3d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 10368,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "04809f396edad218ead28adf4f54fe29745abc7e93fe7f687b9f726325a6993f",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "67e96e44fb90247eaaba0c69e1817d6d8cdd2cbcddeac7c39c668c9dc90e740b",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT10_power_kw_7d",
+      "farm": "Penmanshiel",
+      "turbine": 10,
+      "target": "power_kw",
+      "history_days": 7,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT10_power_kw_7d.npz",
+      "input_sha256": "a5a7dd8caaf58025c73c373759114a505c3cdf2ba2ee332c33c1824cb275a7f3",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT10_power_kw_7d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 24192,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 24
+      },
+      "M_input_sha256": "a5eae6d42a54b17fb9e11195ae5c5af179f596bc2b5c3ad0f577174317a70504",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "c0c5976c2ad72bc1d31a14211f201c8a0509c7f17dc054b34edcd2938d93a7b6",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT11_power_kw_1d",
+      "farm": "Penmanshiel",
+      "turbine": 11,
+      "target": "power_kw",
+      "history_days": 1,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT11_power_kw_1d.npz",
+      "input_sha256": "304e1c9ac4101e4cd35df2df303ea32b60519d4c2478e02dd3ff1f55015e35ca",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT11_power_kw_1d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "ce26fa73e0fc4c802aa641674cec4e8f3f4e5e6255abec501e236384b66a0880",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "3c613dc96b99b17938651ef979cd32f20f36b72ae2e9f64421db1661ebf0f93b",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT11_power_kw_2d",
+      "farm": "Penmanshiel",
+      "turbine": 11,
+      "target": "power_kw",
+      "history_days": 2,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT11_power_kw_2d.npz",
+      "input_sha256": "04177f049509630ccf252a2d4aad26e8782e714cc94d1f91c79ebf3c0e932502",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT11_power_kw_2d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "343ac52c4db6b28deb0133d531c513b7bbcc7f475b7163efb5a255eade5b2df1",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "d074946fb674495bd3ffbdb963f0f10092d4ab171c219a9c58d74d2d0d74e6d0",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT11_power_kw_3d",
+      "farm": "Penmanshiel",
+      "turbine": 11,
+      "target": "power_kw",
+      "history_days": 3,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT11_power_kw_3d.npz",
+      "input_sha256": "b7e0026cc2dc2d7a9d0f092eb3583ec2bb833eb33886b7a4612db5658269d3df",
+      "windows_with_missing": 8,
+      "missing_input_values": 16,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT11_power_kw_3d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 16,
+        "direction_sin": 16,
+        "direction_cos": 16,
+        "ambient_temperature": 16
+      },
+      "M_input_sha256": "5f0603307d7ae8425bbb4dcc5270f84fe98fea776b0e94a374d251a91c3f5bb2",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "c9220faba68e0069e0601b3ce9de4076ed1ac5508407e627c7dda25b886c0455",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT11_power_kw_7d",
+      "farm": "Penmanshiel",
+      "turbine": 11,
+      "target": "power_kw",
+      "history_days": 7,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT11_power_kw_7d.npz",
+      "input_sha256": "b11610857d2c1b0d5d2f30c179fa27627c5e53ac106511425b9d6984736f44d0",
+      "windows_with_missing": 24,
+      "missing_input_values": 48,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT11_power_kw_7d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 48,
+        "direction_sin": 48,
+        "direction_cos": 48,
+        "ambient_temperature": 48
+      },
+      "M_input_sha256": "e46438af673f6064fd4ffe121e0f6dabdb6f47d11f1d747ac9944c60aeb202c1",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "c17014f7f4f12b6a6fdee94eb95c04bf63849d47756bc208324e0e2c9dd7cd7e",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT12_power_kw_1d",
+      "farm": "Penmanshiel",
+      "turbine": 12,
+      "target": "power_kw",
+      "history_days": 1,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT12_power_kw_1d.npz",
+      "input_sha256": "6081b97bf37ac9a6c38e71043ab4f8f8f18eb24229a486423b708cd2849dba0d",
+      "windows_with_missing": 16,
+      "missing_input_values": 16,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT12_power_kw_1d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 16,
+        "direction_sin": 16,
+        "direction_cos": 16,
+        "ambient_temperature": 16
+      },
+      "M_input_sha256": "f426594e57160ae99fde5e13737f11cc06a707a016e92c7c7195a18ad585ad10",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "8a6e02271b95cb2b08f775c3d6cf85a09dbbe24b63fde65ca5662f1ca2490f84",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT12_power_kw_2d",
+      "farm": "Penmanshiel",
+      "turbine": 12,
+      "target": "power_kw",
+      "history_days": 2,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT12_power_kw_2d.npz",
+      "input_sha256": "58fe37908ea6f9d2f73b8c73129e175ae2c4efed7cb516d57d2c1ae6c4926930",
+      "windows_with_missing": 24,
+      "missing_input_values": 24,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT12_power_kw_2d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 24,
+        "direction_sin": 24,
+        "direction_cos": 24,
+        "ambient_temperature": 24
+      },
+      "M_input_sha256": "467d999a396989c4664cd5e7b438b08156c4db4a66654f39f80e0817ea50f239",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "40f0735117a612a214bd205dd841b152c6ce73a38bb5daa435ad58fd82de8cfe",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT12_power_kw_3d",
+      "farm": "Penmanshiel",
+      "turbine": 12,
+      "target": "power_kw",
+      "history_days": 3,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT12_power_kw_3d.npz",
+      "input_sha256": "5f6080e47e89cf07b6bbf3e57545e55e63b8bbb1b3252cb8caaadfb23d0e1880",
+      "windows_with_missing": 24,
+      "missing_input_values": 24,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT12_power_kw_3d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 24,
+        "direction_sin": 24,
+        "direction_cos": 24,
+        "ambient_temperature": 24
+      },
+      "M_input_sha256": "3e93e6f7bca31301929e6afdf7bbaae26a9d11a9a63a7473534c94a5951e7504",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "0c5403054abf47cc0c36cc458e365c49912e610764cabde1e95b5a6189d1ff66",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT12_power_kw_7d",
+      "farm": "Penmanshiel",
+      "turbine": 12,
+      "target": "power_kw",
+      "history_days": 7,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT12_power_kw_7d.npz",
+      "input_sha256": "7c699d5c6baea839b5c9084d33f996c60d6784147f3bd8fd97e78d05943e7c9d",
+      "windows_with_missing": 24,
+      "missing_input_values": 24,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT12_power_kw_7d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 24,
+        "direction_sin": 24,
+        "direction_cos": 24,
+        "ambient_temperature": 24
+      },
+      "M_input_sha256": "5a558bd3a586caa0b9b899a3effaed1131c4b9c41751dbc4a42e6ba931da4f45",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "7321b5e8baacd0988d014b0d9e4b071ff5b58d10f9033d9e6e54a3ee635339c3",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT13_power_kw_1d",
+      "farm": "Penmanshiel",
+      "turbine": 13,
+      "target": "power_kw",
+      "history_days": 1,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT13_power_kw_1d.npz",
+      "input_sha256": "3c5608d76941a7f63389af476605bcfc79453103febea220f8eba6f4369d7353",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT13_power_kw_1d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "bbf0fe0a88e0d02753788c02d78641f7eea7a851344b3e3db0d8b140c5911bf1",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "b3ab9d4b252ee08ccf0fe4b2765e01122ab189537dfb5f28a0ca79ec2c9d7408",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT13_power_kw_2d",
+      "farm": "Penmanshiel",
+      "turbine": 13,
+      "target": "power_kw",
+      "history_days": 2,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT13_power_kw_2d.npz",
+      "input_sha256": "6c829679deb0a04adb367b17b0b557a02e47052b6110794215237bed7f8051ba",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT13_power_kw_2d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "4f70d97f7badddf4214edcd63957afe58be263f98344ba82c605cf02b80c177d",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "237b439e1b00ed2c2d8b9363041fc82c25d8016f71368974af169f91ba53a3f3",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT13_power_kw_3d",
+      "farm": "Penmanshiel",
+      "turbine": 13,
+      "target": "power_kw",
+      "history_days": 3,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT13_power_kw_3d.npz",
+      "input_sha256": "297e7bf18dd4bc4de4941bbf4ec98bf6ef96e48921e038a89361e8ea7bc56fd0",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT13_power_kw_3d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "93cef51cc40255d8483f7be0eb459eb465c5791ec06accedf67ffa50a9971fde",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "a6019d6c09bbb90e44914e47d5747b3073632fe5e6566b9a83de2546ece97a19",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT13_power_kw_7d",
+      "farm": "Penmanshiel",
+      "turbine": 13,
+      "target": "power_kw",
+      "history_days": 7,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT13_power_kw_7d.npz",
+      "input_sha256": "6f1c6586ae6cfcaac2db42a16499bcbcf4aab9e038ec3e131fe938e752d35af5",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT13_power_kw_7d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "2f9885f337c46e3e0c313816c814a6dc73e38bf52d43f68dffa73d6f30e1d332",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "500aef5cfbe11e593eb9fc76f2b8142dd7cfa0bede78bfdc0947f6626ae15858",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT14_power_kw_1d",
+      "farm": "Penmanshiel",
+      "turbine": 14,
+      "target": "power_kw",
+      "history_days": 1,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT14_power_kw_1d.npz",
+      "input_sha256": "4afe7cd854a1bfd5a26b20bfcd60e04ee43ff843d83247c74b81b2f57929c24e",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13730,
+      "input_path": "inputs\\Penmanshiel_WT14_power_kw_1d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "85320b5719c837b1e3a455d2a33cd32e98f7674356f6fa78862d581fd769506a",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "be93bb99cea4f81b02133496bd3b87d22658c3f2897e05fde8d2eb5f5f490a2e",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT14_power_kw_2d",
+      "farm": "Penmanshiel",
+      "turbine": 14,
+      "target": "power_kw",
+      "history_days": 2,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT14_power_kw_2d.npz",
+      "input_sha256": "40cb9bfdc5cc6f1e449c0393af5392825651e705ffdb2a6f49ad365b15508328",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13730,
+      "input_path": "inputs\\Penmanshiel_WT14_power_kw_2d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "891b419fef718d5aec2d5560819076b64d3b8555c8ae49224f1dcb73f0a36226",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "8004a57b073551b73856a6023b9640dfd10bdcc83735924d4cbec1eb239b96f0",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT14_power_kw_3d",
+      "farm": "Penmanshiel",
+      "turbine": 14,
+      "target": "power_kw",
+      "history_days": 3,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT14_power_kw_3d.npz",
+      "input_sha256": "130cda40b34782340504ea7bbebc46bd11babac115d6ec977e793c93577e2ad8",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13730,
+      "input_path": "inputs\\Penmanshiel_WT14_power_kw_3d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "a7ca2ea8786c2ede8329bc5444c177c39134022a7f9cd53fc866704059378cf6",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "76737464066d0c1231968d7b99e93252179a31196548ffd0ce032d5990710797",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT14_power_kw_7d",
+      "farm": "Penmanshiel",
+      "turbine": 14,
+      "target": "power_kw",
+      "history_days": 7,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT14_power_kw_7d.npz",
+      "input_sha256": "a9cfd86f917653d45c5ab9cbb094aae1a13f435407d517eba373ccf6f6d86169",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13730,
+      "input_path": "inputs\\Penmanshiel_WT14_power_kw_7d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "91a7c46ade4530210cd2dfbd70d817005b236bc65ed01b4026082dc9911b28f4",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "9cd97fe426007036bd68be7870a298cc6ebe827cd5ba75a9f76549ad0409c687",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT15_power_kw_1d",
+      "farm": "Penmanshiel",
+      "turbine": 15,
+      "target": "power_kw",
+      "history_days": 1,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT15_power_kw_1d.npz",
+      "input_sha256": "6cfb8b35cb203bb6648614d8fa448010e6fb7bf38484a345bbf47462beea1521",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT15_power_kw_1d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "ebd4746b16569ddc3b3916239c459d2876e94318fd490f401f8e691edaeecf2f",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "105849751da24f415e24dec6d216e01d189aab7f93aaa3dafd6c1a10b2c593fd",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT15_power_kw_2d",
+      "farm": "Penmanshiel",
+      "turbine": 15,
+      "target": "power_kw",
+      "history_days": 2,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT15_power_kw_2d.npz",
+      "input_sha256": "24212541336aea1b0a1540eb04e1568a0a9e6a0e5ff2862bafc78e1d7226fabb",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT15_power_kw_2d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "01667b341773ffd3f428f57f75c58a8e4caa139b03cbc74a918435229b68e21a",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "1339094b2191cf5e515cf6382343b2628fcd1928476f1d70560b76039bf1fa0f",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT15_power_kw_3d",
+      "farm": "Penmanshiel",
+      "turbine": 15,
+      "target": "power_kw",
+      "history_days": 3,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT15_power_kw_3d.npz",
+      "input_sha256": "32b9201f4674eafac32c671a6041f293f47d56389b0ed5be4ca142c30fe6cba2",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT15_power_kw_3d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "4a4912b034ca2f4837c21da2e4a2dec1d988d4800e0d0cb6e6ba43bbb9dc8255",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "467ae092e9ddd231dea26c0d118f25035865321e3019c5b5652e34912c4a95ea",
+      "model_target": "power_residual_kw"
+    },
+    {
+      "key": "Penmanshiel_WT15_power_kw_7d",
+      "farm": "Penmanshiel",
+      "turbine": 15,
+      "target": "power_kw",
+      "history_days": 7,
+      "origins": 96,
+      "input_file": "Penmanshiel_WT15_power_kw_7d.npz",
+      "input_sha256": "7cb4a9107f7171a406f758869f7c4a780d826e40cb62bfe271f43109ff7ef061",
+      "windows_with_missing": 0,
+      "missing_input_values": 0,
+      "valid_target_points": 13824,
+      "input_path": "inputs\\Penmanshiel_WT15_power_kw_7d.npz",
+      "past_features": [
+        "wind_speed",
+        "direction_sin",
+        "direction_cos",
+        "ambient_temperature"
+      ],
+      "known_features": [
+        "gefs_u80_mean",
+        "gefs_v80_mean",
+        "gefs_t80_mean",
+        "gefs_p80_mean",
+        "gefs_speed80_mean",
+        "gefs_speed80_std",
+        "gefs_speed80_p10",
+        "gefs_speed80_p50",
+        "gefs_speed80_p90",
+        "gefs_dir_sin",
+        "gefs_dir_cos",
+        "physical_reference_power_kw"
+      ],
+      "missing_past_values": {
+        "wind_speed": 0,
+        "direction_sin": 0,
+        "direction_cos": 0,
+        "ambient_temperature": 0
+      },
+      "M_input_sha256": "89f060bd150d3cfe286df555eab72606741eade9e4763fbff6d3cb8a9ebc248e",
+      "physical_static": {
+        "hub_height_m": 59.0,
+        "rated_power_kw": 2050.0,
+        "model": "MM82"
+      },
+      "direct_input_sha256": "01c3724816b639d9b2d8b49d74b0488613fee3bf0f193772e08727ea3b63e7fc",
+      "model_target": "power_residual_kw"
+    }
+  ],
+  "source_direct_manifest_sha256": "a813df15e4ca5b46d4bef3263a2992d4e8e2c3b74b5d49cd7414716e27b00169",
+  "source_direct_protocol_sha256": "085d3658ef35655848849a3adb8949a35df18ca6375c853b3467200a9cbe2f30",
+  "origin_storage_unit": "ns"
+}

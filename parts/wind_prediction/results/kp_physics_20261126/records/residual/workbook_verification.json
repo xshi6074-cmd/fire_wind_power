@@ -1,0 +1,14 @@
+{
+  "workbook": "残差预测_冻结模型对照.xlsx",
+  "sheets": [
+    "MAE对照",
+    "RMSE对照"
+  ],
+  "metric_cells_checked": 120,
+  "formula_cells_checked": 24,
+  "zip_integrity": true,
+  "no_error_cells_in_result_ranges": true,
+  "artifact_engine_formula_response_verified": true,
+  "native_Excel_engine_checked": false,
+  "sha256": "c2b010459ed647dea0d34c25720ab8b2e8f1dc2f817ca4cf13c098930bc50e90"
+}

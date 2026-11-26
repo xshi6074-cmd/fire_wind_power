@@ -1,0 +1,9 @@
+{
+  "groups": 80,
+  "same_covariates_origins_power_labels_and_reference": true,
+  "residual_history_only_from_past_power_and_available_reference": true,
+  "same_missing_history_mask": true,
+  "max_power_history_reconstruction_error_kw": 0.0001220703125,
+  "residuals_not_clipped": true,
+  "complete_M_plus_S": false
+}

@@ -1,0 +1,56 @@
+{
+  "checks": [
+    {
+      "farm": "Kelmarsh",
+      "turbine": 2,
+      "origin": "2023-02-08 00:00:00+00:00",
+      "history_days": 7,
+      "original_M_reproduced_max_abs": 0.000732421875,
+      "static_field_response": {
+        "model": {
+          "reference_input_max_change_kw": 355.1083984375,
+          "prediction_P50_max_change_kw": 7.1239013671875,
+          "all_quantile_max_change_kw": 9.4600830078125
+        },
+        "hub_height_m": {
+          "reference_input_max_change_kw": 82.2408447265625,
+          "prediction_P50_max_change_kw": 3.42694091796875,
+          "all_quantile_max_change_kw": 5.8221435546875
+        },
+        "rated_power_kw": {
+          "reference_input_max_change_kw": 1025.0,
+          "prediction_P50_max_change_kw": 0.00030517578125,
+          "all_quantile_max_change_kw": 0.000732421875
+        }
+      },
+      "note": "Information-retention checks, not valid turbine counterfactuals, physical understanding or causal attribution. Pure scale can still vanish under normalization."
+    },
+    {
+      "farm": "Penmanshiel",
+      "turbine": 2,
+      "origin": "2023-02-08 00:00:00+00:00",
+      "history_days": 7,
+      "original_M_reproduced_max_abs": 0.001708984375,
+      "static_field_response": {
+        "model": {
+          "reference_input_max_change_kw": 355.552978515625,
+          "prediction_P50_max_change_kw": 46.7293701171875,
+          "all_quantile_max_change_kw": 46.897705078125
+        },
+        "hub_height_m": {
+          "reference_input_max_change_kw": 67.3489990234375,
+          "prediction_P50_max_change_kw": 8.5791015625,
+          "all_quantile_max_change_kw": 11.93310546875
+        },
+        "rated_power_kw": {
+          "reference_input_max_change_kw": 1025.0,
+          "prediction_P50_max_change_kw": 0.00146484375,
+          "all_quantile_max_change_kw": 0.001708984375
+        }
+      },
+      "note": "Information-retention checks, not valid turbine counterfactuals, physical understanding or causal attribution. Pure scale can still vanish under normalization."
+    }
+  ],
+  "complete_M_plus_S": false,
+  "residual_prediction": false
+}

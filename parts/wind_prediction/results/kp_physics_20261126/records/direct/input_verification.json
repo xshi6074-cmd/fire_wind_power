@@ -1,0 +1,53 @@
+{
+  "groups": 80,
+  "M_inputs_and_labels_exactly_retained": true,
+  "new_feature": "physical_reference_power_kw",
+  "reference_power_bounds_verified": true,
+  "manufacturer_knot_checks": [
+    {
+      "model": "MM82",
+      "source_knots_checked": 23,
+      "max_error_kw": 0.0
+    },
+    {
+      "model": "MM92",
+      "source_knots_checked": 22,
+      "max_error_kw": 0.0
+    }
+  ],
+  "future_SCADA_used_in_physics": false,
+  "reference_derived_only_from_existing_M_mean_weather": true,
+  "physics": {
+    "windpowerlib_version": "0.2.2",
+    "weather_height_m": 80,
+    "wind_height_model": "Hellman power law",
+    "shear_exponent": 0.14285714285714285,
+    "shear_note": "Fixed assumption; not measured or fitted to target SCADA",
+    "temperature_model": "linear_gradient: -0.0065 K/m",
+    "density_model": "ideal_gas; Rs=287.058; pressure gradient -12.5 Pa/m",
+    "density_correction": "windpowerlib.power_curve, exponent 1/3 below7.5m/s, linear to2/3 at12.5m/s",
+    "weather_aggregation": "Use existing M GEFS ensemble-mean speed, temperature, pressure; curve(mean weather), not mean(member power)",
+    "power_unit": "kW",
+    "cut_out": "Physical hub wind >= model cut-out gives zero; no hysteresis",
+    "curve_extension": "Rated plateau at100m/s prevents density correction from moving the operational cut-out; physical cut-out mask applied explicitly",
+    "curve_site_status": "Generic unrestricted manufacturer curves; not a certified curve for either site in2023",
+    "static_usage": {
+      "model": "Select manufacturer curve",
+      "hub_height_m": "Wind/temperature/pressure height conversion",
+      "rated_power_kw": "Reference-power scale and cap; absolute scale may still be removed by backbone normalization",
+      "rotor_diameter_m": "Not independently used; rotor design implicit in selected manufacturer curve",
+      "latitude_longitude": "No new coordinate input; reuse existing M fixed weather grid"
+    },
+    "excluded_effects": [
+      "wake losses",
+      "curtailment",
+      "availability",
+      "icing",
+      "learned SCADA curve calibration"
+    ],
+    "complete_M_plus_S": false,
+    "residual_prediction": false,
+    "final_output_adds_reference": false
+  },
+  "manufacturer_tables_visually_verified": true
+}

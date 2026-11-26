@@ -1,0 +1,14 @@
+{
+  "workbook": "加入物理参考功率_冻结模型对照.xlsx",
+  "sheets": [
+    "MAE对照",
+    "RMSE对照"
+  ],
+  "metric_cells_checked": 120,
+  "formula_cells_checked": 24,
+  "zip_integrity": true,
+  "no_error_cells_in_result_ranges": true,
+  "artifact_engine_formula_response_verified": true,
+  "native_Excel_engine_checked": false,
+  "sha256": "288d9ed71b6b4685b190e4844d3213f03047883c0c5d5d02ae98edc032c7ecc9"
+}

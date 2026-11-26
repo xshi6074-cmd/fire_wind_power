@@ -1,0 +1,56 @@
+{
+  "checks": [
+    {
+      "farm": "Kelmarsh",
+      "turbine": 2,
+      "origin": "2023-02-08 00:00:00+00:00",
+      "history_days": 7,
+      "original_M_reproduced_max_abs": 0.0,
+      "static_field_response": {
+        "model": {
+          "reference_input_max_change_kw": 355.1083984375,
+          "prediction_P50_max_change_kw": 35.38929748535156,
+          "all_quantile_max_change_kw": 123.626708984375
+        },
+        "hub_height_m": {
+          "reference_input_max_change_kw": 82.2408447265625,
+          "prediction_P50_max_change_kw": 23.531143188476562,
+          "all_quantile_max_change_kw": 78.287109375
+        },
+        "rated_power_kw": {
+          "reference_input_max_change_kw": 1025.0,
+          "prediction_P50_max_change_kw": 0.0009002685546875,
+          "all_quantile_max_change_kw": 0.002685546875
+        }
+      },
+      "note": "Information-retention checks, not valid turbine counterfactuals, physical understanding or causal attribution. Pure scale can still vanish under normalization."
+    },
+    {
+      "farm": "Penmanshiel",
+      "turbine": 2,
+      "origin": "2023-02-08 00:00:00+00:00",
+      "history_days": 7,
+      "original_M_reproduced_max_abs": 0.0,
+      "static_field_response": {
+        "model": {
+          "reference_input_max_change_kw": 355.552978515625,
+          "prediction_P50_max_change_kw": 29.72271728515625,
+          "all_quantile_max_change_kw": 63.02398681640625
+        },
+        "hub_height_m": {
+          "reference_input_max_change_kw": 67.3489990234375,
+          "prediction_P50_max_change_kw": 17.5054931640625,
+          "all_quantile_max_change_kw": 20.5028076171875
+        },
+        "rated_power_kw": {
+          "reference_input_max_change_kw": 1025.0,
+          "prediction_P50_max_change_kw": 1.177978515625,
+          "all_quantile_max_change_kw": 3.07562255859375
+        }
+      },
+      "note": "Information-retention checks, not valid turbine counterfactuals, physical understanding or causal attribution. Pure scale can still vanish under normalization."
+    }
+  ],
+  "complete_M_plus_S": false,
+  "residual_prediction": false
+}

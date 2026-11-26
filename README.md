@@ -33,5 +33,4 @@
 已有调研入口：[风机冷启动：业务切口与研究入口](https://app.notion.com/p/406aaacddef181dd8953e0a8b27b0593)。该页提供阅读入口，尚未形成已验证的技术路线。本仓库中的代码、运行结果和当前交接以 Git 中的版本为准；外部笔记引用其位置，避免两边维护同一份“当前结论”。
 
 ## 当前状态
-
-风速预测方向已整理[CNC站研究结果](parts/wind_prediction/results/README.md)，并新增[Kelmarsh／Penmanshiel冻结模型评测](parts/wind_prediction/results/kp_frozen_baseline_20261125/README.md)：六模型、U/M输入对照、四张主图与结果表。后者仅覆盖四个测试日；两项任务的站点、单位和评测条件不同。其余方向以对应 handoff.md 为准。
+风速预测方向保留[CNC站研究](parts/wind_prediction/results/README.md)和[Kelmarsh／Penmanshiel U/M冻结评测](parts/wind_prediction/results/kp_frozen_baseline_20261125/README.md)，新增[物理参考功率的直接组与残差组](parts/wind_prediction/results/kp_physics_20261126/README.md)。新入口包含三组定义、两份结果表和覆盖六模型／两场的主图；均未微调，尚非全年验证或完整M＋S。其余方向以对应handoff.md为准。

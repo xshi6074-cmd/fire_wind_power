@@ -1,0 +1,64 @@
+{
+  "models_complete": [
+    "TimesFM-3.0",
+    "Timestral-209M",
+    "Timestral-123M",
+    "Chronos-2",
+    "Timestral-28M",
+    "Timestral-5M"
+  ],
+  "models_pending": [],
+  "forecasts_per_model": {
+    "TimesFM-3.0": 7680,
+    "Timestral-209M": 7680,
+    "Timestral-123M": 7680,
+    "Chronos-2": 7680,
+    "Timestral-28M": 7680,
+    "Timestral-5M": 7680
+  },
+  "forecasts": 46080,
+  "prediction_rows": 6635520,
+  "scored_points": 6632976,
+  "turbine_metric_rows": 480,
+  "farm_metric_rows": 48,
+  "same_labels_origins_valid_points_as_M_and_direct": true,
+  "same_direct_covariates_and_reference": true,
+  "all_quantiles_equal_raw_residual_plus_reference": true,
+  "residual_and_final_power_MAE_RMSE_translation_identity": true,
+  "independent_sklearn_MAE_RMSE": true,
+  "original_M_and_direct_farm_metrics_reproduced": true,
+  "all_weights_unchanged": true,
+  "fine_tuning": false,
+  "signed_residuals_preserved": true,
+  "native_nonnegative_target_clipping": false,
+  "final_power_clipping": false,
+  "failed_forecasts": 0,
+  "complete_M_plus_S": false,
+  "MAE_improved_vs_direct": 15,
+  "MAE_improved_vs_M": 16,
+  "total_settings": 48,
+  "MAE_improvement_vs_direct_range_pct": [
+    -16.33386649168298,
+    16.186875839988335
+  ],
+  "scope": "20 turbines, four fixed issue dates in2023, four histories. Frozen signed residual target; actual-power scoring after deterministic add-back.",
+  "MAE_improved_vs_direct_by_history": {
+    "1": 8,
+    "2": 3,
+    "3": 4,
+    "7": 0
+  },
+  "manual_visual_review": true,
+  "visual_review": {
+    "full_size": [
+      "残差组_三组指标对照.png",
+      "残差组_各输入长度MAE变化.png",
+      "MAE对照.png",
+      "RMSE对照.png",
+      "forecast_panels/Kelmarsh_全部六模型_残差对照_7天.png",
+      "forecast_panels/Penmanshiel_全部六模型_残差对照_7天.png"
+    ],
+    "all_eight_curve_panels_reviewed_in_contact_sheet": true,
+    "result": "Legible labels, values, legends and curves; no clipping observed"
+  }
+}

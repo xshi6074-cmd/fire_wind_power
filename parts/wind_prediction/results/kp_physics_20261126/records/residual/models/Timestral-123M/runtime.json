@@ -1,0 +1,38 @@
+{
+  "model": "Timestral-123M",
+  "group": "M+physical_residual",
+  "groups_completed": 80,
+  "forecasts": 7680,
+  "levels": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.95
+  ],
+  "parameters": 122606720,
+  "parameter_sha256_before": "beb31065ab9db73dc42def57a8442f532fb1e00bbcc443ca8cb1043d3d06d670",
+  "parameter_sha256_after": "beb31065ab9db73dc42def57a8442f532fb1e00bbcc443ca8cb1043d3d06d670",
+  "protocol_sha256": "24eb5b2f312f252020c26521c8f4d959bb578ddc8230fa472c89d9485f343748",
+  "input_manifest_sha256": "17eb580d2befff804fe5590ff95cb1177652920f13b54f4b5e76ce6253b77ab2",
+  "runner_source_sha256": "911c88a74251e5b5b4672c53a8493a2d80298fc3d22938a62e808f97226fd28b",
+  "adapter_source_sha256": "bfe4eacb2e8b4852cc0263bf1eee122790452c7fe239b5c36726742ff7ea8780",
+  "batch_size": 32,
+  "batch_sizes_used": [
+    32
+  ],
+  "device": "cuda",
+  "numerics": "IEEE FP32 model; TF32 disabled; deterministic reference add-back in float64",
+  "fine_tuning": false,
+  "residual_prediction": true,
+  "final_output_adds_reference": true,
+  "native_nonnegative_target_clipping": false,
+  "final_power_clipping": false,
+  "seconds": 736.3279999999795
+}

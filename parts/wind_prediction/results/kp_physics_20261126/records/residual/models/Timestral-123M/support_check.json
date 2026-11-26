@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {
+      "farm": "Kelmarsh",
+      "origin": "2023-02-08 00:00:00+00:00",
+      "history_days": 7,
+      "original_direct_quantile_max_abs_error": 0.000732421875,
+      "single_vs_batch_max_abs_error": 0.00042724609375,
+      "negative_constant_check_max_P50": -1000.0,
+      "native_nonnegative_target_clipping_disabled": true
+    },
+    {
+      "farm": "Penmanshiel",
+      "origin": "2023-02-08 00:00:00+00:00",
+      "history_days": 7,
+      "original_direct_quantile_max_abs_error": 0.001953125,
+      "single_vs_batch_max_abs_error": 0.0010986328125,
+      "negative_constant_check_max_P50": -1000.0,
+      "native_nonnegative_target_clipping_disabled": true
+    }
+  ],
+  "batch_size": 32,
+  "peak_allocated_MiB": 3368.52392578125,
+  "peak_reserved_MiB": 4344.0,
+  "parameter_sha256": "beb31065ab9db73dc42def57a8442f532fb1e00bbcc443ca8cb1043d3d06d670"
+}
