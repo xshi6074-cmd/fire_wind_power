@@ -78,3 +78,7 @@ Thumbs.db
 # Selected physics main figures and farm-level summaries only
 !parts/wind_prediction/results/kp_physics_20261126/figures/*.png
 !parts/wind_prediction/results/kp_physics_20261126/tables/*.csv
+
+# Selected K&P LoRA main figure and aggregate metrics only
+!parts/wind_prediction/results/kp_fm_lora_20261127/kp_fm_lora_main.png
+!parts/wind_prediction/results/kp_fm_lora_20261127/metrics.csv

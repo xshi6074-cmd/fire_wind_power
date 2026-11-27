@@ -1,0 +1,191 @@
+{
+  "result_id": "kp_fm_lora_20261127",
+  "created_date": "2026-11-27",
+  "source_commits": {
+    "training": "b391cf9cfca7f74e3d8097bcec1fdf896c4d8ac5",
+    "evaluation": "3ef5461a3e019983ff8ad7281ab61d525171fa4a",
+    "note": "results were produced by these remote commits, not by the release commit that adds this record"
+  },
+  "code_sha256": {
+    "cli.py": "a603a0d401d2c1ff4d06be8f5dd66af572cc32d18add86ceded7df23b90b2ab1",
+    "configs.py": "83a0401e5cd3eb9ff8be6ffc3a44b82d794f4ca51864626d5ae64aeaa67b0c24",
+    "data.py": "b31c4229ecd78f30f61e87e6a19b384e31f2df5de63adf96783071b905ec8ec2",
+    "dispatch.py": "fed06831e5dbf41b8c6b21633fb804794244f179ea87f799d52953ec66d1262c",
+    "eval_dispatch.py": "a789ff7f08a3a1a8bd3f06030e5cd590a5f40c09325278c04b20bd520563c7f2",
+    "evaluate.py": "e2dcc7fbec8945d438d35027954eb56e20ec54c1cf4af4a9fdebd083b25e6ab6",
+    "full_eval.py": "6e1e445f9c241a3675850f53953a3223d4fbbb8a6b22859b7660b0c2609c552d",
+    "gpu_watch.py": "f53b180c8aef2cd3f7025cf743acfdfac7f5c5aa4917d7b662b173d3982ede26",
+    "__init__.py": "9e132c26d8b8a08ae9e5fcd8077c2bbb7c836ed918e40b4dc3fb7c5f20d28b11",
+    "models.py": "8f33784f729656d8ab70ef4c8702cbd66dd213e679cb9239c974a6c87a58b35e",
+    "train.py": "3e1c88ccad2567482f7b5b5d570d68e7a29ecf3ad26287b06c6bb7e74aebcc05"
+  },
+  "code_copy": "parts/wind_prediction/code/fm_finetune/ (11 .py, sha256 identical to evaluation commit; summarize_full_eval.py added by this release)",
+  "base_models": {
+    "timesfm25": {
+      "repo_id": "google/timesfm-2.5-200m-transformers",
+      "revision": "5a9806b9b291fad9233b5249d88263f1846304d3",
+      "point_output": "native point head (decode_index channel of full_predictions, not P50)"
+    },
+    "chronos2": {
+      "repo_id": "amazon/chronos-2",
+      "revision": "29ec3766d36d6f73f0696f85560a422f50e8498c",
+      "point_output": "median (P50) of native quantile_preds"
+    }
+  },
+  "adapters": {
+    "P_BASE_RESIDUAL__chronos2__attn_qkvo": {
+      "adapter_model.safetensors": "f4c3c78502ac341d3c0299c4f2d480b80992229461f35fb12c43d66bcd446903",
+      "adapter_config.json": "7f002e3f1f92b11ca26f96d8067ec04f8083117ef7e54a29da9a342043895202",
+      "summary.json": "1f1fbff5632fefc2d8650c615395e5f581c72dfb2cb36b9c60421dbe3aae5ba3"
+    },
+    "P_BASE_RESIDUAL__chronos2__out_proj": {
+      "adapter_model.safetensors": "a33a10cfdd121ba6369fc9faabdf71a6c88ee6fa7e6d1573e1414635a6f004d2",
+      "adapter_config.json": "12fb9642c4e55d33a99175c7a47f808f387ca671dd029f405a48373d49af65b5",
+      "summary.json": "cb6ac93b6053f8216050d6fd99abf9ae4f72784be408bdba77ea2df686f91cbd"
+    },
+    "P_BASE_RESIDUAL__timesfm25__attn_qkvo": {
+      "adapter_model.safetensors": "4d41478d9a1aa62ebda5c7f1e60be79df59ca5d77983ef971a00cf717b197e20",
+      "adapter_config.json": "c5f7a0dfb71172ef00873c1435564be53126d187062936bf3a4cb8773eb2e000",
+      "summary.json": "aa8a774e9c517765960353276cf6b2f466e4d6845845a0f6772c1e7c4021a1ff"
+    },
+    "P_BASE_RESIDUAL__timesfm25__out_proj": {
+      "adapter_model.safetensors": "6ed5133a95d51144a8c8a2d5f923ab3ec77fbb26245a2a332e636b5dfe4eedea",
+      "adapter_config.json": "7d819ceba56e098b25ad0cae32efec690fa80c7bb548a455039d47e727365fe2",
+      "summary.json": "d2d0268f0146aac065de0f3956466535e5b7efc85cfa1b2b518c2a272c4f6e08"
+    },
+    "W_DIRECT__chronos2__attn_qkvo": {
+      "adapter_model.safetensors": "8903d6a8c46df2474c8b85437b830ee6e49ecbaf170af571a3d6cb56119f1b1f",
+      "adapter_config.json": "bf73cd99e7bcb07e33384525984eebc6613535dfc3f83d8ac2d522c3c4db17b1",
+      "summary.json": "f9d07d9380230b1c5557e57f5091665ee8ceebccde53aba7042c48fce743887c"
+    },
+    "W_DIRECT__chronos2__out_proj": {
+      "adapter_model.safetensors": "96f6525d675ef67489c6524853030e54bd2cd080dabcb0e9ca7074f7863d3a27",
+      "adapter_config.json": "12fb9642c4e55d33a99175c7a47f808f387ca671dd029f405a48373d49af65b5",
+      "summary.json": "804507d8dba37f5b97246d79abc22fe40e75740062f2bdf6098569b65e93cc5d"
+    },
+    "W_DIRECT__timesfm25__attn_qkvo": {
+      "adapter_model.safetensors": "faabf72b5cec17f3bda3cb0e462ad94105fd220796f430f238154a029811ce4f",
+      "adapter_config.json": "86bff74cdb2ef270d4f0a413450d3871d88a7b712d142943d60e5e4b0f703b8f",
+      "summary.json": "9b97dd2f02bcbe112492dfb8304731aa60866ca0657400aabd2e080069853bee"
+    },
+    "W_DIRECT__timesfm25__out_proj": {
+      "adapter_model.safetensors": "534fd012ffd07761f6af9df239523290be9cf42638921bff959ea51a0c430949",
+      "adapter_config.json": "7d819ceba56e098b25ad0cae32efec690fa80c7bb548a455039d47e727365fe2",
+      "summary.json": "367a7f44019117bdd15ac2032be3e992886ff92b4b179561d46bf3d350c21efd"
+    },
+    "W_NWP_ERROR__chronos2__attn_qkvo": {
+      "adapter_model.safetensors": "9f53b21a6e39ff1c14d5d08f56d4d78b4777f4866741eeb773c178f0d09c782c",
+      "adapter_config.json": "bf73cd99e7bcb07e33384525984eebc6613535dfc3f83d8ac2d522c3c4db17b1",
+      "summary.json": "6873c5183d0c0bfd6a888bf6fba86fb2741e986ed37b42ad27b574dc5ec3e442"
+    },
+    "W_NWP_ERROR__chronos2__out_proj": {
+      "adapter_model.safetensors": "7405eb3a81f9e2982243b6ef95a76989bdb7aa221162e2c3929963250ee96929",
+      "adapter_config.json": "12fb9642c4e55d33a99175c7a47f808f387ca671dd029f405a48373d49af65b5",
+      "summary.json": "3cfdfbfaf467ac3a6ec0fe6c23aa410502e998f075a75fe679b79a6d835c2503"
+    },
+    "W_NWP_ERROR__timesfm25__attn_qkvo": {
+      "adapter_model.safetensors": "14bf756bb413f59f17d6c902349b4f08dc8a033c719d9b7c1db236394074123e",
+      "adapter_config.json": "7eec58ab8383779c5216f4b914bff67b773947b6ca46e2a0d0dab407be5e3ff8",
+      "summary.json": "119e68b850cc17792d7165b79e2c495e1d11298ea31ffbf6a6468c9e36c7f84e"
+    },
+    "W_NWP_ERROR__timesfm25__out_proj": {
+      "adapter_model.safetensors": "ab38c8c98f0a9d0a78c1b7e0690b10b253c75fd07e25031c8490ddee55ecbe79",
+      "adapter_config.json": "66208e012cee6109d9a8e23a4c898eacec55a0f44fdc12e1728bf215955d368e",
+      "summary.json": "458a3a9dc2f057aa59e0c31258d7da4186a7ec79d874142db7daf6e25515b482"
+    }
+  },
+  "training_config": {
+    "seed": 42,
+    "lora": {
+      "r": 8,
+      "alpha": 16,
+      "dropout": 0.0,
+      "bias": "none"
+    },
+    "optimizer": "AdamW lr=1e-5",
+    "max_steps": 300,
+    "effective_batch_windows": 32,
+    "micro_batch": 8,
+    "grad_accum": 4,
+    "selection": "every 50 steps on shared 256-window subset; all runs selected step 300",
+    "history_points": 432,
+    "future_points": 144,
+    "timesfm_note": "trained on native 128-step horizon; prediction 144 = 128 + 16 autoregressive steps",
+    "chronos_note": "native 144-step training and prediction"
+  },
+  "data": {
+    "manifest_fingerprint": {
+      "blocks": [
+        "P_BASE_RESIDUAL",
+        "W_DIRECT",
+        "W_NWP_ERROR"
+      ],
+      "history_points": 432,
+      "future_points": 144,
+      "train_origins": [
+        "2023-03-01",
+        "2023-09-01"
+      ],
+      "val_origins": [
+        "2023-09-01",
+        "2023-11-01"
+      ],
+      "data_py_sha256": "b31c4229ecd78f30f61e87e6a19b384e31f2df5de63adf96783071b905ec8ec2"
+    },
+    "common_val_windows": 24775,
+    "train_common_windows": 75015,
+    "farms": {
+      "Kelmarsh": 6,
+      "Penmanshiel": 14
+    },
+    "held_out": "Nov-Dec 2023 sealed, untouched"
+  },
+  "evaluation": {
+    "run_window_utc": "2026-11-27T02:01:47Z/2026-11-27T06:31:31Z",
+    "gpu": "FlyGCL GPU5, single serial queue, 18/18 rc=0, zero failures",
+    "scoring": "per-turbine RMSE/MAE -> equal-weight farm mean, farms separate; bands (0,1]/(1,6]/(6,12]/(12,24]h; power nRMSE=RMSE/2050kW; restored scale (residual + base/NWP added back); no clipping",
+    "points_per_target": 3567600,
+    "valid_points_per_target": 3549843,
+    "masked_points_per_target": 17757,
+    "common_keys_and_mask_sha256": "0cbf9883c59b3d5f6aa2d881a8d8ef41af2c6a3e7c7417f03bf1e98d7fe567fd"
+  },
+  "baselines": {
+    "baseline__nwp_only": "prediction = NWP wind (restore column of W_NWP_ERROR), same mask, wind m/s",
+    "baseline__power_base_only": "prediction = CatBoost base (restore column of P_BASE_RESIDUAL), same mask, kW",
+    "baseline__wind_persistence": "last observed wind speed repeated 144 steps (W_DIRECT cache hist)",
+    "baseline__wind_day_ahead": "same 10-min slot previous day = last 144 hist points (W_DIRECT cache hist)",
+    "gap": "power persistence / day-ahead not computed: no observed-power history in cache"
+  },
+  "external_artifacts": {
+    "run_dir": "FlyGCL:/data2/zian/kp_runs/fm-finetune-20261126-share3",
+    "points": "full_eval/points/*.parquet (18 files, ~1.1GiB, per-point pred/label/mask/restore; sha256 in full_eval/retrieval_20261127/points.sha256)",
+    "scores_meta": "full_eval/{scores,meta}/*.json",
+    "dispatch": "full_eval/dispatch_state.json, dispatch_stdout.log, logs/",
+    "power_base_contract": "FlyGCL:/data2/zian/kp_runs/KP-2026-11-26-basefit-01",
+    "local_retrieval": "gpu-watch/full-evaluation/raw/ (offline mirror of scores/meta/hashes/baselines)",
+    "access_and_retention": "Authorized FlyGCL SSH access required; producer retains local mirror; no public download URL or long-term retention SLA; update record before relocation or cleanup."
+  },
+  "verification": {
+    "codex_independent": "all 18 targets per-turbine/farm/band recompute max diff 1.71e-13; transport hashes pass (gpu-watch/full-evaluation/codex-final-check.json, codex-adapter-identity.json)",
+    "kimi_cpu_recheck": "18/18 recompute diff 0.0; common keys identical; within-block label/mask/restore identical; restore identity 0.0; residual<->restored equivalence <=1.14e-13",
+    "checkpoint_replay": "pending - no checkpoint-to-prediction spot replay this round (training-time save/reload checks exist)",
+    "held_out": "Nov-Dec test labels never read"
+  },
+  "known_limitations": [
+    "single seed (42), validation set only",
+    "checkpoint-to-prediction replay not yet sampled",
+    "power persistence/day-ahead baselines missing (no observed-power history in cache)",
+    "SCADA timestamp start semantics unconfirmed",
+    "chronos wind predictions include small negative values, kept unclipped per protocol"
+  ],
+  "publication_validation": {
+    "aggregate_rows": 2244,
+    "targets": 22,
+    "all_csv_rows_checked_against_external_scores": true,
+    "source_modules_sha256_matched": 11,
+    "csv_sha256": "c23369e99173730a129f93a4ae3ad425143d88fe61443304b9826ba989261df3",
+    "figure_sha256": "863c39f14a6541d1a4e61d6470f4cb7c54bf8782cbac513375d05bcaf0a932e7",
+    "summarizer_sha256": "84cd8966786337ef8326346cd45b0b2dca6007a86b6518cd1d155355108d3f6c",
+    "main_figure_visually_checked_by_codex": true
+  }
+}
