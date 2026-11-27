@@ -1,19 +1,23 @@
 # kp_basefit — CPU power base + wind contract (stage 2026-11-26)
 
-Task sheet: `kimi-task-base-fit.md`. CPU only. Data and full predictions live
+See [K&P frozen baseline handoff](../../docs/kp_frozen_baseline_handoff.md) for
+input tiers, forecast outputs, residual reconstruction and comparison scope.
+CPU only. Data and full predictions live
 outside the repo (default `/data2/zian/kp_runs/KP-2026-11-26-basefit-01`);
 this directory holds code and the light `config.json`.
 
 ## Pipeline
 
-Run from the repo root with the kp env:
+Run from the wind prediction `code` directory with the kp environment.
+The checked-in configs point to the original run. Copy a config and set
+`data_root` and a fresh `run_root` before refitting:
 
 ```bash
 PY=/data2/zian/miniconda3/envs/kp/bin/python
 cd /data2/zian/workspaces/fire_wind_power/parts/wind_prediction/code
-$PY -m kp_basefit.run_all                          # full run, all stages
-$PY -m kp_basefit.run_all kp_basefit/config.pilot.json   # small pilot
-$PY -m kp_basefit.run_all --stages=features,train_base   # subset
+$PY -m kp_basefit.run_all "$NEW_CONFIG"            # full run, all stages
+$PY -m kp_basefit.run_all "$NEW_PILOT_CONFIG"      # copy config.pilot.json first
+$PY -m kp_basefit.run_all "$NEW_CONFIG" --stages=features,train_base
 ```
 
 Stages: `nwp_stats` (per-member 10-min interpolation of the origin-visible
