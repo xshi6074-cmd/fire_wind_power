@@ -1,6 +1,6 @@
 # Block 1 · Phase 3：Jensen 物理基线（第一版）
 
-> 代码：[src/block1/physical.py](../../src/block1/physical.py) · 参数：[configs/physical.yaml](../../configs/physical.yaml)
+> 代码：[src/block1/physical.py](../../code/src/block1/physical.py) · 参数：[configs/physical.yaml](../../code/configs/physical.yaml)
 > 产物：`data/physical/<site>/power_curve.parquet`、`wake_table.parquet`
 
 ---

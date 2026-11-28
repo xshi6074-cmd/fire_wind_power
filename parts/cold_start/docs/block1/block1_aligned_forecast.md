@@ -1,6 +1,6 @@
 # Block 1 · 对齐 forecast v0（24 × 1 h）
 
-> 脚本：[scripts/aligned_forecast_baseline.py](../../scripts/aligned_forecast_baseline.py)
+> 脚本：[scripts/aligned_forecast_baseline.py](../../code/scripts/aligned_forecast_baseline.py)
 > 结果：`data/features/_aligned_forecast_metrics.csv`
 > 目的：把评测口径从“同刻 nowcast”切到队友的 forecast 口径，先看同一量级下我们站在哪。
 
@@ -27,7 +27,7 @@
 | Penmanshiel | P_phy 曲线 | 418.8 | 418.6 | 419.1 | 418.8 |
 | Penmanshiel | LGBM | **381.2** | **355.5** | 378.7 | 394.6 |
 
-![Aligned forecast](assets/block1/fig03_aligned_forecast_rmse.png)
+![Aligned forecast](../../results/block1_20261129/figures/fig03_aligned_forecast_rmse.png)
 
 > 图 3：逐机 RMSE 随 lead 的变化。曲线基线在 ERA5 完美气象下不随 lead 衰减；persistence 衰减最快；LGBM 短 lead 最好，长 lead 被曲线反超（Kelmarsh）。
 

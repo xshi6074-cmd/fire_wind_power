@@ -1,0 +1,24 @@
+# 20261129_block1 结果记录
+
+- 问题／假设：新建风电场冷启动（目标场约 30 天）需要一条可复用的数据—物理—特征链路；在接入 GEFS 前，先用 ERA5 评估物理基线与数据基线的量级与口径。
+- 产生结果的代码提交：`c14289f`（冷启动：Block 1 代码、报告与结果）。
+- 入口、命令与配置：
+  - 清洗：`python -m src.block1.cleaning --site all --years 2016-2024`
+  - 物理：`python -m src.block1.physical wake-table --site all`；`p-phy --site all --years 2016-2024`
+  - 特征：`python -m src.block1.features --site all --years 2016-2024`
+  - 合成：`python -m src.block1.synthetic --farms 12 --hours 17520 --seed 7`
+  - 基线：`python scripts/baseline_lgbm.py`
+  - 冷启动：`python scripts/coldstart_experiment.py`
+  - 对齐 forecast：`python scripts/aligned_forecast_baseline.py`
+- 数据版本／指纹、预处理、筛选及划分：Kelmarsh v4 / Penmanshiel v3（Zenodo，md5 入库，`data/raw/_manifest.jsonl`）；2016–2024 10-min，三层掩码后 8.60 M 行。暖启动：train ≤2020 / valid 2021 / test ≥2022，只保留满编机组。冷启动：目标场 2021-12 30 天，测试 2022–2023。对齐 forecast：2023-01→09 / 09→11 / 11→12（11–12 测试）。
+- 依赖、设备、必要环境及随机种子：`.venv` Python 3.12，LightGBM 4.7；随机种子 0（冷启动实验单 seed）。
+- 指标定义、单位、样本范围与聚合：功率 RMSE/MAE/Bias（kW）；暖启动与冷启动为场站级；对齐 forecast 为先逐机、再场内等权，lead 分段 1–6/7–12/13–24 h。
+- 直接对照与实际变化：
+  - 暖启动：P_phy 1536.8/4894.0 → LGBM 491.7/1038.7 kW（K/P）。
+  - 冷启动：物理+30 天因子 4885.6 → 源场直接迁移 2452.0 → 30 天微调 1246.5 kW（P）。
+  - 对齐 forecast：曲线 317.5/418.8 → LGBM 337.1/381.2 kW（K/P，逐机）。
+- 主要结果：见 `tables/` 下 CSV；三张主图在 `figures/`。
+- 主图、汇总表与绘图入口：`figures/fig01_baseline_metrics.png`、`fig02_coldstart_rmse.png`、`fig03_aligned_forecast_rmse.png`；绘图脚本在 `code/scripts/make_*_figure.py`。
+- 外部详细产物位置与获取方式：原始/中间 parquet 未入库（`data/` 忽略）；全量数据可由 `download.py` 重拉，清洗/物理/特征脚本可重建。
+- 实际检查及其范围：三套 pipeline 全量运行通过；P_clean 覆盖 84–99.8%；P_phy 年偏差 −6.9%~+6.0%（K）、−3.2%~+0.8%（P）；暖启动/冷启动/对齐三组指标已复算。
+- 状态（有效／待复核／被替代）、原因与去向：待复核。P_phy 标定与功率曲线使用了全期数据（冷启动实验有轻度泄漏）；forecast v0 为 24×1 h、天气为 ERA5，不能与 GEFS 144×10 min 直接同表。下一步：30 天重标定、144×10 min、GEFS 桥接。

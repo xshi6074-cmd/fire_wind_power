@@ -1,6 +1,6 @@
 # Block 1 · 冷启动第一版：Kelmarsh → Penmanshiel
 
-> 脚本：[scripts/coldstart_experiment.py](../../scripts/coldstart_experiment.py)
+> 脚本：[scripts/coldstart_experiment.py](../../code/scripts/coldstart_experiment.py)
 > 结果：`data/features/_coldstart_metrics.csv`
 > 目标场 Penmanshiel，源场 Kelmarsh；目标场只给 **2021-12 的 30 天**，测试 **2022–2023**。
 
@@ -38,9 +38,9 @@
 | D 目标场 30 天从零 | 1385.1 | 823.7 | −390.2 | ~0.97 |
 | *参考：warm start（目标场 5 年）* | *1058.2* | *547.8* | *+149.4* | *~0.986* |
 
-![Cold start RMSE](assets/block1/fig02_coldstart_rmse.png)
+![Cold start RMSE](../../results/block1_20261129/figures/fig02_coldstart_rmse.png)
 
-> 图 2：五条冷启动对照线的 RMSE，黑色虚线是 warm-start 上界（1,058 kW）。图由 [make_coldstart_figure.py](../scripts/make_coldstart_figure.py) 生成，索引见 [assets/block1/README.md](assets/block1/README.md)。
+> 图 2：五条冷启动对照线的 RMSE，黑色虚线是 warm-start 上界（1,058 kW）。图由 [make_coldstart_figure.py](../../code/scripts/make_coldstart_figure.py) 生成，索引见 [../../results/block1_20261129/figures/README.md](../../results/block1_20261129/figures/README.md)。
 
 ## 4. 解读
 

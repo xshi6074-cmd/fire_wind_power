@@ -1,6 +1,6 @@
 # Block 1 · Phase 4：特征表（给 2/3/4/5 号）
 
-> 代码：[src/block1/features.py](../../src/block1/features.py)
+> 代码：[src/block1/features.py](../../code/src/block1/features.py)
 > 产物：`data/features/<site>/<site>_features_<year>.parquet`（18 个文件，共 104.6 MB）
 
 ## 1. 粒度与主键

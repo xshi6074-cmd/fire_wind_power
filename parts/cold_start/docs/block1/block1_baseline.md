@@ -1,6 +1,6 @@
 # Block 1 · Baseline：物理先验 vs LightGBM
 
-> 脚本：[scripts/baseline_lgbm.py](../../scripts/baseline_lgbm.py)
+> 脚本：[scripts/baseline_lgbm.py](../../code/scripts/baseline_lgbm.py)
 > 结果：`data/features/_baseline_metrics.csv`
 > 说明：这是**同场站时间外推**基线（warm start），不是冷启动；冷启动协议另做。
 > ⚠️ 口径警告：特征含目标时刻实测机舱风（`ws_farm_ms`），因此这是 **nowcast 而非 forecast**；且为场站总功率口径。与队友数字不可直接比较，诊断见 [08 基线口径诊断](08_基线口径诊断.md)。
@@ -33,9 +33,9 @@
 - 直接预测与“物理 + 残差”几乎打平（残差版 MAE 略好）；说明 P_phy 提供的信息大部分能被树模型自己学出来，但在小样本/冷启动下残差版更稳，后续以它为主。
 - Penmanshiel 的 P_phy RMSE 明显大于 Kelmarsh（4.9 vs 1.5 MW），主要来自 14 台机的聚合误差与 ERA5 驱动偏差，不是尾流模型。
 
-![Baseline metrics](assets/block1/fig01_baseline_metrics.png)
+![Baseline metrics](../../results/block1_20261129/figures/fig01_baseline_metrics.png)
 
-> 图 1：左/中为两场站三种模型的 RMSE、MAE；右为 Penmanshiel 2022-01-08 至 01-15 的测试周，黑线观测、灰虚线 P_phy、蓝线 P_phy+残差。图由 [make_baseline_figure.py](../scripts/make_baseline_figure.py) 生成，索引见 [assets/block1/README.md](assets/block1/README.md)。
+> 图 1：左/中为两场站三种模型的 RMSE、MAE；右为 Penmanshiel 2022-01-08 至 01-15 的测试周，黑线观测、灰虚线 P_phy、蓝线 P_phy+残差。图由 [make_baseline_figure.py](../../code/scripts/make_baseline_figure.py) 生成，索引见 [../../results/block1_20261129/figures/README.md](../../results/block1_20261129/figures/README.md)。
 
 ## 3. 这不是冷启动
 

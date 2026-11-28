@@ -1,6 +1,6 @@
 # Block 1 · Phase 2：三层清洗掩码与 P_clean
 
-> 代码：[src/block1/cleaning.py](../../src/block1/cleaning.py) · 规则：[configs/cleaning_rules.yaml](../../configs/cleaning_rules.yaml)
+> 代码：[src/block1/cleaning.py](../../code/src/block1/cleaning.py) · 规则：[configs/cleaning_rules.yaml](../../code/configs/cleaning_rules.yaml)
 > 输入：`data/raw/<site>/*.zip`（Greenbyte 年度导出）
 > 输出：`data/cleaned/<site>/<site>_10min_<year>.parquet` + `data/cleaned/_summary.csv`
 

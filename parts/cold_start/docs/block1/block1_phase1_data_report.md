@@ -10,8 +10,8 @@
 | 项 | 结果 |
 |---|---|
 | 目录结构 | `data/{raw,cleaned,physical,synthetic,features}`、`src/block1/`、`configs/` 已建好 |
-| 机型配置 | [configs/turbine_params.yaml](../../configs/turbine_params.yaml)，含 6 + 14 台机位坐标（局部 ENU） |
-| 下载脚本 | [src/block1/download.py](../../src/block1/download.py)：Zenodo 并行下载 + md5 校验 + 断点续传 + manifest；ERA5 走 cdsapi |
+| 机型配置 | [configs/turbine_params.yaml](../../code/configs/turbine_params.yaml)，含 6 + 14 台机位坐标（局部 ENU） |
+| 下载脚本 | [src/block1/download.py](../../code/src/block1/download.py)：Zenodo 并行下载 + md5 校验 + 断点续传 + manifest；ERA5 走 cdsapi |
 | Kelmarsh v4 | 9 个年度 SCADA zip，3.69 GB，2016–2024，6 台 Senvion MM92 |
 | Penmanshiel v3 | 20 个 SCADA zip，7.36 GB，2016–2024，14 台 Senvion MM82（无 WT03） |
 | 溯源 | `data/raw/_manifest.jsonl`（49 条，含 DOI/许可/md5/URL）、`data/raw/_inventory.csv` |

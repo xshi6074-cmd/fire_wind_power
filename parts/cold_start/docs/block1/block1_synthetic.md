@@ -1,6 +1,6 @@
 # Block 1 · Phase 5：合成预训练样本
 
-> 代码：[src/block1/synthetic.py](../../src/block1/synthetic.py)
+> 代码：[src/block1/synthetic.py](../../code/src/block1/synthetic.py)
 > 产物：`data/synthetic/_farms.csv` + `data/synthetic/syn00…syn11.parquet`（12 个虚拟风场，210,240 行，13.8 MB）
 
 ## 1. 目的

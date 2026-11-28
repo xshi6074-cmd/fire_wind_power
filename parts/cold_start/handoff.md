@@ -46,7 +46,7 @@
 | 合成源域（12 场站） | `code/src/block1/synthetic.py` |
 | 基线/冷启动/对齐实验 | `code/scripts/{baseline_lgbm,coldstart_experiment,aligned_forecast_baseline}.py` |
 
-报告在 `docs/block1/`（9 篇），指标表与三张图在 `results/block1/`。
+报告在 `docs/block1/`（9 篇），指标表与三张图在 `results/block1_20261129/`。
 
 ### 主要数字
 
