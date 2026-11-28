@@ -6,6 +6,10 @@
 
 摘要：Kelmarsh／Penmanshiel 的 TimesFM2.5／Chronos2 LoRA 微调（12 臂）已完成训练与 Sep–Oct 共同验证（24,775 窗），风速与功率最佳均为 Chronos2 注意力 LoRA，详见[本轮结果](results/kp_fm_lora_20261127/README.md)；冻结 FM 功率差于 CatBoost base 单用、输出投影臂收益很小为负结果。此前六模型冻结对照与物理参考两组结果保留（见下，口径不同不互比）；Nov–Dec 测试封存。既有CNC站风速研究见下方既有工作。
 
+## K&P 功率 base 与冻结基线
+
+功率 base 已拟合并独立复算；队友按原配置表运行冻结基线的输入、命令与评分见 [冻结基线交接](docs/kp_frozen_baseline_handoff.md)，base 代码及验证记录均已合入。
+
 ## Kelmarsh／Penmanshiel：FM LoRA 微调（2026-11-27）
 
 三条路线（直接风速、风速−NWP、功率−base）× 两底座 × 两臂，seed 42、LoRA r8/alpha16、300 步。最佳：风速残差路线 Chronos2 QKVO 1.7786／2.3860 m/s（相对自身冻结 −7.8%／−11.6%）；功率 Chronos2 QKVO 332.13／419.93 kW（相对 base 单用 −4.14%／−1.64%）。评测代码、命令与外部产物恢复见[代码说明](code/fm_finetune/README.md)；逐点数据与权重留服务器（位置与哈希见结果记录）。待办：checkpoint 逐点重放抽验、SCADA 时间戳语义、功率持续性／前日同刻对照、输出臂弱效应分析与下一轮设计；不自动续训、不开测试集。

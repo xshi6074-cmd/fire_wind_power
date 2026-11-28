@@ -1,0 +1,45 @@
+{
+  "run_id": "KP-2026-11-26-basefit-01-pilot",
+  "data_root": "/data2/zian/kp_data",
+  "run_root": "/data2/zian/kp_runs/KP-2026-11-26-basefit-01/pilot",
+  "repo_root": "/data2/zian/workspaces/fire_wind_power",
+  "base_commit": "ceb6f08a884659a516f8fed062dd6b2649b58207",
+  "seed": 20261126,
+  "gefs_availability_lag_hours": 7,
+  "origins_start": "2023-01-01 00:00:00",
+  "origins_stop_exclusive": "2024-01-01 00:00:00",
+  "origin_freq_hours": 1,
+  "horizon_hours": 24,
+  "step_minutes": 10,
+  "debug_origins_per_partition": 72,
+  "partitions": {
+    "train": ["2023-01-01", "2023-09-01"],
+    "val": ["2023-09-01", "2023-11-01"],
+    "test": ["2023-11-01", "2024-01-01"]
+  },
+  "oof_blocks": [
+    {"fit": ["2023-01-01", "2023-01-02"], "predict": ["2023-01-02", "2023-01-03"]},
+    {"fit": ["2023-01-01", "2023-01-03"], "predict": ["2023-01-03", "2023-01-04"]}
+  ],
+  "final_fit": ["2023-01-01", "2023-09-01"],
+  "scada_timestamp_label_assumption": "start (assumption, not independently verified)",
+  "catboost": {
+    "iterations": 60,
+    "depth": 6,
+    "learning_rate": 0.1,
+    "l2_leaf_reg": 3.0,
+    "loss_function": "RMSE",
+    "random_seed": 20261126,
+    "thread_count": 32,
+    "allow_writing_files": false
+  },
+  "features": [
+    "nwp_ws_mean", "nwp_ws_std", "nwp_u_mean", "nwp_v_mean",
+    "nwp_temp_c", "nwp_pres_pa", "lead_hours",
+    "rated_power_kw", "hub_height_m", "rotor_diameter_m",
+    "model", "latitude", "longitude"
+  ],
+  "categorical_features": ["model"],
+  "lead_bins_h": [[0, 1], [1, 6], [6, 12], [12, 24]],
+  "hist_series": ["2022-12-25", "2023-11-01"]
+}
