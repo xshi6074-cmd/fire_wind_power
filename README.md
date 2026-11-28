@@ -10,6 +10,7 @@
 | 方向 | 工作目录 | 当前交接 |
 | --- | --- | --- |
 | 风速预测 | [parts/wind_prediction/](parts/wind_prediction/) | [handoff.md](parts/wind_prediction/handoff.md) |
+| 冷启动（30 天目标场） | [parts/cold_start/](parts/cold_start/) | [handoff.md](parts/cold_start/handoff.md) |
 | 尾流 | [parts/wake/](parts/wake/) | [handoff.md](parts/wake/handoff.md) |
 | 硬件配件问题 | [parts/hardware/](parts/hardware/) | [handoff.md](parts/hardware/handoff.md) |
 | 并网 | [parts/grid/](parts/grid/) | [handoff.md](parts/grid/handoff.md) |

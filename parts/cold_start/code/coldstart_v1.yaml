@@ -1,0 +1,70 @@
+# 冷启动协议 v1（Cross-site cold start, Kelmarsh → Penmanshiel）
+#
+# 约定：本文件只描述"允许用什么数据、怎么切"，不描述模型。
+# 任何改动都会改变 splits_v1.json 的哈希，旧结果必须重算并注明。
+# 相关文档：docs/07_队友仓库评估与冷启动接入方案.md §6.2
+
+protocol: coldstart_v1
+version: 1
+updated: "2026-11-28"
+
+time:
+  timezone: UTC
+  origin_freq_hours: 1          # 逐时起报
+  horizon_hours: 24             # 未来 24 h
+  step_minutes: 10              # 10 min 一个点 → 144 点
+  scada_available_offset_minutes: 10   # 假设：原始时间戳 +10 min 才可用（待发布方核实）
+  nwp_available_lag_hours: 7           # 假设：GEFS init + 7 h 可用（老产物用 6 h）
+
+target:
+  site: penmanshiel
+  rated_kw: 2050
+  exclude_turbines: ["T03"]     # 原始数据无 T03，实际 13 台
+  # 2023 年 1 月 WT01–T10 整月缺数据，据此排除见 windows.W0 的注释
+
+source:
+  sites: ["kelmarsh"]           # 真实源域；合成源域另列，不混入主表
+  role: real
+  synthetic_pool: data/synthetic   # syn00..syn11，仅用于"选源机制"实验
+
+split:
+  visible_days: 30
+  adapt_days: 25
+  calib_days: 5
+  min_test_days: 60
+  coverage:                 # 可见期数据可用性的判定阈值
+    hard: 0.5               # 低于此值视为该机组缺席 → 窗口不通过
+    warn: 0.9               # 低于此值告警（例如某台机半个月停机）
+    min_turbines: 10        # 目标场最少可用机组数
+
+seal:                            # 队友 FM 测试集（Nov–Dec），协议期内不读
+  - {start: "2023-11-01", end: "2024-01-01"}
+
+windows:
+  - id: W0_winter
+    visible_start: "2023-02-01"  # 原定 01-01，因 2023-01 WT01–T10 整月缺数据后移
+    test_days: 210               # → 2023-03-01..2023-08-31
+    note: 主窗口：30 天可见 + 6 个月测试
+  - id: W1_spring
+    visible_start: "2023-03-01"
+    test_days: 61                # → 2023-03-31..2023-05-31
+    note: 与 W0 的可见期相邻但测试期不同，用于季节稳健性
+  - id: W2_earlysummer
+    visible_start: "2023-05-01"
+    test_days: 61                # → 2023-05-31..2023-07-31
+  - id: W3_latesummer
+    visible_start: "2023-07-01"
+    test_days: 61                # → 2023-07-31..2023-09-30
+  - id: W4_autumn
+    visible_start: "2023-09-01"
+    test_days: 31                # → 2023-10-01..2023-10-31（受封存限制，测试最短，单列）
+    note: 测试期不足 min_test_days，按协议降级为附录窗口
+
+climatology:
+  source: "data/raw/era5/openmeteo_{site}_2016_2024.parquet"
+  column: ws100_ms
+  baseline_years: [2016, 2022]
+
+paths:
+  cleaned: "data/cleaned/{site}"
+  output: "data/coldstart"
