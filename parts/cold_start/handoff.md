@@ -61,3 +61,14 @@
 1. P_phy 的标定/功率曲线用了全期数据，冷启动实验存在轻度泄漏；需只用 30 天重拟合后重跑。
 2. forecast v0 是 24×1 h 且天气为 ERA5，不能与 GEFS 144×10 min 数字直接同表。
 3. 功率曲线是 SCADA 拟合（强于队友的制造商曲线），对比时需注明。
+
+### 2026-11-29 补充：路线 A（队友口径物理基线）
+
+复用队友的 `manufacturer_curves.json` 与 `kp_basefit/score.py`，在 2023 年 4 个冻结日（02/05/08/11-08）上跑厂家曲线 + ERA5 物理参考。实现与队友 `physical_reference.reference_power` 数值完全一致（最大差 0.0 kW），口径已通。
+
+| 场站 | 我们 P_ref（ERA5） | 队友 P_ref（GEFS） | 队友最佳模型 |
+|---|---|---|---|
+| Kelmarsh | 416.1 kW | 451.5 kW | 272.0 kW |
+| Penmanshiel | 412.9 kW | 591.2 kW | 434.8 kW |
+
+差异主要来自天气（ERA5 完美 vs GEFS 预报），Penmanshiel 沿海 GEFS 误差更大。下一步用 `acquire_gefs.py` 拉 4 日 GEFS 复现 451.5/591.2，再在同一天气下比模型。

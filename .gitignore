@@ -89,3 +89,6 @@ Thumbs.db
 # Cold start Block 1 main results
 !parts/cold_start/results/block1_20261129/*.csv
 !parts/cold_start/results/block1_20261129/figures/*.png
+
+!parts/cold_start/results/block1_align_physical_20261129/*.csv
+!parts/cold_start/results/block1_align_physical_20261129/figures/*.png
