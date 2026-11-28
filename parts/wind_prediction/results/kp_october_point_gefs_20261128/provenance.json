@@ -1,0 +1,147 @@
+{
+  "result_id": "kp_october_point_gefs_20261128",
+  "status": "corrected_input_order; full_metrics_verified",
+  "run_dir": "/data2/zian/kp_runs/october-supplement-fix1-20261128",
+  "supersedes_run": "/data2/zian/kp_runs/october-supplement-20261128",
+  "evaluation": {
+    "verdict": "passed",
+    "checked_utc": "2026-11-28T04:09:57.261451+00:00",
+    "run_dir": "/data2/zian/kp_runs/october-supplement-fix1-20261128",
+    "targets": {
+      "42": {
+        "verdict": "passed",
+        "rows": 3567600,
+        "valid_points": 3549843,
+        "label_max_roundtrip_error": 9.5367431640625e-07,
+        "canonical_label_metric_max_error": 8.881784197001252e-16,
+        "farms": {
+          "Kelmarsh": {
+            "rmse": 1.8074228377846733,
+            "mae": 1.4123311231252191
+          },
+          "Penmanshiel": {
+            "rmse": 2.1003564439024345,
+            "mae": 1.6181223169327998
+          }
+        },
+        "points_sha256": "e55d96f14cbae2e72ea76d12d1129424fb2b3da867ca6f944886b1cb248cf67c",
+        "checkpoint_sha256": "50bc50ec58594ac7a50b3a6882d53f8ea1a87de495329fe5c198ed16601435b2"
+      },
+      "43": {
+        "verdict": "passed",
+        "rows": 3567600,
+        "valid_points": 3549843,
+        "label_max_roundtrip_error": 9.5367431640625e-07,
+        "canonical_label_metric_max_error": 4.440892098500626e-16,
+        "farms": {
+          "Kelmarsh": {
+            "rmse": 1.8663966277126425,
+            "mae": 1.4365423397752466
+          },
+          "Penmanshiel": {
+            "rmse": 2.105383028799117,
+            "mae": 1.6431561451752421
+          }
+        },
+        "points_sha256": "0a2bc9991261b0dc597c6b1b7266cc99ebe19712afaf71af992ae7d1b3aad1dd",
+        "checkpoint_sha256": "a5584638a08c2c6af7226a0b5a8a094678420b1e21b0cf9e5e36587260b54edb"
+      },
+      "44": {
+        "verdict": "passed",
+        "rows": 3567600,
+        "valid_points": 3549843,
+        "label_max_roundtrip_error": 9.5367431640625e-07,
+        "canonical_label_metric_max_error": 4.440892098500626e-16,
+        "farms": {
+          "Kelmarsh": {
+            "rmse": 1.7486195040057284,
+            "mae": 1.3655389008145837
+          },
+          "Penmanshiel": {
+            "rmse": 2.141920675461427,
+            "mae": 1.6598860460646863
+          }
+        },
+        "points_sha256": "a14da9a88c315e5a9f5ce117af39182fe400ffcce50eebba7dca677449fc9581",
+        "checkpoint_sha256": "9b51e244796b339f64ef9fa17c92b5b7c28de8579fbb243aaa08ead9eda1862b"
+      },
+      "ensemble": {
+        "verdict": "passed",
+        "rows": 3567600,
+        "valid_points": 3549843,
+        "label_max_roundtrip_error": 0.0,
+        "canonical_label_metric_max_error": 4.440892098500626e-16,
+        "farms": {
+          "Kelmarsh": {
+            "rmse": 1.765903360121696,
+            "mae": 1.3733128158091221
+          },
+          "Penmanshiel": {
+            "rmse": 2.058877124588883,
+            "mae": 1.592781968555334
+          }
+        },
+        "points_sha256": "cc60d9abcb4ec840b1422f16c1ad7ae7359ac3c16fbe15538e5a767eb7b94d82"
+      }
+    },
+    "same_fm_keys_mask": true,
+    "canonical_label_scoring": true,
+    "ensemble_is_pointwise_mean": true
+  },
+  "input_verification": {
+    "verdict": "passed",
+    "nonfirst_records_checked": 6283,
+    "farms": [
+      "Kelmarsh",
+      "Penmanshiel"
+    ],
+    "reorder_idempotent": true,
+    "target_history_ids_geometry_aligned": true,
+    "current_code_sha256": {
+      "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "dataset.py": "09ecb8d21b6c17b33982611273f74bf094d29066c83b7bb5f4d22123eb23c827",
+      "dispatch.py": "79e231f4a700f0ee9871fadad15e939ed41dc887d5042df2d66aea22e340fd92",
+      "model.py": "86cebd39128387918ce25e5123190afc35ed0e6b4d2499df351b3dd425ac8124",
+      "rescore.py": "85803f238d0ca83f9999fdaf241de9b0719ee90da5958529f7ea90535b73cb26",
+      "summarize.py": "12bfcac0d7e674174c545153dee9d54e0f32bc39659cab8668a48777769da484",
+      "train_eval.py": "821f105cc07e2a0f85151e1f0f0571abb018cd39bdf9a1edd1bcc78c77f363bd"
+    }
+  },
+  "summary_fix1_sha256": "68dbeef54bf9c7765aabd883a292db085373e61b27323e3e808d227d5d511b64",
+  "metrics_csv_sha256": "d651eb153f1a2de045850bb5ba8f10eb2ed0ca971485227c9ec26ec3ae8d7f54",
+  "code_policy": "No source code committed per user request. Code hashes are collection-time fingerprints, not a claimed tracked training commit.",
+  "training": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "gpus": [
+      5,
+      6,
+      7
+    ],
+    "lr": 0.001,
+    "batch": 64,
+    "max_epochs": 60,
+    "patience": 10,
+    "best_epochs": [
+      2,
+      1,
+      2
+    ]
+  },
+  "training_data": {
+    "train_windows": 75015,
+    "validation_windows": 24775,
+    "train": "2023-03 through 2023-08",
+    "validation": "2023-09 through 2023-10",
+    "test": "2023-11/12 sealed"
+  },
+  "environment": {
+    "python": "3.11.15",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.0.2"
+  },
+  "ensemble_note": "Pointwise mean of three predictions scored separately; seed spread is population standard deviation."
+}

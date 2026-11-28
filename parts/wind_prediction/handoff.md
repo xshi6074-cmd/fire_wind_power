@@ -1,6 +1,8 @@
 # 风速与功率预测交接
 
-更新时间：2026-11-27。
+2026-11-28补充：十月结构的单点GEFS适配修正版已完成三seed训练和共同验证；[结果入口](results/kp_october_point_gefs_20261128/README.md)。三seed平均RMSE 1.8075 / 2.1159 m/s，集成 1.7659 / 2.0589；本站顺序缺陷首跑已替代，正式评分与FM同标签/mask。本次只补结果，不提交代码。
+
+更新时间：2026-11-28。
 
 摘要：Kelmarsh／Penmanshiel 的 TimesFM2.5／Chronos2 LoRA 微调（12 臂）已完成训练与 Sep–Oct 共同验证（24,775 窗），风速与功率最佳均为 Chronos2 注意力 LoRA，详见[本轮结果](results/kp_fm_lora_20261127/README.md)；冻结 FM 功率差于 CatBoost base 单用、输出投影臂收益很小为负结果。此前六模型冻结对照与物理参考两组结果保留（见下，口径不同不互比）；Nov–Dec 测试封存。既有CNC站风速研究见下方既有工作。
 
