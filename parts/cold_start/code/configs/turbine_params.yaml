@@ -1,0 +1,78 @@
+# 各风场机型与机位参数（Block 1 / PyWake + FLORIS 共用）
+#
+# 数据来源：
+#   - Kelmarsh v4   Zenodo 10.5281/zenodo.16807551 -> Kelmarsh_WT_static.csv
+#   - Penmanshiel v3 Zenodo 10.5281/zenodo.16807304 -> Penmanshiel_WT_static.csv
+# 机位坐标由静态表经纬度换算：以风场质心为原点的局部 ENU 平面（x 东, y 北, 单位 m），
+# 仅用于 PyWake 布局；跨场站比较仍以经纬度为准。
+#
+# 注意：
+#   1. 两场机型不同。Kelmarsh = Senvion MM92（转子 92 m，6 台，其中 KWF3/KWF6 轮毂 68.5 m），
+#      Penmanshiel = Senvion MM82（转子 82 m，14 台，无 WT03，轮毂统一 59 m）。
+#   2. v_cut_in / v_rated / v_cut_out 为 IEC 类机型的先验占位值，
+#      后续用 SCADA 分箱功率曲线拟合后覆盖（见 cleaning.py 输出的 power_curve 表）。
+
+defaults:
+  air_density_ref: 1.225   # kg/m^3, IEC 标准状态
+  shear_exponent: 0.14     # 初始值，后续由 SCADA 多高度风速或 ERA5 拟合
+  v_cut_in: 3.0
+  v_rated: 12.0
+  v_cut_out: 25.0
+
+kelmarsh:
+  name: Kelmarsh
+  country: UK
+  manufacturer: Senvion
+  model: MM92
+  n_turbines: 6
+  hub_height: 78.5          # m, 名义值；KWF3/KWF6 为 68.5 m，见 layout.z
+  rotor_diameter: 92.0      # m
+  rated_power: 2050         # kW
+  v_cut_in: 3.0
+  v_rated: 12.0
+  v_cut_out: 25.0
+  air_density_ref: 1.225
+  shear_exponent: 0.14
+  latitude: 52.401461
+  longitude: -0.943105
+  layout_crs: local_enu_m
+  layout:
+    - {id: KWF1, x: -273.6, y:  -94.7, z: 78.5, latitude: 52.400604, longitude: -0.947133}
+    - {id: KWF2, x: -436.2, y:  120.5, z: 78.5, latitude: 52.402551, longitude: -0.949527}
+    - {id: KWF3, x:  -73.7, y:  262.3, z: 68.5, latitude: 52.403834, longitude: -0.944190}
+    - {id: KWF4, x:  132.8, y: -296.2, z: 78.5, latitude: 52.398781, longitude: -0.941150}
+    - {id: KWF5, x:  174.4, y:   93.6, z: 78.5, latitude: 52.402308, longitude: -0.940537}
+    - {id: KWF6, x:  476.2, y:  -85.5, z: 68.5, latitude: 52.400687, longitude: -0.936093}
+
+penmanshiel:
+  name: Penmanshiel
+  country: UK
+  manufacturer: Senvion
+  model: MM82
+  n_turbines: 14            # 现场 15 个编号，WT03 不存在
+  hub_height: 59.0
+  rotor_diameter: 82.0
+  rated_power: 2050
+  v_cut_in: 3.0
+  v_rated: 12.0
+  v_cut_out: 25.0
+  air_density_ref: 1.225
+  shear_exponent: 0.14
+  latitude: 55.903676
+  longitude: -2.291962
+  layout_crs: local_enu_m
+  layout:
+    - {id: T01, x: -900.3, y: -129.8, z: 59.0, latitude: 55.902502, longitude: -2.306389}
+    - {id: T02, x: -580.7, y: -405.5, z: 59.0, latitude: 55.900008, longitude: -2.301268}
+    - {id: T04, x: -669.5, y:  250.5, z: 59.0, latitude: 55.905943, longitude: -2.302690}
+    - {id: T05, x: -399.7, y:  -42.3, z: 59.0, latitude: 55.903294, longitude: -2.298367}
+    - {id: T06, x: -125.1, y: -301.3, z: 59.0, latitude: 55.900951, longitude: -2.293967}
+    - {id: T07, x:  131.4, y: -545.6, z: 59.0, latitude: 55.898741, longitude: -2.289856}
+    - {id: T08, x: -334.0, y:  468.5, z: 59.0, latitude: 55.907915, longitude: -2.297314}
+    - {id: T09, x:    9.7, y:  145.2, z: 59.0, latitude: 55.904990, longitude: -2.291806}
+    - {id: T10, x:  273.1, y:  -71.2, z: 59.0, latitude: 55.903032, longitude: -2.287585}
+    - {id: T11, x:  598.5, y: -312.2, z: 59.0, latitude: 55.900852, longitude: -2.282371}
+    - {id: T12, x:   60.9, y:  555.6, z: 59.0, latitude: 55.908703, longitude: -2.290986}
+    - {id: T13, x:  379.1, y:  370.3, z: 59.0, latitude: 55.907026, longitude: -2.285887}
+    - {id: T14, x:  643.5, y:  151.8, z: 59.0, latitude: 55.905050, longitude: -2.281650}
+    - {id: T15, x:  913.2, y: -134.1, z: 59.0, latitude: 55.902463, longitude: -2.277329}

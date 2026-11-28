@@ -1,0 +1,18 @@
+# Block 1 / Phase 3 物理基线参数
+# 先用 Jensen(NOJ) 解析模型验证基准，再换 FLORIS。
+
+wake:
+  model: NOJ
+  k: 0.075                 # 陆上尾流衰减系数；Jensen 常用 0.075
+  wd_step_deg: 5
+  ws_step_ms: 0.5
+  ws_max_ms: 25.0
+
+curve:
+  bin_ms: 0.5
+  min_samples: 100
+  stat: mean              # 用分箱均值而非中位数：中位数会低估平均功率约 8–10%（功率分布右偏）
+
+density:
+  ref_kg_m3: 1.225
+  # P_phy 用 IEC 等效风速修正：v_eq = v * (rho/rho_ref)^(1/3)

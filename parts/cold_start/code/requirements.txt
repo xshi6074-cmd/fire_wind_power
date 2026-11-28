@@ -1,0 +1,28 @@
+# Block 1 环境（Python 3.12）
+#
+# 复现：
+#   python -m venv .venv
+#   .venv\Scripts\python.exe -m pip install -r requirements.txt
+#
+# 精确的传递依赖版本见 requirements.lock.txt（由 .venv 的 pip freeze 生成）。
+# 说明：PyPI 包名是 py-wake（不是 pywake）；FLORIS 包名是 floris。
+
+numpy>=2.0,<3
+pandas>=2.0,<4
+scipy>=1.11
+xarray>=2024.6.1
+netCDF4>=1.6
+h5netcdf>=1.0
+pyarrow>=14
+scikit-learn>=1.4
+lightgbm>=4.0
+matplotlib>=3.8
+seaborn>=0.13
+pyyaml>=6.0
+requests>=2.31
+openpyxl>=3.1
+cdsapi>=0.7
+
+# 尾流/物理
+floris==4.7
+py-wake==2.6.20

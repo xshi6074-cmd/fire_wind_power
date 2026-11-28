@@ -1,0 +1,49 @@
+# Block 1 / Phase 2 三层清洗掩码规则
+# 阈值先按文献与 IEC 惯例给初值，跑完一年后按分位数回看再调。
+
+grid:
+  freq_minutes: 10          # 原始采样间隔
+  tz: UTC
+
+l1_availability:
+  availability_min: 1.0     # Data Availability < 1 视为不可用
+  max_gap_minutes: 30       # 连续缺测超过该值才记 l1_gap（短缺口由 l1_missing 覆盖）
+
+l2_physical:
+  rated_tolerance: 1.05     # 功率超过额定 5% 视为异常
+  power_min_kw: -30.0       # 低于该值视为异常负功率（-30 以内是自耗电正常范围）
+  ws_min_ms: 0.0
+  ws_max_ms: 40.0
+  low_ws_power_kw: 50.0     # 风速 < 1.5 m/s 却有 > 50 kW 出力
+  low_ws_threshold_ms: 1.5
+  yaw_mismatch_deg: 30.0    # 风向与机舱夹角
+  yaw_min_power_kw: 100.0
+  stuck_window: 6           # 连续 6 个 10-min（1 h）功率不变
+  stuck_ws_std_ms: 1.0      # 同时段风速标准差需大于该值，才判为功率卡死
+  icing_temp_c: 0.0
+  icing_power_frac: 0.1     # 温度 < 0 且出力 < 10% 额定、风速 > 切入
+  icing_min_ws_ms: 3.0
+
+l3_consistency:
+  curve_bin_ms: 0.5         # 功率曲线分箱宽度
+  curve_min_samples: 30     # 每箱最少样本
+  curve_z_bin_ms: 1.0       # 残差稳健 z 分数的分箱宽度（按风速段各自标准化）
+  curve_z_thresh: 5.0       # 残差稳健 z 分数阈值
+  underperform_kw: 150.0    # 单机单日残差中位数低于该值
+  underperform_min_samples: 72   # 单日至少 72 个有效点（12 h）
+  # 限功率：原始 setpoint 列是“可用功率”语义而非限值，不能直接比额定；
+  # 改用“实际功率和设定值都明显低于期望功率”来判定。
+  curtail_power_frac: 0.80       # 实际功率 < 期望曲线 × 0.8
+  curtail_setpoint_frac: 0.90    # 设定值 < 期望曲线 × 0.9
+  curtail_min_expected_kw: 100.0 # 期望功率太小时不判
+
+# 哪些 flag 会把 p_clean 置为 NaN（其余只做标记，保留功率）
+hard_flags:
+  - l1_missing
+  - l1_nan
+  - l1_unavailable
+  - l2_negative
+  - l2_over_rated
+  - l2_ws_invalid
+  - l2_power_ws_mismatch
+  - l2_stuck

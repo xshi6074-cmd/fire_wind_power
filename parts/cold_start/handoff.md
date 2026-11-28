@@ -28,3 +28,36 @@
 ## 下一步
 
 先做 B0/B1/B2 三个基线（持续、物理曲线、目标场 30 天从零），跑通后与 `wind_prediction` 做一次口径对齐实验：同一窗口同一 mask 下各算一遍厂商曲线物理基线，差值 <2% 才算打通。
+
+---
+
+## 2026-11-29 更新：Block 1 全链路落地
+
+摘要：数据→清洗→物理基线→特征→合成源域已全部实现并全量运行；补跑同场站暖启动基线、30 天冷启动对照、以及与 `wind_prediction` 对齐的 forecast v0。**天气仍是 ERA5（非 GEFS），forecast v0 为 24×1 h，不是 144×10 min。**
+
+### 新增入口
+
+| 内容 | 入口 |
+|---|---|
+| 原始数据下载/登记 | `code/src/block1/download.py`（`zenodo`/`era5`/`openmeteo`/`ingest`） |
+| 三层清洗与 P_clean | `code/src/block1/cleaning.py` + `code/configs/cleaning_rules.yaml` |
+| 功率曲线/尾流表/P_phy | `code/src/block1/physical.py` + `code/configs/physical.yaml` |
+| 场站特征表（40 列） | `code/src/block1/features.py` |
+| 合成源域（12 场站） | `code/src/block1/synthetic.py` |
+| 基线/冷启动/对齐实验 | `code/scripts/{baseline_lgbm,coldstart_experiment,aligned_forecast_baseline}.py` |
+
+报告在 `docs/block1/`（9 篇），指标表与三张图在 `results/block1/`。
+
+### 主要数字
+
+| 实验 | Kelmarsh | Penmanshiel | 说明 |
+|---|---|---|---|
+| 暖启动 P_phy → LGBM | 1537 → 492 kW | 4894 → 1039 kW | 同场站时间外推，场站级 |
+| 冷启动（30 天 + 源场微调） | — | 1247 kW | 目标场 2021-12 30 天，测试 2022–2023 |
+| 对齐 forecast v0（逐机） | 曲线 318 / LGBM 337 kW | 曲线 419 / LGBM 381 kW | 24×1 h，ERA5 完美气象 |
+
+### 未解决
+
+1. P_phy 的标定/功率曲线用了全期数据，冷启动实验存在轻度泄漏；需只用 30 天重拟合后重跑。
+2. forecast v0 是 24×1 h 且天气为 ERA5，不能与 GEFS 144×10 min 数字直接同表。
+3. 功率曲线是 SCADA 拟合（强于队友的制造商曲线），对比时需注明。
