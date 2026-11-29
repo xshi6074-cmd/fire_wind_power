@@ -1,0 +1,6 @@
+method,kelmarsh_rmse,penmanshiel_rmse
+persistence,529.2,672.9
+P_ref ERA5,416.1,412.9
+P_ref GEFS (ours),452.3,601.3
+P_ref GEFS (theirs),451.5,591.2
+their best model,272.0,434.8
