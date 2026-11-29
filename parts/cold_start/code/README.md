@@ -1,42 +1,42 @@
 # 冷启动 code
 
-目前只有一件东西：**切分清单生成器**。它把协议落成机器可读的窗口表，并在生成时做数据检查——很多窗口错误是在这一步暴露的，而不是训练时。
+冷启动方向的代码入口。当前包含两块：**Block 1 数据/物理/特征管线**，以及**与 `wind_prediction` 对齐的实验脚本**。
 
 ## 入口
 
-```bash
-python splits.py --config coldstart_v1.yaml --root <数据根目录>
-# 可选：--no-availability 跳过覆盖率检查（快，适合改窗口时反复跑）
-#      --out <目录>      覆盖默认输出位置
-```
+| 内容 | 命令 |
+|---|---|
+| 原始数据下载/登记 | `python -m src.block1.download zenodo`、`era5`、`openmeteo`、`ingest`、`status` |
+| 三层清洗 → P_clean | `python -m src.block1.cleaning --site all --years 2016-2024` |
+| 功率曲线 / 尾流表 / P_phy | `python -m src.block1.physical wake-table --site all`；`p-phy --site all --years 2016-2024` |
+| 场站特征表 | `python -m src.block1.features --site all --years 2016-2024` |
+| 合成源域 | `python -m src.block1.synthetic --farms 12 --hours 17520 --seed 7` |
+| 暖启动基线 | `python scripts/baseline_lgbm.py` |
+| 30 天冷启动对照 | `python scripts/coldstart_experiment.py` |
+| 对齐 forecast v0（ERA5） | `python scripts/aligned_forecast_baseline.py` |
+| 队友口径物理基线（ERA5） | `python scripts/align_teammate_physical.py` |
+| GEFS 天气链物理基线 | `python scripts/gefs_p_ref.py` |
+| 冷启动切分清单 | `python splits.py --config coldstart_v1.yaml --root <数据根目录>` |
+
+绘图：`scripts/make_*_figure.py`，输出到 `docs/block1` 引用的 `results/<run>/figures/`。
+
+## 环境
+
+- Python 3.12，依赖见 `requirements.txt`；关键版本：LightGBM 4.7、pandas 3.1、xarray 2026.9、windpowerlib 0.2.2、icechunk 2.4、zarr 3.4。
+- 外部路径通过参数/配置传入；数据、权重、逐点预测不入库。
+- GEFS 读取 dynamical.org 的 `noaa-gefs-forecast-35-day` 冰chunk 归档，缓存到仓库外 `data/raw/gefs_*`。
 
 ## 需要的数据
 
-脚本只读，不改数据。根目录下需要：
-
 ```
-<root>/data/cleaned/<site>/<site>_10min_<year>.parquet     # 列：timestamp_utc, turbine_id, valid
-<root>/data/raw/era5/openmeteo_<site>_2016_2024.parquet    # 列：timestamp_utc, ws100_ms（气候态参考）
-```
-
-缺后者时脚本跳过气候态分位，不影响其余输出。
-
-## 产出
-
-```
-<root>/data/coldstart/splits_v1.json   窗口、起报网格、覆盖率、气候态分位、配置哈希、30 项校验
-<root>/data/coldstart/splits_v1.md     同一内容的人读版
+data/raw/kelmarsh|penmanshiel/...                      # Zenodo v4/v3 原始
+data/raw/era5/openmeteo_<site>_2016_2024.parquet       # ERA5 派生逐时
+data/cleaned/<site>/<site>_10min_<year>.parquet
+data/physical/<site>/...                               # 曲线、尾流表、P_phy
 ```
 
-JSON 里每个窗口包含 `visible / adapt / calib / test / origins`、逐机覆盖率、低覆盖机组、气候态分位与 flags；`checks` 里是起止顺序、封存隔离、起报非空、覆盖率四类断言。
+## 状态
 
-## 当前结果（2026-11-28 本地跑出）
-
-5 个窗口，30 项校验：失败 0，警告 1（W2 的 T04/T10 覆盖率 0.52/0.90）。两个被数据否掉的预设：
-
-- 2023-01 作为窗口起点不成立：该月 Penmanshiel 只有 T11–T15 五台有记录（覆盖率 99.9%，其余整月缺），低于 `min_turbines: 10`；
-- 2023-05 的 T10 只有 52%，是停机不是随机缺测。
-
-## 还没做的
-
-B0–B8 的实现（持续、物理曲线、目标 30 天从零、源域零样本/适配/残差/物理归一化/选源），以及与之配套的评分适配层（把预测写成 `kp_basefit/score.py` 认的长表）。这部分会在协议冻结后进本目录。
+- 数据/清洗/物理/特征/合成：已实现并全量运行（report 见 `../docs/block1/`）。
+- 暖启动、冷启动、对齐 forecast v0、队友口径物理基线、GEFS 天气链：已运行，结果见 `../results/`。
+- B0–B8 冷启动模型：尚未实现；下一步在同一 GEFS 天气下训练并和 `wind_prediction` 同表。
