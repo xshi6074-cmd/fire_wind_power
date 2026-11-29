@@ -72,3 +72,14 @@
 | Penmanshiel | 412.9 kW | 591.2 kW | 434.8 kW |
 
 差异主要来自天气（ERA5 完美 vs GEFS 预报），Penmanshiel 沿海 GEFS 误差更大。下一步用 `acquire_gefs.py` 拉 4 日 GEFS 复现 451.5/591.2，再在同一天气下比模型。
+
+### 2026-11-29 补充：GEFS 天气链对齐
+
+用 dynamical.org 的 GEFS 冰chunk 归档（31 成员、80 m、3 h）重跑物理参考，起报可用性按冻结档 init+6 h（00–05Z 回退前一日 00Z）。
+
+| 场站 | 我们 P_ref（GEFS） | 队友 P_ref（GEFS） | 差异 |
+|---|---|---|---|
+| Kelmarsh | 452.3 kW | 451.5 kW | +0.2% |
+| Penmanshiel | 601.3 kW | 591.2 kW | +1.7% |
+
+天气链与评分口径均已对齐（<2%）。同一物理链路下，GEFS 相对 ERA5 使 RMSE 升 8.7%（K）/45.6%（P），说明再分析当预报会明显高估物理基线。下一步扩到全年或 Sep–Oct，并在同一 GEFS 天气下训练/评测我们的模型。
