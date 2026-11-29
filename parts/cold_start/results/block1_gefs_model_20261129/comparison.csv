@@ -1,0 +1,3 @@
+farm,ours_val_rmse,theirs_base_rmse,theirs_best_rmse,ours_test_rmse
+Kelmarsh,290.7,346.5,332.1,408.1
+Penmanshiel,415.7,426.9,419.9,501.7
