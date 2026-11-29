@@ -41,7 +41,7 @@ def load_params() -> dict:
     return yaml.safe_load((CONFIG / "turbine_params.yaml").read_text(encoding="utf-8"))
 
 
-def farm_frame(site: str, year: int) -> pd.DataFrame:
+def farm_frame(site: str, year: int, physical_root: Path = PHYSICAL) -> pd.DataFrame:
     cleaned = pd.read_parquet(CLEANED / site / f"{site}_10min_{year}.parquet")
     valid = cleaned[cleaned["valid"]].copy()
 
@@ -62,13 +62,14 @@ def farm_frame(site: str, year: int) -> pd.DataFrame:
     farm = valid.groupby("timestamp_utc").agg(**agg).reset_index()
     farm["wd_farm_deg"] = (np.degrees(np.arctan2(farm.pop("wd_sin"), farm.pop("wd_cos"))) % 360)
 
-    pphy = pd.read_parquet(PHYSICAL / site / f"{site}_p_phy_{year}.parquet")
+    pphy = pd.read_parquet(physical_root / site / f"{site}_p_phy_{year}.parquet")
     farm = farm.merge(pphy, on="timestamp_utc", how="left")
     return farm
 
 
-def build(site: str, year: int, params: dict, overwrite: bool) -> None:
-    out_dir = FEATURES / site
+def build(site: str, year: int, params: dict, overwrite: bool,
+          physical_root: Path = PHYSICAL, out_root: Path = FEATURES) -> None:
+    out_dir = out_root / site
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / f"{site}_features_{year}.parquet"
     if target.exists() and not overwrite:
@@ -76,7 +77,7 @@ def build(site: str, year: int, params: dict, overwrite: bool) -> None:
         return
 
     rated = float(params[site]["rated_power"])
-    farm = farm_frame(site, year)
+    farm = farm_frame(site, year, physical_root)
     farm["site"] = site
     farm["year"] = year
     farm["rated_kw"] = rated
@@ -94,11 +95,19 @@ def build(site: str, year: int, params: dict, overwrite: bool) -> None:
     farm["wd_sin"] = np.sin(np.deg2rad(farm["wd_farm_deg"]))
     farm["wd_cos"] = np.cos(np.deg2rad(farm["wd_farm_deg"]))
 
+    # Leak-free forecast covariates: lags use only past observations, and the
+    # density-equivalent wind comes from the frozen physical layer.
+    farm = farm.sort_values("timestamp_utc").reset_index(drop=True)
+    farm["p_lag_1h_norm"] = farm["p_norm"].shift(6)
+    farm["p_lag_24h_norm"] = farm["p_norm"].shift(144)
+    farm["ws_rho_norm"] = farm.get("v_eq_ms")
+
     front = ["site", "year", "timestamp_utc", "n_turbines", "rated_kw",
              "p_obs_kw", "p_phy_nw_kw", "p_phy_wake_kw", "delta_kw", "delta_nw_kw",
-             "p_norm", "p_phy_norm", "delta_norm"]
+             "p_norm", "p_phy_norm", "delta_norm",
+             "p_lag_1h_norm", "p_lag_24h_norm", "ws_rho_norm"]
     rest = [c for c in farm.columns if c not in front]
-    farm = farm[front + rest].sort_values("timestamp_utc")
+    farm = farm[front + rest]
 
     farm.to_parquet(target, index=False, compression="snappy")
     cov = farm["p_phy_wake_kw"].notna().mean()
@@ -110,6 +119,10 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--site", choices=["kelmarsh", "penmanshiel", "all"], default="all")
     parser.add_argument("--years", default="2016-2024")
     parser.add_argument("--overwrite", action="store_true")
+    parser.add_argument("--physical-root", default=str(PHYSICAL),
+                        help="P_phy root, e.g. data/physical_frozen")
+    parser.add_argument("--out-root", default=str(FEATURES),
+                        help="feature output root, e.g. data/features_frozen")
     args = parser.parse_args(argv)
 
     years: list[int] = []
@@ -122,9 +135,11 @@ def main(argv: list[str] | None = None) -> None:
 
     params = load_params()
     sites = ["kelmarsh", "penmanshiel"] if args.site == "all" else [args.site]
+    physical_root = Path(args.physical_root)
+    out_root = Path(args.out_root)
     for site in sites:
         for year in sorted(years):
-            build(site, year, params, args.overwrite)
+            build(site, year, params, args.overwrite, physical_root, out_root)
 
 
 if __name__ == "__main__":

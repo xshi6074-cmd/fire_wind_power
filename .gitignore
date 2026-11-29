@@ -98,3 +98,6 @@ Thumbs.db
 
 !parts/cold_start/results/block1_compare_frozen_20261129/*.csv
 !parts/cold_start/results/block1_compare_frozen_20261129/figures/*.png
+
+!parts/cold_start/results/block1_baseline_legal_20261129/*.csv
+!parts/cold_start/results/block1_baseline_legal_20261129/figures/*.png
