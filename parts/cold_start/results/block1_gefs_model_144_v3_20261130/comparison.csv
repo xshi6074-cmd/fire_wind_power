@@ -1,0 +1,7 @@
+variant,kelmarsh,penmanshiel
+v1 (every 6th lead),389.0,487.6
+v2 pooled +std,396.9,492.8
+v3 all leads (val Sep-Oct),314.2,428.8
+teammate CatBoost base,346.5,426.9
+teammate best FM,332.1,419.9
+v3 all leads (test Nov-Dec),419.8,504.8
