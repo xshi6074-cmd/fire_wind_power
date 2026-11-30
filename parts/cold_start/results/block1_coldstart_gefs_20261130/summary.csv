@@ -1,0 +1,6 @@
+line,rmse_mean,rmse_std,mae_mean,bias_mean
+A_Pphy_gefs,4552.8,355.9,2995.8,359.2
+B_source,6133.5,1020.0,3686.3,-3394.6
+C2_finetune,3495.8,563.4,2297.1,-436.2
+C_linear,3819.8,488.4,2603.4,247.7
+D_target30d,3824.8,692.1,2608.7,-273.2
