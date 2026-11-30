@@ -107,3 +107,5 @@ Thumbs.db
 
 !parts/cold_start/results/block1_gefs_model_144_20261129/*.csv
 !parts/cold_start/results/block1_gefs_model_144_20261129/figures/*.png
+
+!parts/cold_start/results/block1_gefs_model_144_v2_20261130/*.csv

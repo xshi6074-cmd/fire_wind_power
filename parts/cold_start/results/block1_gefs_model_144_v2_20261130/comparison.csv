@@ -1,0 +1,5 @@
+variant,kelmarsh,penmanshiel
+"v1 pooled, no std",389.0,487.6
+"v2 per-farm, +std",413.3,499.9
+"v2 pooled, +std",396.9,492.8
+"v2 pooled, +std, tuned",396.8,489.6
