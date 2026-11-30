@@ -1,7 +1,11 @@
 # 20261130_gefs_model_144_v2 结果记录
 
+> **历史结果，待修复后重算。** 沿用了 v1 的训练天气索引错位；边界标签交叠。原数字和图保留，不是修复版成绩。
+> 修复内容、共同口径及验证范围见 [时间对齐修复说明](../../docs/block1/gefs_timefix.md)。
+> 2023 年 11–12 月已被 v1/v3 用于评估，不再称为全项目未查看的封存测试。
+
 - 问题／假设：补上集合离散度特征、改分场站模型、加大容量后，能否缩小与队友 CatBoost base（346.5 / 426.9 kW）的差距。
-- 产生结果的代码提交：随本结果记录一同提交（`scripts/fetch_gefs_std.py`、`scripts/gefs_model_144_v2.py`）。
+- 产生结果的代码提交：`796f72749312d024a096eed1b4da915e0c197352`（产出方记录，未独立重放）（`scripts/fetch_gefs_std.py`、`scripts/gefs_model_144_v2.py`）。
 - 入口、命令与配置：
   - `python scripts/fetch_gefs_std.py`（366 天集合离散度缓存）
   - `python scripts/gefs_model_144_v2.py --period val`（分场站 + std）
@@ -14,5 +18,5 @@
 - 主要结果：见 `comparison.csv`、`metrics_farm_tuned_pooled.csv`、`metrics_turbine_tuned_pooled.csv`。
 - 主图、汇总表与绘图入口：无数值图；表格见 `comparison.csv`。
 - 外部详细产物位置与获取方式：离散度缓存 `data/raw/gefs_2023_std/`（仓库外）；逐点预测 `data/features/_gefs_model_144_v2_val_predictions.parquet`（仓库外）。
-- 实际检查及其范围：三种变体均在 Sep–Oct 报告段评估；std 缓存 366 天完整；早停仍用 08-15→09-01。
-- 状态（有效／待复核／被替代）、原因与去向：有效（负结果）。当前 144 点模型仍以 v1 为准；下一步试全 lead 训练，见报告第 3 节。
+- 原运行方记录的检查（后经代码复核发现上述问题）：三种变体均在 Sep–Oct 报告段评估；std 缓存 366 天完整；早停仍用 08-15→09-01。
+- 状态（有效／待复核／被替代）、原因与去向：**待重算**。当前源码已修时间口径，尚未重训；不得将本目录旧分数作为修复后或单因素消融结论。

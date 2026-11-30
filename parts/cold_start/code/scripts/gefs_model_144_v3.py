@@ -1,8 +1,8 @@
 """144 x 10 min GEFS model v3: all 144 leads in training, origins sampled every 6 h.
 
-v1 trained on every 6th lead, so intermediate leads were extrapolated from
-`lead_hours`. v3 keeps the same total table size by sampling origins (00/06/12/18)
-and training on all 144 leads instead.
+v3 samples origins (00/06/12/18) and trains on all 144 leads.
+Use the corrected v1 for comparison: the original v1 also had a weather
+index bug, so its published scores do not isolate the sampling change.
 
 Usage:
     python scripts/gefs_model_144_v3.py --period val
@@ -20,18 +20,21 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-TEAM_CODE = ROOT / "_team" / "parts" / "wind_prediction" / "code"
+TEAM_CODE = ROOT.parents[1] / "wind_prediction" / "code"
+if not TEAM_CODE.exists():  # legacy standalone layout
+    TEAM_CODE = ROOT / "_team" / "parts" / "wind_prediction" / "code"
 sys.path.insert(0, str(TEAM_CODE))
 
-import lightgbm as lgb  # noqa: E402
-from kp_basefit.common import load_config  # noqa: E402
-from kp_basefit.score import write_outputs  # noqa: E402
-from align_teammate_physical import FARMS, site_metadata  # noqa: E402
+from forecast_contract import (  # noqa: E402
+    add_contract_args, causal_history, partition_rows, prediction_origins,
+    run_tag, save_contract, validate_predictions,
+)
 
 GEFS = ROOT / "data" / "raw" / "gefs_2023"
 OUT = ROOT / "data" / "features"
 RESULTS = ROOT / "results" / "block1" / "gefs_model_144_v3"
 AVAILABILITY_HOURS = 7
+SCADA_DELAY_MINUTES = 10
 LEADS = np.arange(1, 145)
 ORIGIN_STEP = 6
 FEATURES = [
@@ -40,9 +43,6 @@ FEATURES = [
     "p_hist_1h", "p_hist_6h", "ws_hist_1h", "ws_hist_6h",
     "rated_kw", "hub_height", "rotor_diameter", "site_code",
 ]
-TRAIN_END = pd.Timestamp("2023-09-01")
-VALID_END = pd.Timestamp("2023-11-01")
-STOP_START = pd.Timestamp("2023-08-15")
 
 
 def load_gefs() -> dict[str, dict[str, np.ndarray]]:
@@ -74,11 +74,7 @@ def gfs_matrix(gefs: dict, farm: str, origins: pd.DatetimeIndex) -> tuple[np.nda
 
 
 def hist_at(arr: np.ndarray, positions: np.ndarray, npts: int) -> np.ndarray:
-    out = np.full(len(positions), np.nan, dtype=np.float32)
-    for i, pos in enumerate(positions):
-        if pos - npts + 1 >= 0:
-            out[i] = np.nanmean(arr[pos - npts + 1:pos + 1])
-    return out
+    return causal_history(arr, positions, npts, SCADA_DELAY_MINUTES)
 
 
 def build_rows(gefs: dict) -> pd.DataFrame:
@@ -103,15 +99,16 @@ def build_rows(gefs: dict) -> pd.DataFrame:
                 "p_hist_1h": hist_at(p10, pos0, 6), "p_hist_6h": hist_at(p10, pos0, 36),
                 "ws_hist_1h": hist_at(w10, pos0, 6), "ws_hist_6h": hist_at(w10, pos0, 36),
             })
-            for k_i, lead in enumerate(LEADS):
+            for lead in LEADS:
                 idx = pos0 + lead
                 valid = (idx < len(p10)) & ok
                 target_time = hours[valid] + pd.Timedelta(minutes=10 * int(lead))
                 frames.append(base.iloc[valid].assign(
+                    valid_time=target_time,
                     y=p10[idx[valid]],
-                    gfs_speed=feats[valid, k_i, 0],
-                    gfs_temp=feats[valid, k_i, 1],
-                    gfs_pres=feats[valid, k_i, 2],
+                    gfs_speed=feats[valid, int(lead) - 1, 0],
+                    gfs_temp=feats[valid, int(lead) - 1, 1],
+                    gfs_pres=feats[valid, int(lead) - 1, 2],
                     lead_hours=lead / 6.0,
                     target_hour=target_time.hour,
                     target_month=target_time.month,
@@ -150,29 +147,49 @@ def predict(model, gefs, farm, cfg, meta, test_hours, tag, preds):
             np.full(N * 144, 0 if farm == "Kelmarsh" else 1),
         ])
         valid = (pos < len(p10)) & np.repeat(ok, 144)
-        pred = model.predict(X[valid]) * m["rated"]
-        obs = p10[pos[valid]] * m["rated"]
+        valid &= np.repeat(np.isfinite(hist_at(p10, pos0, 36)) & np.isfinite(hist_at(w10, pos0, 36)), 144)
+        pred = np.full(len(X), np.nan)
+        if valid.any():
+            pred[valid] = model.predict(X[valid]) * m["rated"]
+        pred[~np.isfinite(pred)] = np.nan
+        obs = p10[pos] * m["rated"]
         preds.append(pd.DataFrame({
             "target": "power", "method": tag,
             "farm": farm, "turbine": tid,
-            "origin": np.repeat(test_hours, 144)[valid],
-            "valid_time": target_time[valid],
-            "lead_hours": np.tile(LEADS / 6.0, N)[valid],
+            "origin": np.repeat(test_hours, 144),
+            "valid_time": target_time,
+            "lead_hours": np.tile(LEADS / 6.0, N),
             "pred": pred, "obs": obs,
-            "label_valid": np.isfinite(obs) & np.isfinite(pred),
-            "rated_power_kw": m["rated"],
+            "label_valid": np.isfinite(obs),
+            "input_valid": valid, "rated_power_kw": m["rated"],
         }))
 
 
 def main() -> None:
+    global AVAILABILITY_HOURS, SCADA_DELAY_MINUTES, FARMS, site_metadata
     ap = argparse.ArgumentParser()
     ap.add_argument("--period", choices=["val", "test"], default="val")
+    add_contract_args(ap)
     args = ap.parse_args()
+    run_name = "gefs_model_144_v3_" + run_tag(args)
+    AVAILABILITY_HOURS = args.gefs_delay_hours
+    SCADA_DELAY_MINUTES = args.scada_delay_minutes
+    result_dir = RESULTS.parent / run_name / args.period
+    path = OUT / f"_{run_name}_{args.period}_predictions.parquet"
+    if path.exists() or result_dir.exists():
+        raise FileExistsError(f"Refusing to overwrite existing run: {result_dir}")
+
+    # Optional training dependencies are not needed for --help or contract tests.
+    import lightgbm as lgb
+    from kp_basefit.common import load_config
+    from kp_basefit.score import write_outputs
+    from align_teammate_physical import FARMS, site_metadata
+
     gefs = load_gefs()
     rows = build_rows(gefs)
     print(f"rows {len(rows):,}", flush=True)
-    train = rows[rows.origin < STOP_START]
-    stop = rows[(rows.origin >= STOP_START) & (rows.origin < TRAIN_END)]
+    train = partition_rows(rows, "train")
+    stop = partition_rows(rows, "stop")
     model = lgb.LGBMRegressor(
         n_estimators=1500, learning_rate=0.05, num_leaves=63,
         subsample=0.8, colsample_bytree=0.8, min_child_samples=60,
@@ -185,23 +202,21 @@ def main() -> None:
 
     meta = site_metadata()
     hours = pd.date_range("2023-01-01", "2023-12-31 23:00", freq="h")
-    if args.period == "val":
-        test_hours = hours[(hours >= TRAIN_END) & (hours < VALID_END)]
-    else:
-        test_hours = hours[hours >= VALID_END]
+    test_hours = prediction_origins(hours, args.period)
     preds = []
     for farm, cfg in FARMS.items():
         predict(model, gefs, farm, cfg, meta, test_hours,
-                f"lgbm_gefs_144_v3_{args.period}", preds)
+                f"lgbm_{run_name}_{args.period}", preds)
         print(f"predicted {farm}", flush=True)
     out = pd.concat(preds, ignore_index=True)
+    validate_predictions(out, args.period)
     OUT.mkdir(parents=True, exist_ok=True)
-    RESULTS.mkdir(parents=True, exist_ok=True)
-    path = OUT / f"_gefs_model_144_v3_{args.period}_predictions.parquet"
+    result_dir.mkdir(parents=True, exist_ok=False)
     out.to_parquet(path, index=False)
+    save_contract(result_dir, args, __file__, rows, out)
     cfg = load_config(str(TEAM_CODE / "kp_basefit" / "config.json"))
-    write_outputs(cfg, path, RESULTS)
-    farm = pd.read_csv(RESULTS / "metrics_farm.csv")
+    write_outputs(cfg, path, result_dir)
+    farm = pd.read_csv(result_dir / "metrics_farm.csv")
     print(farm[(farm["mask"] == "own_mask") & (farm["lead_bin"] == "all")][
         ["farm", "rmse", "mae", "nrmse"]].round(1).to_string(index=False))
 
