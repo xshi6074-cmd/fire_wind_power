@@ -23,6 +23,7 @@ import lightgbm as lgb  # noqa: E402
 CLEANED = ROOT / "data" / "cleaned"
 GEFS = ROOT / "data" / "raw" / "gefs_2023"
 COLD = ROOT / "data" / "physical_coldstart_gefs"
+COLD_WAKE = ROOT / "data" / "physical_coldstart_gefs_wake"
 FROZEN = ROOT / "data" / "physical_frozen"
 OUT = ROOT / "results" / "block1" / "coldstart_gefs"
 CONFIG = ROOT / "configs" / "coldstart_v1.yaml"
@@ -79,7 +80,8 @@ def hub_weather(df: pd.DataFrame, hub: float) -> pd.DataFrame:
 
 
 def farm_frame(site: str, weather: pd.DataFrame, curve: pd.DataFrame,
-               feats: list[str], factor: float = 1.0) -> pd.DataFrame:
+               feats: list[str], factor: float = 1.0,
+               phy_kw: pd.Series | None = None) -> pd.DataFrame:
     d = pd.read_parquet(CLEANED / site / f"{site}_10min_2023.parquet")
     v = d[d.valid].copy()
     farm = v.groupby("timestamp_utc").agg(
@@ -88,7 +90,11 @@ def farm_frame(site: str, weather: pd.DataFrame, curve: pd.DataFrame,
     n_full = int(farm.n_turbines.mode().iloc[0])
     farm = farm[farm.n_turbines == n_full].copy()
     farm = farm.set_index("timestamp_utc").join(weather, how="inner")
-    farm["p_phy_kw"] = np.interp(farm.v_eq, curve.ws_ms, curve.power_kw) * farm.n_turbines * factor
+    if phy_kw is not None:
+        farm = farm.join(phy_kw.rename("p_phy_override"), how="left")
+        farm["p_phy_kw"] = farm["p_phy_override"]
+    else:
+        farm["p_phy_kw"] = np.interp(farm.v_eq, curve.ws_ms, curve.power_kw) * farm.n_turbines * factor
     farm["p_norm"] = farm.p_obs_kw / (farm.n_turbines * RATED)
     farm["p_phy_norm"] = farm.p_phy_kw / (farm.n_turbines * RATED)
     farm["p_target_kw"] = farm.p_obs_kw
@@ -113,16 +119,20 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--no-phy", action="store_true")
     ap.add_argument("--residual", action="store_true")
+    ap.add_argument("--wake", action="store_true")
     args = ap.parse_args()
     drop_phy = args.no_phy or args.residual
     feats = [f for f in BASE_FEATURES if not (drop_phy and f == "p_phy_norm")]
-    tag = f"seed{args.seed}" + ("_nophy" if args.no_phy else "") + ("_resid" if args.residual else "")
+    tag = f"seed{args.seed}" + ("_nophy" if args.no_phy else "") + ("_resid" if args.residual else "") + ("_wake" if args.wake else "")
     OUT.mkdir(parents=True, exist_ok=True)
 
     weather = gefs_by_farm()
     src_w = hub_weather(weather["Kelmarsh"], 78.5)
     src_curve = pd.read_parquet(FROZEN / "kelmarsh" / "power_curve.parquet")
-    src = farm_frame("kelmarsh", src_w, src_curve, feats)
+    src_phy = None
+    if args.wake:
+        src_phy = pd.read_parquet(COLD_WAKE / "kelmarsh" / "p_phy_2023.parquet")["p_phy_wake_kw"]
+    src = farm_frame("kelmarsh", src_w, src_curve, feats, phy_kw=src_phy)
     src = src[(src.timestamp_utc < "2023-09-01")]
     print(f"[{tag}] source rows {len(src):,}", flush=True)
 
@@ -141,10 +151,17 @@ def main() -> None:
             continue
         tgt_w = hub_weather(weather["Penmanshiel"], 59.0)
         curve = pd.read_parquet(COLD / w["id"] / "penmanshiel" / "power_curve.parquet")
-        frame = farm_frame("penmanshiel", tgt_w, curve, feats, factor=1.0)
+        if args.wake:
+            tgt_phy = pd.read_parquet(
+                COLD_WAKE / w["id"] / "penmanshiel" / "p_phy_2023.parquet")["p_phy_wake_kw"]
+            frame = farm_frame("penmanshiel", tgt_w, curve, feats, phy_kw=tgt_phy)
+            factor = 1.0
+        else:
+            frame = farm_frame("penmanshiel", tgt_w, curve, feats, factor=1.0)
+            vis = frame[(frame.timestamp_utc >= w["visible_start"]) & (frame.timestamp_utc < w["visible_end"])]
+            factor = float(np.clip(vis.p_obs_kw.sum() / vis.p_phy_kw.sum(), 0.8, 1.3))
+            frame = farm_frame("penmanshiel", tgt_w, curve, feats, factor=factor)
         vis = frame[(frame.timestamp_utc >= w["visible_start"]) & (frame.timestamp_utc < w["visible_end"])]
-        factor = float(np.clip(vis.p_obs_kw.sum() / vis.p_phy_kw.sum(), 0.8, 1.3))
-        frame = farm_frame("penmanshiel", tgt_w, curve, feats, factor=factor)
         test = frame[(frame.timestamp_utc >= w["test_start"]) & (frame.timestamp_utc < w["test_end"])]
         y = test.p_target_kw.to_numpy()
         rows.append({"window": w["id"], "line": "A_Pphy_gefs", **metrics(y, test.p_phy_kw.to_numpy())})
