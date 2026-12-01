@@ -1,0 +1,7 @@
+line,compare,n,mean_delta_kw,std_delta_kw,pct
+B_source,nophy - with,20,-498.6,184.7,-8.09
+B_source,wake - with,20,-480.3,134.8,-7.8
+C2_finetune,nophy - with,20,2.0,89.9,0.06
+C2_finetune,wake - with,20,8.4,83.8,0.25
+D_target30d,nophy - with,20,-27.0,98.4,-0.75
+D_target30d,wake - with,20,32.7,102.9,0.91

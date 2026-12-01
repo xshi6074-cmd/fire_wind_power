@@ -127,3 +127,6 @@ Thumbs.db
 
 !parts/cold_start/results/block1_coldstart_wake_20261201/*.csv
 !parts/cold_start/results/block1_coldstart_wake_20261201/figures/*.png
+
+!parts/cold_start/results/block1_coldstart_multiseed_20261201/*.csv
+!parts/cold_start/results/block1_coldstart_multiseed_20261201/figures/*.png
