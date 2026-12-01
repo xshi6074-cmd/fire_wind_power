@@ -1,0 +1,55 @@
+{
+  "status": "proposal",
+  "module": "wind",
+  "question": "填写要检验的假设",
+  "baseline": {
+    "id": "填写已有基线",
+    "version": "填写固定版本",
+    "result": "填写结果入口"
+  },
+  "change": "唯一改动",
+  "fixed": [
+    "数据/划分/真值/report mask",
+    "输入与模型中未改部分",
+    "训练/选择/后处理/评分"
+  ],
+  "protocol": "填写协议版本及未决项处理",
+  "grid": {
+    "D": [
+      7,
+      14,
+      30,
+      90
+    ],
+    "H_points": [
+      6,
+      24,
+      144
+    ],
+    "seeds": []
+  },
+  "training": {
+    "trainable": "填写",
+    "frozen": "填写",
+    "budget": "填写",
+    "search_budget": "填写"
+  },
+  "criteria": {
+    "primary": "填写",
+    "acceptable_regression": "填写",
+    "cost": "填写",
+    "decision_rule": "填写"
+  },
+  "artifacts": {
+    "code": "填写",
+    "config": "填写",
+    "predictions_external": "填写",
+    "weights_external": "填写",
+    "result_record": "填写",
+    "reference_figure": "填写"
+  },
+  "audit": {
+    "reviewer": "待指定",
+    "decision": "pending"
+  }
+}

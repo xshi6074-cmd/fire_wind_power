@@ -1,0 +1,44 @@
+[
+  {
+    "id": "cnc",
+    "module": "wind",
+    "protocol": "CNC历史",
+    "status": "历史记录，未按新门槛重审",
+    "record": "pipeline/single_farm/results/README.md"
+  },
+  {
+    "id": "frozen",
+    "module": "wind",
+    "protocol": "K&P U/M",
+    "status": "历史记录，未按新门槛重审",
+    "record": "pipeline/single_farm/results/kp_frozen_baseline_20261125/README.md"
+  },
+  {
+    "id": "physics",
+    "module": "physics",
+    "protocol": "K&P物理参考",
+    "status": "历史记录，未按新门槛重审",
+    "record": "pipeline/single_farm/results/kp_physics_20261126/README.md"
+  },
+  {
+    "id": "lora",
+    "module": "wind",
+    "protocol": "K&P300步",
+    "status": "历史记录，未按新门槛重审",
+    "record": "pipeline/single_farm/results/kp_fm_lora_20261127/README.md"
+  },
+  {
+    "id": "coldstart",
+    "module": "power",
+    "protocol": "K&P D/H",
+    "status": "历史记录，未按新门槛重审",
+    "record": "pipeline/single_farm/results/kp_coldstart_grid_20261201/README.md"
+  },
+  {
+    "id": "source",
+    "module": "transfer",
+    "protocol": "Block1 W0–W3",
+    "status": "历史记录，未按新门槛重审",
+    "record": "pipeline/source_transfer/results/README.md"
+  }
+]

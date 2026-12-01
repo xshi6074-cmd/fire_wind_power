@@ -43,14 +43,14 @@
 *.gif
 *.svg
 *.pdf
-!parts/*/results/*.png
-!parts/*/results/*.jpg
-!parts/*/results/*.jpeg
-!parts/*/results/*.webp
-!parts/*/results/*.svg
-!parts/*/results/*.pdf
-!parts/*/results/*.csv
-!parts/*/results/*.tsv
+!pipeline/*/results/*.png
+!pipeline/*/results/*.jpg
+!pipeline/*/results/*.jpeg
+!pipeline/*/results/*.webp
+!pipeline/*/results/*.svg
+!pipeline/*/results/*.pdf
+!pipeline/*/results/*.csv
+!pipeline/*/results/*.tsv
 
 # Environments, caches and credentials
 **/.venv/
@@ -72,61 +72,61 @@
 Thumbs.db
 
 # Four selected K/P main figures and farm-level metric summaries
-!parts/wind_prediction/results/kp_frozen_baseline_20261125/figures/*.png
-!parts/wind_prediction/results/kp_frozen_baseline_20261125/tables/*.csv
+!pipeline/single_farm/results/kp_frozen_baseline_20261125/figures/*.png
+!pipeline/single_farm/results/kp_frozen_baseline_20261125/tables/*.csv
 
 # Selected physics main figures and farm-level summaries only
-!parts/wind_prediction/results/kp_physics_20261126/figures/*.png
-!parts/wind_prediction/results/kp_physics_20261126/tables/*.csv
+!pipeline/single_farm/results/kp_physics_20261126/figures/*.png
+!pipeline/single_farm/results/kp_physics_20261126/tables/*.csv
 
 # Selected K&P LoRA main figure and aggregate metrics only
-!parts/wind_prediction/results/kp_fm_lora_20261127/kp_fm_lora_main.png
-!parts/wind_prediction/results/kp_fm_lora_20261127/metrics.csv
+!pipeline/single_farm/results/kp_fm_lora_20261127/kp_fm_lora_main.png
+!pipeline/single_farm/results/kp_fm_lora_20261127/metrics.csv
 
 # Selected October single-point GEFS aggregate metrics only
-!parts/wind_prediction/results/kp_october_point_gefs_20261128/metrics.csv
+!pipeline/single_farm/results/kp_october_point_gefs_20261128/metrics.csv
 
 # Cold start Block 1 main results
-!parts/cold_start/results/block1_20261129/*.csv
-!parts/cold_start/results/block1_20261129/figures/*.png
+!pipeline/source_transfer/results/block1_20261129/*.csv
+!pipeline/source_transfer/results/block1_20261129/figures/*.png
 
-!parts/cold_start/results/block1_align_physical_20261129/*.csv
-!parts/cold_start/results/block1_align_physical_20261129/figures/*.png
+!pipeline/source_transfer/results/block1_align_physical_20261129/*.csv
+!pipeline/source_transfer/results/block1_align_physical_20261129/figures/*.png
 
-!parts/cold_start/results/block1_gefs_align_20261129/*.csv
-!parts/cold_start/results/block1_gefs_align_20261129/figures/*.png
+!pipeline/source_transfer/results/block1_gefs_align_20261129/*.csv
+!pipeline/source_transfer/results/block1_gefs_align_20261129/figures/*.png
 
-!parts/cold_start/results/block1_compare_frozen_20261129/*.csv
-!parts/cold_start/results/block1_compare_frozen_20261129/figures/*.png
+!pipeline/source_transfer/results/block1_compare_frozen_20261129/*.csv
+!pipeline/source_transfer/results/block1_compare_frozen_20261129/figures/*.png
 
-!parts/cold_start/results/block1_baseline_legal_20261129/*.csv
-!parts/cold_start/results/block1_baseline_legal_20261129/figures/*.png
+!pipeline/source_transfer/results/block1_baseline_legal_20261129/*.csv
+!pipeline/source_transfer/results/block1_baseline_legal_20261129/figures/*.png
 
-!parts/cold_start/results/block1_gefs_model_20261129/*.csv
-!parts/cold_start/results/block1_gefs_model_20261129/figures/*.png
+!pipeline/source_transfer/results/block1_gefs_model_20261129/*.csv
+!pipeline/source_transfer/results/block1_gefs_model_20261129/figures/*.png
 
-!parts/cold_start/results/block1_gefs_model_144_20261129/*.csv
-!parts/cold_start/results/block1_gefs_model_144_20261129/figures/*.png
+!pipeline/source_transfer/results/block1_gefs_model_144_20261129/*.csv
+!pipeline/source_transfer/results/block1_gefs_model_144_20261129/figures/*.png
 
-!parts/cold_start/results/block1_gefs_model_144_v2_20261130/*.csv
+!pipeline/source_transfer/results/block1_gefs_model_144_v2_20261130/*.csv
 
-!parts/cold_start/results/block1_gefs_model_144_v3_20261130/*.csv
-!parts/cold_start/results/block1_gefs_model_144_v3_20261130/figures/*.png
+!pipeline/source_transfer/results/block1_gefs_model_144_v3_20261130/*.csv
+!pipeline/source_transfer/results/block1_gefs_model_144_v3_20261130/figures/*.png
 
-!parts/cold_start/results/block1_coldstart_v2_20261130/*.csv
-!parts/cold_start/results/block1_coldstart_v2_20261130/figures/*.png
+!pipeline/source_transfer/results/block1_coldstart_v2_20261130/*.csv
+!pipeline/source_transfer/results/block1_coldstart_v2_20261130/figures/*.png
 
-!parts/cold_start/results/block1_coldstart_gefs_20261130/*.csv
-!parts/cold_start/results/block1_coldstart_gefs_20261130/figures/*.png
+!pipeline/source_transfer/results/block1_coldstart_gefs_20261130/*.csv
+!pipeline/source_transfer/results/block1_coldstart_gefs_20261130/figures/*.png
 
-!parts/cold_start/results/block1_coldstart_ablation_20261201/*.csv
-!parts/cold_start/results/block1_coldstart_ablation_20261201/figures/*.png
+!pipeline/source_transfer/results/block1_coldstart_ablation_20261201/*.csv
+!pipeline/source_transfer/results/block1_coldstart_ablation_20261201/figures/*.png
 
-!parts/cold_start/results/block1_coldstart_phy_audit_20261201/*.csv
-!parts/cold_start/results/block1_coldstart_phy_audit_20261201/figures/*.png
+!pipeline/source_transfer/results/block1_coldstart_phy_audit_20261201/*.csv
+!pipeline/source_transfer/results/block1_coldstart_phy_audit_20261201/figures/*.png
 
-!parts/cold_start/results/block1_coldstart_wake_20261201/*.csv
-!parts/cold_start/results/block1_coldstart_wake_20261201/figures/*.png
+!pipeline/source_transfer/results/block1_coldstart_wake_20261201/*.csv
+!pipeline/source_transfer/results/block1_coldstart_wake_20261201/figures/*.png
 
-!parts/cold_start/results/block1_coldstart_multiseed_20261201/*.csv
-!parts/cold_start/results/block1_coldstart_multiseed_20261201/figures/*.png
+!pipeline/source_transfer/results/block1_coldstart_multiseed_20261201/*.csv
+!pipeline/source_transfer/results/block1_coldstart_multiseed_20261201/figures/*.png
