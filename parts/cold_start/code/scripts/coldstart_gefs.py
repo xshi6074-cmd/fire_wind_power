@@ -120,6 +120,7 @@ def main() -> None:
     ap.add_argument("--no-phy", action="store_true")
     ap.add_argument("--residual", action="store_true")
     ap.add_argument("--wake", action="store_true")
+    ap.add_argument("--calib", choices=["bias", "linear"], default="bias")
     args = ap.parse_args()
     drop_phy = args.no_phy or args.residual
     feats = [f for f in BASE_FEATURES if not (drop_phy and f == "p_phy_norm")]
@@ -172,12 +173,17 @@ def main() -> None:
         rows.append({"window": w["id"], "line": "B_source", **metrics(y, pred_b)})
         calib = frame[(frame.timestamp_utc >= w["visible_end"] - pd.Timedelta(days=5)) &
                       (frame.timestamp_utc < w["visible_end"])]
-        cal_pred = model.predict(calib[feats])
+        cal_pred = model.predict(vis[feats])
         if args.residual:
-            cal_pred = calib.p_phy_kw.to_numpy() + cal_pred
-        coef, intercept = np.polyfit(cal_pred, calib.p_target_kw.to_numpy(), 1)
-        rows.append({"window": w["id"], "line": "C_linear",
-                     **metrics(y, np.clip(coef * pred_b + intercept, 0, RATED * test.n_turbines.to_numpy()))})
+            cal_pred = vis.p_phy_kw.to_numpy() + cal_pred
+        if args.calib == "bias":
+            offset = float(np.mean(vis.p_target_kw.to_numpy() - cal_pred))
+            pred_c = np.clip(pred_b + offset, 0, RATED * test.n_turbines.to_numpy())
+        else:
+            coef, intercept = np.polyfit(cal_pred, vis.p_target_kw.to_numpy(), 1)
+            coef = float(np.clip(coef, 0.5, 1.5))
+            pred_c = np.clip(coef * pred_b + intercept, 0, RATED * test.n_turbines.to_numpy())
+        rows.append({"window": w["id"], "line": "C_linear", **metrics(y, pred_c)})
         ft = lgb.LGBMRegressor(n_estimators=300, learning_rate=0.01, num_leaves=31,
                                min_child_samples=40, subsample=0.8, colsample_bytree=0.8,
                                random_state=args.seed, n_jobs=4, verbose=-1)
@@ -185,6 +191,8 @@ def main() -> None:
         pred_c2 = ft.predict(test[feats])
         if args.residual:
             pred_c2 = test.p_phy_kw.to_numpy() + pred_c2
+            cal_c2 = ft.predict(vis[feats]) + vis.p_phy_kw.to_numpy()
+            pred_c2 = pred_c2 + float(np.mean(vis.p_target_kw.to_numpy() - cal_c2))
         rows.append({"window": w["id"], "line": "C2_finetune", **metrics(y, pred_c2)})
         small = lgb.LGBMRegressor(n_estimators=250, learning_rate=0.05, num_leaves=15,
                                   min_child_samples=40, subsample=0.8, colsample_bytree=0.8,
@@ -193,6 +201,8 @@ def main() -> None:
         pred_d = small.predict(test[feats])
         if args.residual:
             pred_d = test.p_phy_kw.to_numpy() + pred_d
+            cal_d = small.predict(vis[feats]) + vis.p_phy_kw.to_numpy()
+            pred_d = pred_d + float(np.mean(vis.p_target_kw.to_numpy() - cal_d))
         rows.append({"window": w["id"], "line": "D_target30d", **metrics(y, pred_d)})
         print(f"[{tag}] {w['id']} factor {factor:.3f}, test {len(test):,}", flush=True)
 
