@@ -1,0 +1,13 @@
+{
+  "tag": "lora-adapters-20261201",
+  "archive": "lora_adapters.tgz",
+  "bytes": 295853200,
+  "sha256": "cf4fb73ffe602376aec8bfe91cbdc4a77eef99bfda2d868808085bafee681a75",
+  "adapters": 62,
+  "unique_weight_hashes": 62,
+  "adapter_weight_bytes": 333787600,
+  "archive_members": 257,
+  "verification": "verification.json",
+  "catboost_dependency_not_bundled": 4,
+  "farm_power_replay_unresolved_family": 16
+}

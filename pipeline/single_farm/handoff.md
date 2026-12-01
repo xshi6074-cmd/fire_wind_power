@@ -1,5 +1,7 @@
 # 风速与功率预测交接
 
+权重复用：[62份LoRA清单与下载](results/kp_lora_adapters_20261201/README.md)，含原24h及冷启动权重、4份原功率映射。旧CatBoost残差4份需另取原base；整场功率重放差异在核验记录中单列。权重留Release，Git只保存清单和加载说明。
+
 当前新增：[冷启动风速／整场功率结果](results/kp_coldstart_grid_20261201/README.md)与[24h重训、物理及清洗配对运行交接](docs/kp_24h_extension_handoff.md)。1h／4h结果已完成；新增GPU实验等空卡，代码的CPU检查已通过。队友默认清洗与原始mask对照、有／无物理基线均在同数据内配对；第3／4项尚未入库。
 
 2026-11-28补充：十月结构的单点GEFS适配修正版已完成三seed训练和共同验证；[结果入口](results/kp_october_point_gefs_20261128/README.md)。三seed平均RMSE 1.8075 / 2.1159 m/s，集成 1.7659 / 2.0589；本站顺序缺陷首跑已替代，正式评分与FM同标签/mask。本次只补结果，不提交代码。

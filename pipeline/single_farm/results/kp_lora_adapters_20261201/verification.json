@@ -1,0 +1,49 @@
+{
+  "files": {
+    "count": 62,
+    "source_sha256_match": true,
+    "full_lora_A_B_shapes_match": true
+  },
+  "wind_replay_examples": {
+    "tfm25_cold_D7H6": {
+      "max_abs_diff_vs_saved_points": 3.337860107421875e-06,
+      "n_points": 24,
+      "pass": true
+    },
+    "chronos2_cold_D7H6": {
+      "max_abs_diff_vs_saved_points": 4.76837158203125e-07,
+      "n_points": 24,
+      "pass": true
+    },
+    "tf3_cold_D7H6": {
+      "max_abs_diff_vs_saved_points": 1.6689300537109375e-06,
+      "n_points": 24,
+      "pass": true
+    },
+    "chronos2_fm24h_wnwperr": {
+      "max_abs_diff_vs_saved_points": 7.152557373046875e-07,
+      "n_points": 24,
+      "pass": true
+    }
+  },
+  "timesfm3_output_head_replay": {
+    "adapter": "runs/W_NWP_ERROR__timesfm3__out_head__D7_H6__ep30p5min3cap30000",
+    "points_file": "eval/W_NWP_ERROR__timesfm3__out_head__D7_H6__ep30p5min3cap30000/points_val.parquet",
+    "n_points": 24,
+    "max_abs_diff": 1.430511474609375e-06,
+    "tol": 0.0001,
+    "pass": true
+  },
+  "farm_power_replay": {
+    "adapter": "runs/powerB__chronos2_lora__D7_H6/best_adapter",
+    "mapping_binding": "manifests/power_map_D7.json (legacy D-only fit, the actual training-time restore baseline)",
+    "points_file": "eval/powerB__chronos2_lora__D7_H6/points_power.parquet",
+    "n_points": 12,
+    "max_abs_diff_kw": 2.54150390625,
+    "rel_diff_approx": 0.000254150390625,
+    "status": "loaded; historical prediction replay discrepancy unresolved",
+    "acceptance_threshold": null,
+    "reason": "No established power replay tolerance; no post-hoc relaxation or device attribution."
+  },
+  "scope": "Five wind examples passed 1e-4. One farm-power example loaded but replay is unresolved. Other adapters were not individually replayed."
+}

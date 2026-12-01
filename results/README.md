@@ -2,6 +2,8 @@
 
 目录重构不改变原实验结论或验证等级；以下按原协议保留，尚未统一审成一个排行榜。
 
+权重复用：[62份 K&P LoRA 的清单、下载与加载说明](../pipeline/single_farm/results/kp_lora_adapters_20261201/README.md)。权重由仓库 Release 分发；原24h、冷启动和恢复基准分别登记，未完成实验未纳入。
+
 | 结果组 | 主图/主表/解释入口 | 适用范围 |
 | --- | --- | --- |
 | CNC 风速研究 | [主结果](../pipeline/single_farm/results/README.md) | 原CNC数据/单位/选择协议 |
