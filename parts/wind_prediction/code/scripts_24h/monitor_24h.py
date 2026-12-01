@@ -278,10 +278,11 @@ def main():
         cards = snapshot()
         actions, prev_idle = decide(st, cards, prev_idle, launch=True)
         try:
-            for _p in (str(Path(__file__).resolve().parent),
-                       str(RUN24)):
-                if _p not in sys.path:
-                    sys.path.insert(0, _p)
+            # Load the deployed script, never a stale helper in the run root.
+            _p = str(Path(__file__).resolve().parent)
+            if _p in sys.path:
+                sys.path.remove(_p)
+            sys.path.insert(0, _p)
             import release_arm_gate
             g = release_arm_gate.release()
             if g['released_cells']:
