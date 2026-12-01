@@ -1,0 +1,11 @@
+no_phy,line,rmse_mean,rmse_std,mae_mean,bias_mean
+False,A_Pphy_gefs,4552.8,321.9,2995.8,359.2
+False,B_source,6096.1,910.1,3666.6,-3371.0
+False,C2_finetune,3534.3,520.4,2338.1,-420.2
+False,C_linear,3822.5,464.8,2579.0,228.9
+False,D_target30d,3709.4,602.3,2510.3,-276.5
+True,A_Pphy_gefs,4552.8,321.9,2995.8,359.2
+True,B_source,5665.2,833.9,3422.7,-3060.8
+True,C2_finetune,3385.2,455.5,2253.0,-218.9
+True,C_linear,3833.3,531.5,2557.5,216.5
+True,D_target30d,3567.6,544.3,2425.6,22.0

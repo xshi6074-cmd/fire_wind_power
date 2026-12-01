@@ -118,3 +118,6 @@ Thumbs.db
 
 !parts/cold_start/results/block1_coldstart_gefs_20261130/*.csv
 !parts/cold_start/results/block1_coldstart_gefs_20261130/figures/*.png
+
+!parts/cold_start/results/block1_coldstart_ablation_20261201/*.csv
+!parts/cold_start/results/block1_coldstart_ablation_20261201/figures/*.png
