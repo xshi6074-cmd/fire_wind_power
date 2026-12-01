@@ -1,16 +1,16 @@
-# Protocol
+# 协作协议候选
 
-本目录集中维护人和 agent 共用的工作约定。以下文件随实际问题局部更新，不把每次聊天另建一份协议。
+本轮用户要求的模块化、基线消融、统一结果与图表约束已写入。通用参数和审查分工是完整候选，供用户修改；状态以 [consensus](consensus.md) 为准。
 
-| 任务 | 阅读 |
+| 要做什么 | 权威规则 |
 | --- | --- |
-| 开始、修改、提交与同步 | [协作流程](workflow.md) |
-| 源码、配置、环境、复用与验证 | [代码管理](code.md) |
-| 数据位置、主要结果与可追溯性 | [数据与结果](data-and-results.md) |
-| 设计、依据、消融和报告表达 | [报告约定](reporting.md) |
-| 流程图、主图与绘图复用 | [可视化](visualization.md) |
-| 当前状态与交接 | [handoff 约定](handoff.md) |
+| 查看 D/H、预算、数据和待定项 | [共同口径](consensus.md) |
+| 提方法、做消融、合入 main | [贡献](contribution.md) |
+| 开始、同步与结束任务 | [工作流](workflow.md) |
+| 脚本自由、环境与复用 | [代码](code.md) |
+| 数据、权重与结果来源 | [数据与结果](data-and-results.md) |
+| 设计、消融与结论表达 | [报告](reporting.md) |
+| 参考图与绘图交付 | [可视化](visualization.md) |
+| 当前摘要与增量说明 | [交接](handoff.md) |
 
-可按需使用 [handoff 模板](templates/handoff.md)、[报告模板](templates/report.md) 和 [结果记录模板](templates/result.md)。模板用于补关键缺口；没有实际内容的章节可以省略，不复制一排空标题。
-
-新增规则需写明解决的真实问题与适用范围。研究建议、候选实验和未决项分别记录，不把建议自动升级成团队决定。
+模板：[实验卡](templates/experiment.json)、[结果](templates/result.md)、[handoff](templates/handoff.md)、[报告](templates/report.md)。
