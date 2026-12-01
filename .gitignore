@@ -121,3 +121,6 @@ Thumbs.db
 
 !parts/cold_start/results/block1_coldstart_ablation_20261201/*.csv
 !parts/cold_start/results/block1_coldstart_ablation_20261201/figures/*.png
+
+!parts/cold_start/results/block1_coldstart_phy_audit_20261201/*.csv
+!parts/cold_start/results/block1_coldstart_phy_audit_20261201/figures/*.png

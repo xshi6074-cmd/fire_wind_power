@@ -22,7 +22,7 @@ import lightgbm as lgb  # noqa: E402
 
 CLEANED = ROOT / "data" / "cleaned"
 GEFS = ROOT / "data" / "raw" / "gefs_2023"
-COLD = ROOT / "data" / "physical_coldstart"
+COLD = ROOT / "data" / "physical_coldstart_gefs"
 FROZEN = ROOT / "data" / "physical_frozen"
 OUT = ROOT / "results" / "block1" / "coldstart_gefs"
 CONFIG = ROOT / "configs" / "coldstart_v1.yaml"
@@ -92,6 +92,7 @@ def farm_frame(site: str, weather: pd.DataFrame, curve: pd.DataFrame,
     farm["p_norm"] = farm.p_obs_kw / (farm.n_turbines * RATED)
     farm["p_phy_norm"] = farm.p_phy_kw / (farm.n_turbines * RATED)
     farm["p_target_kw"] = farm.p_obs_kw
+    farm["delta_kw"] = farm.p_target_kw - farm.p_phy_kw
     farm = farm.reset_index().sort_values("timestamp_utc").reset_index(drop=True)
     farm["p_lag_1h_norm"] = farm.p_norm.shift(6)
     farm["p_lag_24h_norm"] = farm.p_norm.shift(144)
@@ -111,9 +112,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--no-phy", action="store_true")
+    ap.add_argument("--residual", action="store_true")
     args = ap.parse_args()
-    feats = [f for f in BASE_FEATURES if not (args.no_phy and f == "p_phy_norm")]
-    tag = f"seed{args.seed}" + ("_nophy" if args.no_phy else "")
+    drop_phy = args.no_phy or args.residual
+    feats = [f for f in BASE_FEATURES if not (drop_phy and f == "p_phy_norm")]
+    tag = f"seed{args.seed}" + ("_nophy" if args.no_phy else "") + ("_resid" if args.residual else "")
     OUT.mkdir(parents=True, exist_ok=True)
 
     weather = gefs_by_farm()
@@ -127,8 +130,9 @@ def main() -> None:
                   subsample=0.8, colsample_bytree=0.8, min_child_samples=40,
                   random_state=args.seed, n_jobs=4, verbose=-1)
     model = lgb.LGBMRegressor(**params)
-    model.fit(src[feats], src.p_target_kw,
-              eval_set=[(src.tail(20000)[feats], src.tail(20000).p_target_kw)],
+    target_col = "delta_kw" if args.residual else "p_target_kw"
+    model.fit(src[feats], src[target_col],
+              eval_set=[(src.tail(20000)[feats], src.tail(20000)[target_col])],
               eval_metric="rmse", callbacks=[lgb.early_stopping(80, verbose=False)])
 
     rows = []
@@ -146,27 +150,39 @@ def main() -> None:
         rows.append({"window": w["id"], "line": "A_Pphy_gefs", **metrics(y, test.p_phy_kw.to_numpy())})
 
         pred_b = model.predict(test[feats])
+        if args.residual:
+            pred_b = test.p_phy_kw.to_numpy() + pred_b
         rows.append({"window": w["id"], "line": "B_source", **metrics(y, pred_b)})
         calib = frame[(frame.timestamp_utc >= w["visible_end"] - pd.Timedelta(days=5)) &
                       (frame.timestamp_utc < w["visible_end"])]
-        coef, intercept = np.polyfit(model.predict(calib[feats]), calib.p_target_kw.to_numpy(), 1)
+        cal_pred = model.predict(calib[feats])
+        if args.residual:
+            cal_pred = calib.p_phy_kw.to_numpy() + cal_pred
+        coef, intercept = np.polyfit(cal_pred, calib.p_target_kw.to_numpy(), 1)
         rows.append({"window": w["id"], "line": "C_linear",
                      **metrics(y, np.clip(coef * pred_b + intercept, 0, RATED * test.n_turbines.to_numpy()))})
         ft = lgb.LGBMRegressor(n_estimators=300, learning_rate=0.01, num_leaves=31,
                                min_child_samples=40, subsample=0.8, colsample_bytree=0.8,
                                random_state=args.seed, n_jobs=4, verbose=-1)
-        ft.fit(vis[feats], vis.p_target_kw, init_model=model.booster_)
-        rows.append({"window": w["id"], "line": "C2_finetune", **metrics(y, ft.predict(test[feats]))})
+        ft.fit(vis[feats], vis[target_col], init_model=model.booster_)
+        pred_c2 = ft.predict(test[feats])
+        if args.residual:
+            pred_c2 = test.p_phy_kw.to_numpy() + pred_c2
+        rows.append({"window": w["id"], "line": "C2_finetune", **metrics(y, pred_c2)})
         small = lgb.LGBMRegressor(n_estimators=250, learning_rate=0.05, num_leaves=15,
                                   min_child_samples=40, subsample=0.8, colsample_bytree=0.8,
                                   random_state=args.seed, n_jobs=4, verbose=-1)
-        small.fit(vis[feats], vis.p_target_kw)
-        rows.append({"window": w["id"], "line": "D_target30d", **metrics(y, small.predict(test[feats]))})
+        small.fit(vis[feats], vis[target_col])
+        pred_d = small.predict(test[feats])
+        if args.residual:
+            pred_d = test.p_phy_kw.to_numpy() + pred_d
+        rows.append({"window": w["id"], "line": "D_target30d", **metrics(y, pred_d)})
         print(f"[{tag}] {w['id']} factor {factor:.3f}, test {len(test):,}", flush=True)
 
     out = pd.DataFrame(rows)
     out["seed"] = args.seed
     out["no_phy"] = args.no_phy
+    out["residual"] = args.residual
     out.to_csv(OUT / f"metrics_{tag}.csv", index=False)
     print(out.round(1).to_string(index=False))
 

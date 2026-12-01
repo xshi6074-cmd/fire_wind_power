@@ -1,0 +1,16 @@
+variant,line,rmse_mean,rmse_std,mae_mean,bias_mean
+nophy,A_Pphy_gefs,4595.1,304.2,3147.0,219.1
+nophy,B_source,5665.2,833.9,3422.7,-3060.8
+nophy,C2_finetune,3385.2,455.5,2253.0,-218.9
+nophy,C_linear,3833.3,531.5,2557.5,216.5
+nophy,D_target30d,3567.6,544.3,2425.6,22.0
+resid,A_Pphy_gefs,4595.1,300.8,3147.0,219.1
+resid,B_source,5004.1,1115.3,3219.5,-1566.4
+resid,C2_finetune,3451.3,438.2,2215.7,-220.9
+resid,C_linear,4384.6,749.9,2951.8,562.9
+resid,D_target30d,3768.5,628.3,2556.0,-564.5
+with,A_Pphy_gefs,4595.1,311.3,3147.0,219.1
+with,B_source,6161.6,1008.8,3721.4,-3388.4
+with,C2_finetune,3428.5,430.3,2281.8,-179.8
+with,C_linear,3860.1,567.2,2615.6,362.1
+with,D_target30d,3572.9,522.8,2420.2,-117.0

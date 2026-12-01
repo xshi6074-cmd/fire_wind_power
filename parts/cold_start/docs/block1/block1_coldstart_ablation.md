@@ -1,5 +1,8 @@
 # Block 1 · 冷启动多种子 + 去 P_phy 消融（GEFS 天气）
 
+> **已被修正**：本页的 P_phy 由 ERA5 风域曲线在 GEFS 风域上求值，存在风域错配；修到 GEFS 风域后，“去 P_phy −4.2%”的结论不成立。
+> 见 [block1_coldstart_phy_audit.md](block1_coldstart_phy_audit.md)。本页保留作审计前的记录。
+
 > 目的：回答两个问题——3 个种子的波动有多大；“P_phy 作为特征”到底有没有用。
 > 设置：GEFS 天气、W0–W3、3 seeds（0/1/2）× {保留 P_phy, 去掉 P_phy}，共 24 次窗口运行。
 
@@ -13,7 +16,7 @@
 | **C2 30 天微调** | 3,534±520 | **3,385±456** | **−4.2%** |
 | D 目标 30 天 | 3,709±602 | 3,568±544 | **−3.8%** |
 
-![ablation](../../results/block1_coldstart_ablation_20261201/figures/fig13_coldstart_ablation.png)
+![ablation](assets/block1/fig13_coldstart_ablation.png)
 
 ## 2. 逐窗口配对（同种子、同窗口，去掉 P_phy 的相对变化）
 
