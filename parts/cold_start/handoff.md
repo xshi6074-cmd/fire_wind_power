@@ -83,3 +83,33 @@
 | Penmanshiel | 601.3 kW | 591.2 kW | +1.7% |
 
 天气链与评分口径均已对齐（<2%）。同一物理链路下，GEFS 相对 ERA5 使 RMSE 升 8.7%（K）/45.6%（P），说明再分析当预报会明显高估物理基线。下一步扩到全年或 Sep–Oct，并在同一 GEFS 天气下训练/评测我们的模型。
+
+---
+
+## 2026-12-01 更新：P_phy 风域审计与冷启动多窗口结果
+
+摘要：冷启动 W0–W3 已能无泄漏运行；审计发现 P_phy 曲线在 ERA5 风域拟合、却在 GEFS 风域求值，修到 GEFS 风域后“去 P_phy −4.2%”的旧结论不成立。当前最优 C2（30 天微调）约 3.39–3.43 MW，物理 A 线约 4.60 MW。
+
+### 关键数字（GEFS 天气，W0–W3，3 seeds）
+
+| 线 | RMSE 均值 |
+|---|---|
+| A 冷 P_phy（物理） | 4,595 kW |
+| B 源场零样本 | 5,665（去 P_phy）/ 5,004（残差） |
+| C2 30 天微调 | 3,385（去 P_phy）/ 3,428（含 P_phy）/ 3,451（残差） |
+| D 目标 30 天 | 3,568–3,769 kW |
+
+### 入口
+
+- 冷启动实验：`code/scripts/coldstart_v2.py`（ERA5）、`code/scripts/coldstart_gefs.py --seed/--no-phy/--residual`
+- GEFS 风域曲线：`code/scripts/build_coldstart_gefs_curve.py`
+- 审计与汇总：`code/scripts/audit_coldstart_*.py`、`summarize_coldstart_grid.py`
+- 报告：`docs/block1/block1_coldstart_v2.md`、`block1_coldstart_gefs.md`、`block1_coldstart_phy_audit.md`
+- 结果：`results/block1_coldstart_*/`
+
+### 未解决
+
+1. GEFS 缓存无风向，P_phy 未接尾流表；
+2. 残差版的 C 线口径不对（对 δ 做线性校正后叠回），需改成对最终功率校正；
+3. 单模型、3 seeds，1–5% 差异仍可能落在噪声内；
+4. SDWPF / GEFCom 未转统一长表，合成源域未接入训练。
