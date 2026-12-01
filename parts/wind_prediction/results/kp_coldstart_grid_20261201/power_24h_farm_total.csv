@@ -1,0 +1,13 @@
+config,farm,rmse_kw_farm_total,mae_kw_farm_total,n_farm_points,capacity_kw,nrmse_farm_total,aggregation
+P_BASE_RESIDUAL__chronos2__attn_qkvo,Kelmarsh,1754.671032463935,1207.6585860459886,155920,12300.0,0.14265618150113293,per-turbine preds summed to farm total; complete-farm mask; original per-turbine metrics unchanged
+P_BASE_RESIDUAL__chronos2__attn_qkvo,Penmanshiel,4858.689130775119,3357.6478964052685,113792,28700.0,0.1692923042081923,per-turbine preds summed to farm total; complete-farm mask; original per-turbine metrics unchanged
+P_BASE_RESIDUAL__chronos2__out_proj,Kelmarsh,1843.397571848838,1263.8292358737508,155920,12300.0,0.1498697212885234,per-turbine preds summed to farm total; complete-farm mask; original per-turbine metrics unchanged
+P_BASE_RESIDUAL__chronos2__out_proj,Penmanshiel,5094.043898094276,3628.6233430516636,113792,28700.0,0.1774928187489295,per-turbine preds summed to farm total; complete-farm mask; original per-turbine metrics unchanged
+P_BASE_RESIDUAL__timesfm25__attn_qkvo,Kelmarsh,1807.2110255329358,1249.768629720626,155920,12300.0,0.1469277256530842,per-turbine preds summed to farm total; complete-farm mask; original per-turbine metrics unchanged
+P_BASE_RESIDUAL__timesfm25__attn_qkvo,Penmanshiel,5050.070655089573,3550.810945226104,113792,28700.0,0.175960650003121,per-turbine preds summed to farm total; complete-farm mask; original per-turbine metrics unchanged
+P_BASE_RESIDUAL__timesfm25__out_proj,Kelmarsh,1844.5245838992023,1276.7981555811762,155920,12300.0,0.14996134828448798,per-turbine preds summed to farm total; complete-farm mask; original per-turbine metrics unchanged
+P_BASE_RESIDUAL__timesfm25__out_proj,Penmanshiel,5178.078631082859,3680.854665347809,113792,28700.0,0.18042085822588358,per-turbine preds summed to farm total; complete-farm mask; original per-turbine metrics unchanged
+frozen__P_BASE_RESIDUAL__chronos2,Kelmarsh,1846.995108742384,1266.584977580524,155920,12300.0,0.15016220396279545,per-turbine preds summed to farm total; complete-farm mask; original per-turbine metrics unchanged
+frozen__P_BASE_RESIDUAL__chronos2,Penmanshiel,5101.542245593652,3636.7136467624296,113792,28700.0,0.1777540852123224,per-turbine preds summed to farm total; complete-farm mask; original per-turbine metrics unchanged
+frozen__P_BASE_RESIDUAL__timesfm25,Kelmarsh,1844.6551009549723,1276.8717010179905,155920,12300.0,0.14997195942723351,per-turbine preds summed to farm total; complete-farm mask; original per-turbine metrics unchanged
+frozen__P_BASE_RESIDUAL__timesfm25,Penmanshiel,5178.2989689629485,3681.1243858053913,113792,28700.0,0.18042853550393548,per-turbine preds summed to farm total; complete-farm mask; original per-turbine metrics unchanged

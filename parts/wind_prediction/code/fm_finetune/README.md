@@ -1,3 +1,5 @@
+新24h重训、冷启动与物理／清洗配对实验见[运行交接](../../docs/kp_24h_extension_handoff.md)。以下为原24h／300步实验的历史入口。
+
 # fm_finetune:基础模型 LoRA 微调与完整验证评测
 
 风速/功率预测三条路线(W_DIRECT / W_NWP_ERROR / P_BASE_RESIDUAL)× 两底座(TimesFM2.5、Chronos2)× 两臂(attn_qkvo、out_proj)的训练、冻结对照与全量验证评测实现。来源:远端训练提交 `b391cf9`、评测提交 `3ef5461`;本目录 11 个 .py 与评测提交逐文件 SHA-256 一致(见 `results/kp_fm_lora_20261127/provenance.json`)。`summarize_full_eval.py` 为本发布新增的汇总/绘图入口。

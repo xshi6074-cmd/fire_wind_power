@@ -9,6 +9,10 @@ Bases: timesfm25 (google/timesfm-2.5-200m-transformers), chronos2 (amazon/chrono
 Arms:  attn_qkvo (attention Q/K/V/O only), out_proj (final output_layer only).
 """
 
+import os as _os
+
+MODELS_ROOT = _os.environ.get("KP_MODELS_ROOT", "/data2/zian/kp_models")
+
 BLOCKS = ["W_DIRECT", "W_NWP_ERROR", "P_BASE_RESIDUAL"]
 BASES = ["timesfm25", "chronos2"]
 ARMS = ["attn_qkvo", "out_proj"]
@@ -17,7 +21,7 @@ MODELS = {
     "timesfm25": {
         "repo_id": "google/timesfm-2.5-200m-transformers",
         "revision": "5a9806b9b291fad9233b5249d88263f1846304d3",
-        "snapshot": "/data2/zian/kp_models/hub/models--google--timesfm-2.5-200m-transformers/snapshots/5a9806b9b291fad9233b5249d88263f1846304d3",
+        "snapshot": f"{MODELS_ROOT}/hub/models--google--timesfm-2.5-200m-transformers/snapshots/5a9806b9b291fad9233b5249d88263f1846304d3",
         "native_train_horizon": 128,  # forward(future_values) rejects >128; loss on first 128 points
         "eval_horizon": 144,          # 128 + 16 autoregressive rollout, no padding
         "point_output": "native point head (decode_index channel of full_predictions, not P50)",
@@ -25,7 +29,7 @@ MODELS = {
     "chronos2": {
         "repo_id": "amazon/chronos-2",
         "revision": "29ec3766d36d6f73f0696f85560a422f50e8498c",
-        "snapshot": "/data2/zian/kp_models/hub/models--amazon--chronos-2/snapshots/29ec3766d36d6f73f0696f85560a422f50e8498c",
+        "snapshot": f"{MODELS_ROOT}/hub/models--amazon--chronos-2/snapshots/29ec3766d36d6f73f0696f85560a422f50e8498c",
         "native_train_horizon": 144,  # num_output_patches=9 x patch 16
         "eval_horizon": 144,
         "point_output": "median (P50) of native quantile_preds; no separate point head exists",

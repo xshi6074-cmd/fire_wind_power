@@ -1,5 +1,7 @@
 # 风速与功率预测主结果
 
+新增：[Kelmarsh／Penmanshiel冷启动风速与整场功率结果](kp_coldstart_grid_20261201/README.md)，含已完成1h／4h及原24h历史结果；新24h和物理／清洗配对仍待GPU。
+
 ## 十月结构的单点GEFS适配补充（2026-11-28）
 
 [修正版结果](kp_october_point_gefs_20261128/README.md)：三seed平均RMSE 1.8075 / 2.1159 m/s，集成 1.7659 / 2.0589；三seed与集成分列，含输入差异、首跑替代和独立复算范围。本次仅提交结果。
