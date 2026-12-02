@@ -1,0 +1,124 @@
+{
+ "models": {
+  "oof1": {
+   "sha256": "4b2add4e96ec44fb557ee6ad9f14b97072880efeccf5cc4295d2dc090a1517a0",
+   "md5": "50d04597eaea7abea842d758cd408f67",
+   "manifest_md5": "50d04597eaea7abea842d758cd408f67",
+   "md5_match": true,
+   "bytes": 676152,
+   "fit_range": [
+    "2023-01-01",
+    "2023-03-01"
+   ],
+   "predict_range": [
+    "2023-03-01",
+    "2023-05-01"
+   ],
+   "feature_names_match": true,
+   "categorical_match": true,
+   "replay": {
+    "n": 200,
+    "finite": true,
+    "keys": "farm/turbine/origin/valid_time via archived parquet (one_to_one feature join)",
+    "max_abs_diff_kw": 0.0,
+    "tol_kw": 1e-06,
+    "pass": true
+   }
+  },
+  "oof2": {
+   "sha256": "e9005f81f899493ba44cb7301810db807d712e17006abf338eb60e3b2ad16778",
+   "md5": "a0372a274f0d4ae2b286a8f4c33e0a5c",
+   "manifest_md5": "a0372a274f0d4ae2b286a8f4c33e0a5c",
+   "md5_match": true,
+   "bytes": 676128,
+   "fit_range": [
+    "2023-01-01",
+    "2023-05-01"
+   ],
+   "predict_range": [
+    "2023-05-01",
+    "2023-07-01"
+   ],
+   "feature_names_match": true,
+   "categorical_match": true,
+   "replay": {
+    "n": 200,
+    "finite": true,
+    "keys": "farm/turbine/origin/valid_time via archived parquet (one_to_one feature join)",
+    "max_abs_diff_kw": 0.0,
+    "tol_kw": 1e-06,
+    "pass": true
+   }
+  },
+  "oof3": {
+   "sha256": "db120258d4b7652628f370f4e43c66810fa7fb79ea53aee91b05e192ea428885",
+   "md5": "f2a0b6878fa9727114d33191d05c3af2",
+   "manifest_md5": "f2a0b6878fa9727114d33191d05c3af2",
+   "md5_match": true,
+   "bytes": 675816,
+   "fit_range": [
+    "2023-01-01",
+    "2023-07-01"
+   ],
+   "predict_range": [
+    "2023-07-01",
+    "2023-09-01"
+   ],
+   "feature_names_match": true,
+   "categorical_match": true,
+   "replay": {
+    "n": 200,
+    "finite": true,
+    "keys": "farm/turbine/origin/valid_time via archived parquet (one_to_one feature join)",
+    "max_abs_diff_kw": 0.0,
+    "tol_kw": 1e-06,
+    "pass": true
+   }
+  },
+  "final": {
+   "sha256": "21cdc7a250bc536ed6500c560efd6536374e8e0de5beef34514116562066e6dc",
+   "md5": "fce5719df7903ebafe3aa83f271b9b6d",
+   "manifest_md5": "fce5719df7903ebafe3aa83f271b9b6d",
+   "md5_match": true,
+   "bytes": 675984,
+   "fit_range": [
+    "2023-01-01",
+    "2023-09-01"
+   ],
+   "predict_range": [
+    "2023-09-01",
+    "2023-11-01"
+   ],
+   "feature_names_match": true,
+   "categorical_match": true,
+   "replay": {
+    "n": 200,
+    "finite": true,
+    "keys": "farm/turbine/origin/valid_time via archived parquet (one_to_one feature join)",
+    "max_abs_diff_kw": 0.0,
+    "tol_kw": 1e-06,
+    "pass": true
+   }
+  }
+ },
+ "config_features": [
+  "nwp_ws_mean",
+  "nwp_ws_std",
+  "nwp_u_mean",
+  "nwp_v_mean",
+  "nwp_temp_c",
+  "nwp_pres_pa",
+  "lead_hours",
+  "rated_power_kw",
+  "hub_height_m",
+  "rotor_diameter_m",
+  "model",
+  "latitude",
+  "longitude"
+ ],
+ "categorical": [
+  "model"
+ ],
+ "catboost_version": "1.2.10",
+ "pass": true
+}

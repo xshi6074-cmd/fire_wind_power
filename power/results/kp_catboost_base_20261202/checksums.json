@@ -1,0 +1,15 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "config.json": "ee5b30824268845b06321c2a44fed2f81dc1599594946e0cbd624731d26b4b87",
+    "contract/manifest.json": "ba09676a732af8c279ae41118578ac0268a43d83ab745bcc46663abeb7f63a36",
+    "models/base_final.cbm": "21cdc7a250bc536ed6500c560efd6536374e8e0de5beef34514116562066e6dc",
+    "models/base_oof1.cbm": "4b2add4e96ec44fb557ee6ad9f14b97072880efeccf5cc4295d2dc090a1517a0",
+    "models/base_oof2.cbm": "e9005f81f899493ba44cb7301810db807d712e17006abf338eb60e3b2ad16778",
+    "models/base_oof3.cbm": "db120258d4b7652628f370f4e43c66810fa7fb79ea53aee91b05e192ea428885",
+    "models/manifest.json": "c3790a0e04805f0236d288b438b374993012abf57318b8c78920295f5050a440",
+    "README.md": "cd5bf6bb9144e744fbccb6f0a4232524f0a6757f7a812a71897284e411c23b73",
+    "static_turbines.csv": "f875a55b21921e2baf183a43d4b5571a8f67a7622392bf5658774161af399665",
+    "verification.json": "2be655c2ee8a71517f589e7b2ecc7a873e51a685c2784e14bb55316dca60611f"
+  }
+}

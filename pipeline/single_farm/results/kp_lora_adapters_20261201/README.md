@@ -2,6 +2,8 @@
 
 [下载权重与清单](https://github.com/xshi6074-cmd/fire_wind_power/releases/tag/lora-adapters-20261201)。权重放在 Release，Git 中只保存本说明、清单和校验记录。
 
+配套的4个原 CatBoost base 现可从[独立 Release](https://github.com/xshi6074-cmd/fire_wind_power/releases/tag/catboost-base-20261202)获取，含模型、特征配置和原版本记录；原 OOF/power_val 契约预测表仍需按原数据重建或另取。本 LoRA 发布包保持原样。
+
 62 份已完成 LoRA adapter(62 个唯一权重哈希，共 333.8MB；清单
 inventory.csv/json，逐份 sha256)。tar 内布局:
 `adapters/<组>__<run>/`(PEFT 原生 adapter_model.safetensors +

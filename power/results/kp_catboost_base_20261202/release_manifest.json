@@ -1,0 +1,104 @@
+{
+  "created": "2026-12-02",
+  "release_plan": {
+    "method": "GitHub Release",
+    "tag": "catboost-base-20261202",
+    "asset": "catboost_base.tgz",
+    "git_entry": "power/results/kp_catboost_base_20261202/"
+  },
+  "lora_release_note": "旧 LoRA Release(lora-adapters-20261201)不可覆盖;新增入口说明其 CatBoost 依赖现可另下本包",
+  "artifact": {
+    "file": "catboost_base.tgz",
+    "bytes": 1222474,
+    "sha256": "21e407d045d67fa67b7d72bb6f093d17ffedd08fab7543dcced7382cd720a170",
+    "members": 11,
+    "unsafe_paths": []
+  },
+  "models": {
+    "oof1": {
+      "file": "models/base_oof1.cbm",
+      "bytes": 676152,
+      "sha256": "4b2add4e96ec44fb557ee6ad9f14b97072880efeccf5cc4295d2dc090a1517a0",
+      "md5": "50d04597eaea7abea842d758cd408f67",
+      "manifest_md5": "50d04597eaea7abea842d758cd408f67",
+      "md5_match": true,
+      "fit_range": [
+        "2023-01-01",
+        "2023-03-01"
+      ],
+      "predict_range": [
+        "2023-03-01",
+        "2023-05-01"
+      ],
+      "replay_max_abs_diff_kw": 0.0,
+      "replay_n": 200
+    },
+    "oof2": {
+      "file": "models/base_oof2.cbm",
+      "bytes": 676128,
+      "sha256": "e9005f81f899493ba44cb7301810db807d712e17006abf338eb60e3b2ad16778",
+      "md5": "a0372a274f0d4ae2b286a8f4c33e0a5c",
+      "manifest_md5": "a0372a274f0d4ae2b286a8f4c33e0a5c",
+      "md5_match": true,
+      "fit_range": [
+        "2023-01-01",
+        "2023-05-01"
+      ],
+      "predict_range": [
+        "2023-05-01",
+        "2023-07-01"
+      ],
+      "replay_max_abs_diff_kw": 0.0,
+      "replay_n": 200
+    },
+    "oof3": {
+      "file": "models/base_oof3.cbm",
+      "bytes": 675816,
+      "sha256": "db120258d4b7652628f370f4e43c66810fa7fb79ea53aee91b05e192ea428885",
+      "md5": "f2a0b6878fa9727114d33191d05c3af2",
+      "manifest_md5": "f2a0b6878fa9727114d33191d05c3af2",
+      "md5_match": true,
+      "fit_range": [
+        "2023-01-01",
+        "2023-07-01"
+      ],
+      "predict_range": [
+        "2023-07-01",
+        "2023-09-01"
+      ],
+      "replay_max_abs_diff_kw": 0.0,
+      "replay_n": 200
+    },
+    "final": {
+      "file": "models/base_final.cbm",
+      "bytes": 675984,
+      "sha256": "21cdc7a250bc536ed6500c560efd6536374e8e0de5beef34514116562066e6dc",
+      "md5": "fce5719df7903ebafe3aa83f271b9b6d",
+      "manifest_md5": "fce5719df7903ebafe3aa83f271b9b6d",
+      "md5_match": true,
+      "fit_range": [
+        "2023-01-01",
+        "2023-09-01"
+      ],
+      "predict_range": [
+        "2023-09-01",
+        "2023-11-01"
+      ],
+      "replay_max_abs_diff_kw": 0.0,
+      "replay_n": 200
+    }
+  },
+  "catboost_version": "1.2.10",
+  "source_root": "/data2/zian/kp_runs/KP-2026-11-26-basefit-01",
+  "excluded": [
+    "原始SCADA",
+    "样本级输入/标签",
+    "全量预测parquet",
+    "风速contract表",
+    "日志",
+    "pilot",
+    "FM底座"
+  ],
+  "contract_note": "contract/manifest.json 引用的 parquet 未打包,其 md5 仅供核对;单个 cbm 不是完整 KP_BASE_CONTRACT",
+  "verification": "verification.json: 4 models, 200 archived keys each, max_abs_diff_kw=0.0"
+}
