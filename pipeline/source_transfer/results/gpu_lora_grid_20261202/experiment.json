@@ -1,0 +1,42 @@
+{
+  "status": "completed",
+  "module": "transfer",
+  "question": "统一 pipeline 与 LoRA 在本地 SCADA/GEFS 契约上能否复现队友的相对提升；D=7/14/30/90 的冷启动曲线如何。",
+  "baseline": {
+    "id": "frozen Chronos2 / TimesFM2.5（同契约、同报告窗）",
+    "version": "amazon/chronos-2@29ec3766, google/timesfm-2.5-200m@5a9806b9",
+    "result": "metrics_full_grid.csv"
+  },
+  "change": "LoRA r8/alpha16（QKVO 或 out_proj）300 步；D 网格只改训练窗口长度。",
+  "fixed": [
+    "SCADA/GEFS 契约、10 min 网格、H=144",
+    "训练 2023-03-01~09-01，验证 2023-09-01~11-01",
+    "seed 42、lr 1e-5、有效 batch 32、300 steps",
+    "逐机 RMSE 场内等权"
+  ],
+  "protocol": "pipeline/single_farm + Protocol/consensus.md 候选口径；共同键 7,911/26,167 窗",
+  "grid": {
+    "D": [7, 14, 30, 90],
+    "H_points": [144],
+    "seeds": [42],
+    "tasks": ["W_DIRECT", "W_NWP_ERROR", "P_BASE_RESIDUAL"],
+    "bases": ["chronos2", "timesfm25"],
+    "arms": ["attn_qkvo", "out_proj"]
+  },
+  "training": {
+    "trainable": "LoRA adapters only",
+    "frozen": "base weights",
+    "budget": "300 optimizer steps",
+    "search_budget": "none"
+  },
+  "criteria": {
+    "primary": "Kelmarsh / Penmanshiel RMSE",
+    "acceptable_regression": "out_proj 允许接近冻结",
+    "cost": "单卡 H20，单配置 <15 min"
+  },
+  "outputs": [
+    "metrics_full_grid.csv",
+    "metrics_d_grid.csv",
+    "metrics_seeds.csv"
+  ]
+}
