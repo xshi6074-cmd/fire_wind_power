@@ -1,4 +1,4 @@
-"""Rebuild the registered cold-start reference figures and a source manifest."""
+"""Historical K&P figures only. For NEW methods use reporting/plot_grid.py."""
 import argparse
 import hashlib
 import json
