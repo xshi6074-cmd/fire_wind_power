@@ -123,3 +123,23 @@ python -m fm_finetune.cli eval-export <config> --device cuda:0
 
 **口径说明**：官方 base 契约的共同键为 7,911 训练窗 / 4,030 验证窗；与自训 base（12,831 / 4,030）
 的 P_BASE 训练窗不同，两组 P_BASE 数字不直接互比。
+
+
+## 9. 30 天 CatBoost + 30 天 LoRA（真正的冷启动）
+
+前面 D=30 的 P_BASE 用的是**全量 base**（CatBoost 训练到 9 月 1 日，已见过目标期），因此偏乐观。
+本节把 base 也限制在目标场最后 30 天（2023-08-02~09-01）重训 CatBoost，再用同一 30 天训练 LoRA。
+
+| 设置 | Kelmarsh (kW) | Penmanshiel (kW) |
+|---|---|---|
+| 30 天 CatBoost，不微调 | 386.4 | 453.4 |
+| **30 天 CatBoost + 30 天 LoRA（Chronos2 QKVO）** | **377.8** | **429.1** |
+| 30 天 CatBoost + 30 天 LoRA（TimesFM2.5 QKVO） | 391.9 | 439.8 |
+| 参考：全量 base + 30 天 LoRA（Chronos2） | 335.2 | 428.6 |
+| 参考：全量 base + 全量 LoRA（Chronos2） | 332.1 | 420.5 |
+
+- 30 天 base 的 LoRA 相对自身冻结：Chronos2 **−2.2% / −5.4%**；TimesFM2.5 −？/ −3.0%（K 反而变差）。
+- 和全量 base 的 D30 比，Kelmarsh 差 **+42.6 kW**（377.8 vs 335.2），Penmanshiel 只差 +0.5 kW。
+- 说明**冷启动瓶颈主要在 base 的 30 天样本量**，LoRA 只能部分补偿；此前“全量 base + D30 LoRA”的 335.2 不是严格冷启动数字。
+
+明细见 `metrics_30d_base.csv`。30 天 base 用 `kp_basefit` 同一套特征，CatBoost 600 iter，未做超参搜索。
