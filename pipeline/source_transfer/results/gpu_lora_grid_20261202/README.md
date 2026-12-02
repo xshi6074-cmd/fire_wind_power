@@ -73,7 +73,7 @@ D=30 基本饱和；D7→D30 是主要收益段。TimesFM 在功率 D7 没有风
 
 ## 6. 限制与未决
 
-1. **P_BASE 的基座是我们自训的 CatBoost base**（`kp_basefit` 在本数据上重训），`verify-contract` 仍有 1/200 SCADA label mismatch；队友官方 `catboost-base-20261202` 只含 `.cbm`，不含 OOF/power_val 契约表，尚未替换。
+1. **P_BASE 已换用官方 CatBoost base**：用 `catboost-base-20261202` 的 4 个 `.cbm` 在我们的 features 上生成 OOF/val 契约（`basefit_official`），见第 8 节；自训 base 的结果保留作对照。
 2. 我们的 GEFS/SCADA 契约由本地缓存导出，和队友的 24,775 窗不是同一集合；绝对数不互比。
 3. TimesFM3 未参与（需要离线权重）；`out_proj` 的零效果是负结果，未做学习率/步数敏感性。
 4. 训练/评测脚本与数据在服务器，仓库只保留汇总；复现需按 `pipeline/single_farm` 的 `fm_finetune` 入口准备同契约数据。
@@ -91,3 +91,35 @@ python -m fm_finetune.cli eval-export <config> --device cuda:0
 ```
 
 12 配置：`<block>__<base>__<arm>`；D 网格通过只保留训练 manifest 中最后 D 天的 origin 实现。
+
+
+## 8. 官方 CatBoost base 复跑（同源 base）
+
+用 release `catboost-base-20261202` 的 `base_oof1/2/3 + base_final`，在本地 features 上生成
+`oof/power_oof{1,2,3}.parquet` 与 `pred/power_val.parquet`（`runs/basefit_official/`），
+再重建 all-block manifest 并重跑 P_BASE。
+
+### 8.1 全量 D（kW，Kelmarsh / Penmanshiel）
+
+| 底座 | 冻结 | attn_qkvo | out_proj |
+|---|---|---|---|
+| Chronos2 | 352.4 / 451.0 | **332.1 / 420.5** | 351.6 / 449.7 |
+| TimesFM2.5 | 352.2 / 440.1 | **344.2 / 429.9** | 352.2 / 440.1 |
+
+相对冻结：Chronos2 QKVO **−5.8% / −6.8%**；TimesFM2.5 QKVO **−2.3% / −2.3%**；out_proj ≈0。
+
+### 8.2 D 网格（QKVO）
+
+| D | Chronos2 K / P | TimesFM2.5 K / P |
+|---|---|---|
+| 7 | 345.5 / 434.3 | 347.2 / 432.7 |
+| 14 | 339.4 / 432.9 | 346.4 / 431.1 |
+| 30 | 335.2 / 428.6 | 344.4 / 429.6 |
+| 90 | 332.0 / 421.4 | 343.4 / 429.0 |
+| 全量 | 332.1 / 420.5 | 344.2 / 429.9 |
+
+官方 base 下，Chronos2 仍在 D30 后饱和；TimesFM 在功率 D7 没有风速任务里的短窗口优势。
+明细见 `metrics_pbase_official.csv`。
+
+**口径说明**：官方 base 契约的共同键为 7,911 训练窗 / 4,030 验证窗；与自训 base（12,831 / 4,030）
+的 P_BASE 训练窗不同，两组 P_BASE 数字不直接互比。
