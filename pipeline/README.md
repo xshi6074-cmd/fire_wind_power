@@ -8,6 +8,8 @@
 | source_transfer/code | Block1数据物理、GEFS对齐、源场迁移/目标适配 | [方法说明](source_transfer/code/README.md) |
 | 各模块 code | 输入下载、CNC风速、功率base | 根目录五块README |
 
+队友接续单场24h、尾流与清洗配对实验：[运行交接（含数据、权重下载、配置和调度命令）](single_farm/docs/kp_24h_extension_handoff.md)。
+
 ## 启动已有入口
 
 在仓库根目录运行；launcher 给子进程设置包搜索路径，方法脚本和退出码保持自己的行为。它不自动授予训练、下载或占卡权限。
