@@ -73,3 +73,16 @@ python scripts/build_qa_weights.py            # R1 权重
 python scripts/build_qa_weights_v2.py         # 限电加权
 # 远端：build_cold_base.py --days 30 --weights ...；再 fm_finetune train/eval
 ```
+
+
+## 7. 24h 扩展队列的 D 网格（风速，m/s）
+
+| D | Chronos2 | TimesFM2.5 | TimesFM3 |
+|---|---|---|---|
+| 7 | 1.934 / 2.748 | 1.843 / 2.545 | 1.863 / 2.565 |
+| 14 | 1.986 / 2.613 | 2.126 / 2.677 | 1.969 / 2.573 |
+| 30 | 2.048 / 2.769 | 1.960 / 2.554 | 1.924 / 2.580 |
+| 90 | 2.057 / 2.772 | —（训练损坏，跳过） | 1.909 / 2.642 |
+
+D7 最好，D14–D90 没有稳定改善；该队列的 patience=1 + 30k 步 预算与早停不匹配，
+不能用于 D-scaling 结论。TimesFM2.5 D90 因两个进程写同一 run 目录而作废。
