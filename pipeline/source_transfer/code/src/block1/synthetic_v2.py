@@ -1,9 +1,9 @@
 """T1 prototype: long 10-min synthetic (forecast, truth) series.
 
-Truth: ERA5 100 m wind interpolated to 10 min + AR(1) sub-hourly texture whose
-std is calibrated on real SCADA 10-min residuals.
-Forecast: truth + lead-dependent bias + AR(1) error, with parameters fitted on
-the training period only (data/qa/nwp_error_*.csv).
+Truth: ERA5 100 m wind interpolated to 10 min + AR(1) sub-hourly texture,
+optionally quantile-mapped to the real SCADA distribution.
+Forecast: truth + lead-dependent bias + AR(1) error, parameters fitted on the
+training period only.
 """
 
 from __future__ import annotations
@@ -11,11 +11,10 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-RNG = np.random.default_rng(20261204)
 
-
-def subhourly_texture(n: int, sigma: float, phi: float = 0.6) -> np.ndarray:
-    e = RNG.normal(0, sigma, n)
+def subhourly_texture(n: int, sigma: float, phi: float = 0.6, seed: int = 0) -> np.ndarray:
+    rng = np.random.default_rng(seed)
+    e = rng.normal(0, sigma, n)
     out = np.empty(n)
     out[0] = e[0]
     for i in range(1, n):
@@ -23,8 +22,14 @@ def subhourly_texture(n: int, sigma: float, phi: float = 0.6) -> np.ndarray:
     return out
 
 
+def quantile_map(x: np.ndarray, ref: np.ndarray, nq: int = 201) -> np.ndarray:
+    qs = np.linspace(0, 1, nq)
+    return np.interp(x, np.quantile(x, qs), np.quantile(ref, qs))
+
+
 def generate(era5: pd.DataFrame, params: pd.DataFrame, sigma_texture: float,
-             seed: int = 20261204) -> pd.DataFrame:
+             ref: np.ndarray | None = None, seed: int = 20261204,
+             phi_texture: float = 0.6) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
     d = era5.copy()
     d["timestamp_utc"] = pd.to_datetime(d["timestamp_utc"])
@@ -33,10 +38,12 @@ def generate(era5: pd.DataFrame, params: pd.DataFrame, sigma_texture: float,
     d = d.sort_values("timestamp_utc").set_index("timestamp_utc")
     idx = pd.date_range(d.index.min(), d.index.max(), freq="10min", tz="UTC")
     truth = d.ws100_ms.reindex(idx).interpolate("time")
-    truth = truth + pd.Series(subhourly_texture(len(truth), sigma_texture), index=idx)
+    truth = truth + pd.Series(subhourly_texture(len(truth), sigma_texture, phi=phi_texture, seed=seed), index=idx)
     truth = truth.clip(lower=0)
+    if ref is not None:
+        truth = pd.Series(quantile_map(truth.to_numpy(), ref), index=idx)
 
-    lead = ((idx.hour * 6 + idx.minute // 10) // 6).astype(int)  # 1-hour lead bins
+    lead = ((idx.hour * 6 + idx.minute // 10) // 6).astype(int)
     p = params.set_index("lead_h").reindex(lead).ffill().bfill()
     err = np.empty(len(idx))
     prev = 0.0
@@ -45,6 +52,6 @@ def generate(era5: pd.DataFrame, params: pd.DataFrame, sigma_texture: float,
         sig = float(p["std"].iloc[i])
         prev = phi * prev + np.sqrt(max(1e-6, 1 - phi ** 2)) * rng.normal(0, sig)
         err[i] = prev
-    fc = truth.to_numpy() + p.bias.to_numpy() + err
     return pd.DataFrame({"valid_time": idx, "lead_h": lead,
-                         "truth": truth.to_numpy(), "forecast": fc})
+                         "truth": truth.to_numpy(),
+                         "forecast": truth.to_numpy() + p.bias.to_numpy() + err})
