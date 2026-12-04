@@ -48,30 +48,18 @@ def main() -> None:
         ar1 = pd.read_csv(ROOT / "data" / "qa" / "nwp_error_ar1.csv")
         params = params.merge(ar1[ar1.farm == farm][["lead_h", "ar1"]], on="lead_h", how="left")
 
-        sigma0 = float((r - r.resample("1h").mean().reindex(r.index, method="ffill")).std())
         target_ramp = float(r.diff().dropna().std())
         real_slope = spectrum_slope(r.to_numpy())
-        best = None
-        for phi in (0.6, 0.75, 0.9):
-            sigma = sigma0
-            for _ in range(2):
-                syn = synthetic_v2.generate(era5, params, sigma, ref=r.to_numpy(),
-                                            phi_texture=phi)
-                ramp = float(syn.truth.diff().dropna().std())
-                sigma *= target_ramp / ramp
-            syn = synthetic_v2.generate(era5, params, sigma, ref=r.to_numpy(),
-                                        phi_texture=phi)
-            slope_syn = spectrum_slope(syn.truth.to_numpy())
-            score = abs(slope_syn - real_slope)
-            print(f"{site} phi={phi} sigma={sigma:.3f} slope={slope_syn:.3f}")
-            if best is None or score < best[0]:
-                best = (score, phi, sigma)
-        _, phi, sigma = best
+        scale = 1.0
+        for _ in range(2):
+            syn = synthetic_v2.generate_increment(era5, params, r.to_numpy(), scale=scale)
+            scale *= target_ramp / float(syn.truth.diff().dropna().std())
+        print(f"{site} scale={scale:.3f}")
 
         frames = []
         for seed in (11, 22, 33):
-            s = synthetic_v2.generate(era5, params, sigma, ref=r.to_numpy(),
-                                      seed=seed, phi_texture=phi)
+            s = synthetic_v2.generate_increment(era5, params, r.to_numpy(),
+                                                scale=scale, seed=seed)
             s["site"] = site
             s["variant"] = seed
             frames.append(s)
@@ -82,7 +70,7 @@ def main() -> None:
         report[site] = {
             "rows": int(len(corpus)),
             "hub_calibration": [float(slope), float(intercept)],
-            "sigma_texture": sigma,
+            "increment_scale": scale,
             "quantiles_real": {str(q): float(r.quantile(q)) for q in qs},
             "quantiles_synth": {str(q): float(corpus.truth.quantile(q)) for q in qs},
             "ramp_std_real": target_ramp,

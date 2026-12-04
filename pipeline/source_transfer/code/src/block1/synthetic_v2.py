@@ -55,3 +55,51 @@ def generate(era5: pd.DataFrame, params: pd.DataFrame, sigma_texture: float,
     return pd.DataFrame({"valid_time": idx, "lead_h": lead,
                          "truth": truth.to_numpy(),
                          "forecast": truth.to_numpy() + p.bias.to_numpy() + err})
+
+
+def calibrate(truth: np.ndarray, ref: np.ndarray, iters: int = 2) -> np.ndarray:
+    x = np.asarray(truth, dtype=float)
+    ref = np.asarray(ref, dtype=float)
+    rd = np.diff(ref)
+    for _ in range(iters):
+        x = quantile_map(x, ref)
+        d = np.diff(x, prepend=x[0])
+        d = quantile_map(d, rd)
+        d += rd.mean() - d.mean()
+        x = np.cumsum(d)
+        x += ref.mean() - x.mean()
+    return quantile_map(x, ref)
+
+
+def generate_increment(era5: pd.DataFrame, params: pd.DataFrame, ref: np.ndarray,
+                       scale: float = 1.0, block: int = 6,
+                       seed: int = 20261204) -> pd.DataFrame:
+    rng = np.random.default_rng(seed)
+    d = era5.copy()
+    d["timestamp_utc"] = pd.to_datetime(d["timestamp_utc"])
+    if d["timestamp_utc"].dt.tz is None:
+        d["timestamp_utc"] = d["timestamp_utc"].dt.tz_localize("UTC")
+    d = d.sort_values("timestamp_utc").set_index("timestamp_utc")
+    idx = pd.date_range(d.index.min(), d.index.max(), freq="10min", tz="UTC")
+    base = d.ws100_ms.reindex(idx).interpolate("time").to_numpy()
+    rd = np.diff(np.asarray(ref, dtype=float))
+    n = len(idx)
+    n_blocks = int(np.ceil(n / block))
+    starts = rng.integers(0, len(rd) - block, size=n_blocks)
+    ds = np.concatenate([rd[s:s + block] for s in starts])[:n]
+    ds = ds - ds.mean()
+    tex = np.cumsum(ds)
+    tex = tex - pd.Series(tex).rolling(144, center=True, min_periods=1).mean().to_numpy()
+    truth = base + scale * tex
+    truth = quantile_map(truth, np.asarray(ref, dtype=float))
+    lead = ((idx.hour * 6 + idx.minute // 10) // 6).astype(int)
+    p = params.set_index("lead_h").reindex(lead).ffill().bfill()
+    err = np.empty(n)
+    prev = 0.0
+    for i in range(n):
+        phi = float(p.ar1.iloc[i]) if np.isfinite(p.ar1.iloc[i]) else 0.2
+        sig = float(p["std"].iloc[i])
+        prev = phi * prev + np.sqrt(max(1e-6, 1 - phi ** 2)) * rng.normal(0, sig)
+        err[i] = prev
+    return pd.DataFrame({"valid_time": idx, "lead_h": lead, "truth": truth,
+                         "forecast": truth + p.bias.to_numpy() + err})
