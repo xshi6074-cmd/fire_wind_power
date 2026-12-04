@@ -1,0 +1,118 @@
+{
+  "archived_date": "2026-12-04",
+  "base_repository_commit": "6ec496314867cc58d19e0566ddd352fabf27847b",
+  "producing_code": {
+    "upstream_commit": "b6186999a1b6428f9b9b7b4f14845405e7b405b3",
+    "local_modifications": true,
+    "exact_run_commit": null,
+    "note": "不能用本次归档提交冒充原实验提交。源码原始文件哈希见 sources。"
+  },
+  "source_files": [
+    {
+      "file": "参数/site_calibration.json",
+      "original_project_relative_path": "research/cold_start_power/physics_opt_20261201/site_calibration.json",
+      "sha256": "ab8f78e9e6eedcb7b6cd828323a40a7e168d9524bd44fe23d3c67112a629a56d"
+    },
+    {
+      "file": "参数/power_map_D30_H4.json",
+      "original_project_relative_path": "research/cold_start_power/physics_fix_20261201/effect/runs/manifests/power_map_D30_H24_fitend202308302000_v2.json",
+      "sha256": "4f7d99d8eda1f5431b24b511fafa2c643fb7494fbd575febef17a96e6ac7beae"
+    },
+    {
+      "file": "参数/尾流表/kelmarsh.npz",
+      "original_project_relative_path": "research/cold_start_power/physics_fix_20261201/results/wake_v2/kelmarsh.npz",
+      "sha256": "0111bdf6e67435b198b0d6f42b2deb69d53c8228c64f753fe31857f52d129056"
+    },
+    {
+      "file": "参数/尾流表/penmanshiel.npz",
+      "original_project_relative_path": "research/cold_start_power/physics_fix_20261201/results/wake_v2/penmanshiel.npz",
+      "sha256": "99f361453b38fab8f96e6d147dfb789af0d0d96788946eb414805740ad8cb1b1"
+    },
+    {
+      "file": "参数/尾流表/meta.json",
+      "original_project_relative_path": "research/cold_start_power/physics_fix_20261201/results/wake_v2/meta.json",
+      "sha256": "b0e55a974a8921f42fb78dee9d806e4631f75c1f60b616834eb5124f8480d0d5"
+    },
+    {
+      "file": "参数/turbine_params.yaml",
+      "original_project_relative_path": "research/cold_start_power/physics_fix_20261201/repo/parts/cold_start/code/configs/turbine_params.yaml",
+      "sha256": "086778cc1eb9dd9611415d863b5bd0e344ae4478f9ac163219c103bb4b0ff491"
+    },
+    {
+      "file": "参数/physical.yaml",
+      "original_project_relative_path": "research/cold_start_power/physics_fix_20261201/repo/parts/cold_start/code/configs/physical.yaml",
+      "sha256": "e11e83d3534cb51d230792750d19220428f5b40e58b4b476ac47d8a51a4cf492"
+    },
+    {
+      "file": "源码/site_calibration.py",
+      "original_project_relative_path": "research/cold_start_power/physics_opt_20261201/site_calibration.py",
+      "sha256": "b5166bf0ab86092848640ac4fadba7a77b073269bcc8057f4124b2ad199831af"
+    },
+    {
+      "file": "源码/arm_blocks.py",
+      "original_project_relative_path": "research/cold_start_power/physics_fix_20261201/repo/parts/wind_prediction/code/coldstart/arm_blocks.py",
+      "sha256": "d5d12966f63cd3d208e4f9bd94aa4eb9c843aab434e53680511b9e5af4365caa"
+    },
+    {
+      "file": "源码/gen_wake_tables.py",
+      "original_project_relative_path": "research/cold_start_power/physics_fix_20261201/repo/parts/wind_prediction/code/scripts_24h/gen_wake_tables.py",
+      "sha256": "40a7af85de182a5400c9564dbab6fdfe897b9a2bbd775ac30de1338ef9029c87"
+    },
+    {
+      "file": "源码/power_route.py",
+      "original_project_relative_path": "research/cold_start_power/physics_fix_20261201/repo/parts/wind_prediction/code/coldstart/power_route.py",
+      "sha256": "3992923fb64727dd3b2e1b058a0fb818b1fa565867af46112b1f78a9f45d8fb8"
+    },
+    {
+      "file": "源码/run_ct.py",
+      "original_project_relative_path": "research/cold_start_power/physics_opt_20261201/run_ct.py",
+      "sha256": "f66c0343b64bb16760628c393e03e74164fcf870f05e3d1dd94d165aa5444f19"
+    },
+    {
+      "file": "源码/run_timesfm3.py",
+      "original_project_relative_path": "research/cold_start_power/physics_timesfm3_20261201/run_timesfm3.py",
+      "sha256": "c6152490799cc625db45bb4d18e901404f37ae634608fbbf39603c8c4e34728f"
+    },
+    {
+      "file": "结果/已运行指标.csv",
+      "original_project_relative_path": "research/cold_start_power/physics_timesfm3_20261201/results/metrics.csv",
+      "sha256": "f8fad0fedd888b89e9a405af1ffbdeccac8d1e4c714019128168c066c76235bb"
+    },
+    {
+      "file": "结果/TimesFM3运行协议.json",
+      "original_project_relative_path": "research/cold_start_power/physics_timesfm3_20261201/protocol.json",
+      "sha256": "8bd0320232a4226c4bae44e4858763dbfe1ffac0b082cce2eb326e765b2c081a"
+    }
+  ],
+  "run_protocol": "protocol.json",
+  "commands_recorded": [
+    "python research/cold_start_power/physics_timesfm3_20261201/run_timesfm3.py --batch 32",
+    "python research/cold_start_power/physics_timesfm3_20261201/score_report.py"
+  ],
+  "commands_scope": "原实验工作区命令，依赖未完整迁入，不能在本仓库直接照抄。",
+  "original_runtime": {
+    "days": 60,
+    "n_windows": 26167,
+    "completed_seconds": 1236.9471727999917,
+    "weights_before": "b20ef55e020503c3fd059d624e06eb0bb0cf38108124eae4ad7f7f233fb7bf67",
+    "weights_after": "b20ef55e020503c3fd059d624e06eb0bb0cf38108124eae4ad7f7f233fb7bf67",
+    "weights_unchanged": true,
+    "training": false,
+    "output_points_per_arm": 628008
+  },
+  "figure": {
+    "source": "physics_timesfm3_20261201/results/模型与校准对比.png",
+    "sha256": "c627625fe53747127edf61243b9f1cbae3b7e9c7d349e8d3c39ff1fb518acbbb",
+    "generator": "原 score_report.py",
+    "generator_sha256": "d3a3448331b907213194825f09da7ae8c719218cd432fc0c223507d68e13526d",
+    "visual_review": "2026-12-04 已打开检查；未见截断／重叠，数值与汇总表对应",
+    "role": "历史主图，非新全网格参考图"
+  },
+  "verification_levels": {
+    "transport": "待上传后核验 Git blob",
+    "source": "15份包内源文件哈希已与本地原件核对；服务器字节一致性未确认",
+    "scores": "保留原逐点核验记录；本次仅从功率汇总 sse/n、sae/n 复算，不重跑原始预测",
+    "checkpoint_replay": "本次未执行"
+  },
+  "training_or_inference_this_upload": false
+}
