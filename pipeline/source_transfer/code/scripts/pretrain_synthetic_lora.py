@@ -27,22 +27,25 @@ H = 144
 CTX = 432
 
 
-def load_series(path: Path):
+def load_series(path: Path, kind: str):
     import pandas as pd
     d = pd.read_parquet(path)
     out = []
     for (site, var), g in d.groupby(["site", "variant"]):
         g = g.sort_values("valid_time")
-        out.append((site, int(var), g.forecast.to_numpy(np.float32),
+        out.append((kind, site, int(var), g.forecast.to_numpy(np.float32),
                     g.truth.to_numpy(np.float32)))
     return out
 
 
-def make_windows(series, n, seed=0):
+def make_windows(series, n, seed=0, dyn_frac=0.25):
     rng = np.random.default_rng(seed)
+    dyn = [s for s in series if s[0] == "dyn"]
+    smooth = [s for s in series if s[0] == "smooth"]
     wins = []
     for _ in range(n):
-        site, var, fc, tr = series[rng.integers(len(series))]
+        pool = dyn if (dyn and rng.random() < dyn_frac) else (smooth or dyn)
+        kind, site, var, fc, tr = pool[rng.integers(len(pool))]
         o = int(rng.integers(CTX, len(fc) - H))
         hist = fc[o - CTX:o]
         lab = tr[o:o + H] - fc[o:o + H]
@@ -60,14 +63,16 @@ def main() -> None:
     ap.add_argument("--out", default="/data/dj/wind-agent/runs/synth_pretrain/adapter")
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--seed", type=int, default=20261204)
+    ap.add_argument("--dyn_frac", type=float, default=0.25)
     args = ap.parse_args()
 
     torch.manual_seed(args.seed)
     series = []
     for p in Path("/data/dj/wind-agent/data/synthetic_v2").glob("t1_*_2016_2024.parquet"):
-        series += load_series(p)
+        kind = "smooth" if "smooth" in p.name else "dyn"
+        series += load_series(p, kind)
     print("series", len(series), flush=True)
-    wins = make_windows(series, args.windows, seed=args.seed)
+    wins = make_windows(series, args.windows, seed=args.seed, dyn_frac=args.dyn_frac)
     print("windows", len(wins), flush=True)
 
     model = load_base_model("chronos2", C.MODELS["chronos2"]["snapshot"], device=args.device)
