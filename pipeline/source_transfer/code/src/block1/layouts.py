@@ -22,6 +22,12 @@ def grid(nx: int, ny: int, d: float, stagger: bool = False, spacing: float = 5.0
     return np.array(xs), np.array(ys)
 
 
+def rot(xy, deg: float):
+    a = np.deg2rad(deg)
+    x, y = xy
+    return x * np.cos(a) - y * np.sin(a), x * np.sin(a) + y * np.cos(a)
+
+
 def rand(n: int, d: float, seed: int = 0):
     rng = np.random.default_rng(seed)
     return rng.uniform(0, 3000, n), rng.uniform(0, 3000, n)
@@ -29,10 +35,10 @@ def rand(n: int, d: float, seed: int = 0):
 
 def configs():
     return {
-        "T2_grid": (GenericWindTurbine("T2", 90, 100, 2.0), grid(6, 5, 90, spacing=3)),
-        "T2_stag": (GenericWindTurbine("T2", 90, 100, 2.0), grid(6, 5, 90, stagger=True, spacing=3)),
-        "T36_grid": (GenericWindTurbine("T36", 120, 110, 3.6), grid(6, 5, 120, spacing=3)),
-        "T5_rand": (GenericWindTurbine("T5", 150, 120, 5.0), rand(12, 150)),
+        "T2_grid": (GenericWindTurbine("T2", 90, 100, 2.0), rot(grid(10, 8, 90, spacing=2.5), 45)),
+        "T2_stag": (GenericWindTurbine("T2", 90, 100, 2.0), rot(grid(10, 8, 90, stagger=True, spacing=2.5), 45)),
+        "T36_grid": (GenericWindTurbine("T36", 120, 110, 3.6), rot(grid(10, 8, 120, spacing=2.5), 45)),
+        "T5_rand": (GenericWindTurbine("T5", 150, 120, 5.0), rand(20, 150)),
     }
 
 

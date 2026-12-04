@@ -38,13 +38,20 @@ def load_series(path: Path, kind: str):
     return out
 
 
-def make_windows(series, n, seed=0, dyn_frac=0.25):
+def make_windows(series, n, seed=0, dyn_frac=0.25, multi_frac=0.0):
     rng = np.random.default_rng(seed)
     dyn = [s for s in series if s[0] == "dyn"]
     smooth = [s for s in series if s[0] == "smooth"]
+    multi = [s for s in series if s[0] == "multi"]
     wins = []
     for _ in range(n):
-        pool = dyn if (dyn and rng.random() < dyn_frac) else (smooth or dyn)
+        r = rng.random()
+        if dyn and r < dyn_frac:
+            pool = dyn
+        elif multi and r < dyn_frac + multi_frac:
+            pool = multi
+        else:
+            pool = smooth or dyn or multi
         kind, site, var, fc, tr = pool[rng.integers(len(pool))]
         o = int(rng.integers(CTX, len(fc) - H))
         hist = fc[o - CTX:o]
@@ -64,15 +71,17 @@ def main() -> None:
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--seed", type=int, default=20261204)
     ap.add_argument("--dyn_frac", type=float, default=0.25)
+    ap.add_argument("--multi_frac", type=float, default=0.0)
     args = ap.parse_args()
 
     torch.manual_seed(args.seed)
     series = []
-    for p in Path("/data/dj/wind-agent/data/synthetic_v2").glob("t1_*_2016_2024.parquet"):
-        kind = "smooth" if "smooth" in p.name else "dyn"
+    for p in Path("/data/dj/wind-agent/data/synthetic_v2").glob("t1_*.parquet"):
+        kind = "smooth" if "smooth" in p.name else ("multi" if "multi" in p.name else "dyn")
         series += load_series(p, kind)
     print("series", len(series), flush=True)
-    wins = make_windows(series, args.windows, seed=args.seed, dyn_frac=args.dyn_frac)
+    wins = make_windows(series, args.windows, seed=args.seed,
+                        dyn_frac=args.dyn_frac, multi_frac=args.multi_frac)
     print("windows", len(wins), flush=True)
 
     model = load_base_model("chronos2", C.MODELS["chronos2"]["snapshot"], device=args.device)

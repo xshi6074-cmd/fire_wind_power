@@ -3,7 +3,8 @@ set -e
 SEED=$1
 GPU=$2
 DYN=$3
-STEPS=${4:-3000}
+MULTI=${4:-0.0}
+STEPS=${5:-3000}
 ROOT=/data/dj/wind-agent/runs/cold24_p_mix_seed${SEED}
 ADAPTER=/data/dj/wind-agent/runs/synth_pretrain_mix${SEED}/adapter
 mkdir -p "$ROOT/manifests" "$ROOT/manifest" "$ROOT/full_eval"
@@ -22,6 +23,6 @@ export KP_MIN_EPOCHS=1
 export KP_INIT_ADAPTER=$ADAPTER
 export PYTHONPATH=$PWD
 PY=/data/dj/llm_fingerprint/envs/core/bin/python
-$PY /tmp/pretrain_synthetic_lora.py --steps "$STEPS" --batch 8 --seed "$SEED" --dyn_frac "$DYN" --out "$ADAPTER"
+$PY /tmp/pretrain_synthetic_lora.py --steps "$STEPS" --batch 8 --seed "$SEED" --dyn_frac "$DYN" --multi_frac "$MULTI" --out "$ADAPTER"
 $PY -m coldstart.train_lora --base chronos2 --D 30 --H 144 --device cuda:0
 $PY -m coldstart.eval_short --base chronos2 --D 30 --H 144 --adapter || true
