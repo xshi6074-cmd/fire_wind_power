@@ -1,0 +1,92 @@
+{
+  "status": "local_only_not_shared",
+  "package_filename": "参考风速修正_交接资料包.zip",
+  "sha256": "4bd994023ba7a0199c7ecce4548db6c306320d1fde684e8da38057e7e2ae696e",
+  "bytes": 522807,
+  "download_url": null,
+  "access": "尚未上传 Release；不能从本仓库恢复完整运行。由产出者提供本地包，获取后先核对哈希。",
+  "retention": "本地产物当前保留；尚未约定共享保留期限。",
+  "contents": [
+    {
+      "file": "参数/site_calibration.json",
+      "original_project_relative_path": "research/cold_start_power/physics_opt_20261201/site_calibration.json",
+      "sha256": "ab8f78e9e6eedcb7b6cd828323a40a7e168d9524bd44fe23d3c67112a629a56d"
+    },
+    {
+      "file": "参数/power_map_D30_H4.json",
+      "original_project_relative_path": "research/cold_start_power/physics_fix_20261201/effect/runs/manifests/power_map_D30_H24_fitend202308302000_v2.json",
+      "sha256": "4f7d99d8eda1f5431b24b511fafa2c643fb7494fbd575febef17a96e6ac7beae"
+    },
+    {
+      "file": "参数/尾流表/kelmarsh.npz",
+      "original_project_relative_path": "research/cold_start_power/physics_fix_20261201/results/wake_v2/kelmarsh.npz",
+      "sha256": "0111bdf6e67435b198b0d6f42b2deb69d53c8228c64f753fe31857f52d129056"
+    },
+    {
+      "file": "参数/尾流表/penmanshiel.npz",
+      "original_project_relative_path": "research/cold_start_power/physics_fix_20261201/results/wake_v2/penmanshiel.npz",
+      "sha256": "99f361453b38fab8f96e6d147dfb789af0d0d96788946eb414805740ad8cb1b1"
+    },
+    {
+      "file": "参数/尾流表/meta.json",
+      "original_project_relative_path": "research/cold_start_power/physics_fix_20261201/results/wake_v2/meta.json",
+      "sha256": "b0e55a974a8921f42fb78dee9d806e4631f75c1f60b616834eb5124f8480d0d5"
+    },
+    {
+      "file": "参数/turbine_params.yaml",
+      "original_project_relative_path": "research/cold_start_power/physics_fix_20261201/repo/parts/cold_start/code/configs/turbine_params.yaml",
+      "sha256": "086778cc1eb9dd9611415d863b5bd0e344ae4478f9ac163219c103bb4b0ff491"
+    },
+    {
+      "file": "参数/physical.yaml",
+      "original_project_relative_path": "research/cold_start_power/physics_fix_20261201/repo/parts/cold_start/code/configs/physical.yaml",
+      "sha256": "e11e83d3534cb51d230792750d19220428f5b40e58b4b476ac47d8a51a4cf492"
+    },
+    {
+      "file": "源码/site_calibration.py",
+      "original_project_relative_path": "research/cold_start_power/physics_opt_20261201/site_calibration.py",
+      "sha256": "b5166bf0ab86092848640ac4fadba7a77b073269bcc8057f4124b2ad199831af"
+    },
+    {
+      "file": "源码/arm_blocks.py",
+      "original_project_relative_path": "research/cold_start_power/physics_fix_20261201/repo/parts/wind_prediction/code/coldstart/arm_blocks.py",
+      "sha256": "d5d12966f63cd3d208e4f9bd94aa4eb9c843aab434e53680511b9e5af4365caa"
+    },
+    {
+      "file": "源码/gen_wake_tables.py",
+      "original_project_relative_path": "research/cold_start_power/physics_fix_20261201/repo/parts/wind_prediction/code/scripts_24h/gen_wake_tables.py",
+      "sha256": "40a7af85de182a5400c9564dbab6fdfe897b9a2bbd775ac30de1338ef9029c87"
+    },
+    {
+      "file": "源码/power_route.py",
+      "original_project_relative_path": "research/cold_start_power/physics_fix_20261201/repo/parts/wind_prediction/code/coldstart/power_route.py",
+      "sha256": "3992923fb64727dd3b2e1b058a0fb818b1fa565867af46112b1f78a9f45d8fb8"
+    },
+    {
+      "file": "源码/run_ct.py",
+      "original_project_relative_path": "research/cold_start_power/physics_opt_20261201/run_ct.py",
+      "sha256": "f66c0343b64bb16760628c393e03e74164fcf870f05e3d1dd94d165aa5444f19"
+    },
+    {
+      "file": "源码/run_timesfm3.py",
+      "original_project_relative_path": "research/cold_start_power/physics_timesfm3_20261201/run_timesfm3.py",
+      "sha256": "c6152490799cc625db45bb4d18e901404f37ae634608fbbf39603c8c4e34728f"
+    },
+    {
+      "file": "结果/已运行指标.csv",
+      "original_project_relative_path": "research/cold_start_power/physics_timesfm3_20261201/results/metrics.csv",
+      "sha256": "f8fad0fedd888b89e9a405af1ffbdeccac8d1e4c714019128168c066c76235bb"
+    },
+    {
+      "file": "结果/TimesFM3运行协议.json",
+      "original_project_relative_path": "research/cold_start_power/physics_timesfm3_20261201/protocol.json",
+      "sha256": "8bd0320232a4226c4bae44e4858763dbfe1ffac0b082cce2eb326e765b2c081a"
+    }
+  ],
+  "excluded": "原始 SCADA/GEFS、完整逐点预测、FM 权重不在包内，也不在本次 Git 提交中。",
+  "other_external_artifacts": {
+    "SCADA_GEFS": "本地 physics_fix_20261201/effect/data；尚无本批共享地址与服务器逐字节核验",
+    "predictions": "本地原实验目录；本次未分发",
+    "FM_weights": "原运行协议记录权重哈希；本次不分发、不改变已有队友 Release。"
+  }
+}

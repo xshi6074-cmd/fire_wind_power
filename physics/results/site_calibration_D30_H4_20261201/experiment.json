@@ -1,0 +1,111 @@
+{
+  "status": "historical_exploratory_pending_review",
+  "registered_after_run": true,
+  "module": "physics",
+  "question": "修正版物理风速后加入每机四参数校准，在同一 D30/H4 条件下是否降低风速与整场功率误差？",
+  "baseline": {
+    "id": "physical_fixed",
+    "version": "physics_fix_20261201 + wake_v2",
+    "result": "metrics.csv: arm=fixed",
+    "module_baseline_gap": "未补原始 NWP 模块基线的完整网格；本次仅已修物理基线上的统计校准增量"
+  },
+  "change": "每机四参数校准；历史与未来物理参考值同步变换",
+  "fixed": [
+    "SCADA/GEFS、本批起报与标签/mask",
+    "原 D30/H4 功率映射",
+    "各底座预训练权重及其推理接口",
+    "72h 历史、4h 输出、+7h NWP 可用口径"
+  ],
+  "protocol": "protocol.json；与 2026-12-01 候选共识的差异和未决项见 README",
+  "grid": {
+    "D": [
+      30
+    ],
+    "H_points": [
+      24
+    ],
+    "seeds": [],
+    "missing_cells": [
+      {
+        "D": 7,
+        "H_points": 6,
+        "status": "not_run"
+      },
+      {
+        "D": 7,
+        "H_points": 24,
+        "status": "not_run"
+      },
+      {
+        "D": 7,
+        "H_points": 144,
+        "status": "not_run"
+      },
+      {
+        "D": 14,
+        "H_points": 6,
+        "status": "not_run"
+      },
+      {
+        "D": 14,
+        "H_points": 24,
+        "status": "not_run"
+      },
+      {
+        "D": 14,
+        "H_points": 144,
+        "status": "not_run"
+      },
+      {
+        "D": 30,
+        "H_points": 6,
+        "status": "not_run"
+      },
+      {
+        "D": 30,
+        "H_points": 144,
+        "status": "not_run"
+      },
+      {
+        "D": 90,
+        "H_points": 6,
+        "status": "not_run"
+      },
+      {
+        "D": 90,
+        "H_points": 24,
+        "status": "not_run"
+      },
+      {
+        "D": 90,
+        "H_points": 144,
+        "status": "not_run"
+      }
+    ]
+  },
+  "training": {
+    "trainable": "每机四参数有界正则最小二乘，原 D30 训练段拟合；功率曲线复用同段原拟合版本",
+    "frozen": "Chronos-2、TimesFM 3.0；没有 LoRA",
+    "budget": "20 台机组，每机4参数；冻结推理 26167 个逐机起报窗口",
+    "search_budget": "正则200与边界固定；未把其它物理候选搜索计入本表，不能视为未做选择的盲评"
+  },
+  "criteria": {
+    "primary": "同键风速逐机等权 RMSE（m/s）与完整整场功率 RMSE（kW）",
+    "decision_rule": "历史探索，无预先注册正式接受阈值；不得据此升级默认方法",
+    "acceptable_regression": "未预注册",
+    "cost": "TimesFM 两臂原记录约1236.95秒，非全流程耗时"
+  },
+  "artifacts": {
+    "code": "../../code/site_calibration_archive/README.md",
+    "config": "protocol.json",
+    "predictions_external": "尚无共享地址",
+    "weights_external": "../../docs/site_calibration_20261203/external_artifacts.json",
+    "result_record": "README.md",
+    "reference_figure": "comparison.png（历史 D30 图，非完整 D 曲线）"
+  },
+  "audit": {
+    "reviewer": "待指定",
+    "decision": "pending",
+    "scope": "交接归档；不请求将方法升级为正式默认"
+  }
+}
