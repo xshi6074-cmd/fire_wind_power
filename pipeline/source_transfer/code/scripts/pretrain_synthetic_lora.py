@@ -38,7 +38,7 @@ def load_series(path: Path, kind: str):
     return out
 
 
-def make_windows(series, n, seed=0, dyn_frac=0.25, multi_frac=0.0):
+def make_windows(series, n, seed=0, dyn_frac=0.25, multi_frac=0.0, truth_frac=0.0):
     rng = np.random.default_rng(seed)
     dyn = [s for s in series if s[0] == "dyn"]
     smooth = [s for s in series if s[0] == "smooth"]
@@ -54,8 +54,12 @@ def make_windows(series, n, seed=0, dyn_frac=0.25, multi_frac=0.0):
             pool = smooth or dyn or multi
         kind, site, var, fc, tr = pool[rng.integers(len(pool))]
         o = int(rng.integers(CTX, len(fc) - H))
-        hist = fc[o - CTX:o]
-        lab = tr[o:o + H] - fc[o:o + H]
+        if rng.random() < truth_frac:
+            hist = tr[o - CTX:o]
+            lab = tr[o:o + H] - tr[o - 1]
+        else:
+            hist = fc[o - CTX:o]
+            lab = tr[o:o + H] - fc[o:o + H]
         mask = np.isfinite(hist).all() and np.isfinite(lab).all()
         if mask:
             wins.append((hist.copy(), lab.copy()))
@@ -72,6 +76,7 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=20261204)
     ap.add_argument("--dyn_frac", type=float, default=0.25)
     ap.add_argument("--multi_frac", type=float, default=0.0)
+    ap.add_argument("--truth_frac", type=float, default=0.0)
     args = ap.parse_args()
 
     torch.manual_seed(args.seed)
@@ -81,7 +86,8 @@ def main() -> None:
         series += load_series(p, kind)
     print("series", len(series), flush=True)
     wins = make_windows(series, args.windows, seed=args.seed,
-                        dyn_frac=args.dyn_frac, multi_frac=args.multi_frac)
+                        dyn_frac=args.dyn_frac, multi_frac=args.multi_frac,
+                        truth_frac=args.truth_frac)
     print("windows", len(wins), flush=True)
 
     model = load_base_model("chronos2", C.MODELS["chronos2"]["snapshot"], device=args.device)
