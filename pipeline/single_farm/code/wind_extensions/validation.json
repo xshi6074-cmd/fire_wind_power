@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-03",
+  "unit_tests": 16,
+  "synthetic_cpu_training_cells": 6,
+  "horizons": [
+    6,
+    24,
+    144
+  ],
+  "synthetic_reload_max_abs": 0.0,
+  "independent_replay_points_equal": true,
+  "suite_execute_and_resume": "passed, one synthetic cell",
+  "generated_configs": 112,
+  "real_local_grid_shape": [
+    144,
+    6,
+    9,
+    9
+  ],
+  "real_chronos_cpu": {
+    "source_sha256": "e147020057f151e9e4cd9db31207f4f4a9d2ef8a6daea2ff17360c7bf501cd95",
+    "device": "cpu",
+    "history_points": 432,
+    "consumed_points": 2,
+    "nonzero_gradient_parameters": 96,
+    "optimizer_update_max_prediction_delta": 0.012606501579284668,
+    "reload_max_abs": 0.0,
+    "status": "passed",
+    "scope": "actual local core on server pristine Chronos2; no training queue or GPU use"
+  },
+  "gpu_training_started": false,
+  "real_data_end_to_end": "not yet run; time-fold baseline caches required",
+  "actual_server_first_cells": "D7_H144 both and both_encoded completed; frozen TimesFM3 CPU replays passed; report aligned to canonical reference",
+  "gradient_clipping_regression": "finite 3e23/4e23 gradients clip to 0.6/0.8; actual NaN/Inf still fail; normal clipping agrees"
+}

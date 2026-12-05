@@ -1,0 +1,17 @@
+{
+  "method": "十月单点GEFS适配架构：源场全量训练后迁移目标风场",
+  "directions": ["Kelmarsh -> Penmanshiel", "Penmanshiel -> Kelmarsh"],
+  "source": "Each direction/H independently trains on every registered FULL training key of the source farm; source-only pre-report selection. No fixed-step subsampling.",
+  "target_days": [7, 14, 30, 90],
+  "horizon_hours": [1, 4, 24],
+  "training_jobs": 30,
+  "weights": "Full WindNetSP state transferred; target station embeddings initialized from mean source embedding; all parameters trainable. No CNC checkpoint.",
+  "normalization": "Source training statistics fixed during target adaptation",
+  "budget": "Full data epochs, at most 60 epochs, patience 10, AdamW lr 0.001, batch 64, seed 42; same as October adaptation",
+  "loss": "MSE plus coefficient-1 underprediction penalty for true wind >=8 m/s; inherited architecture protocol",
+  "report": "Original FM report labels and masks restricted to target farm and H, per-turbine RMSE then equal farm aggregation, m/s",
+  "comparison": "Two opposite transfer directions; existing pooled-farm from-scratch October results are context, not a target-only controlled initialization baseline",
+  "validation": "Strict full-state load, only target embedding rows change at initialization; 30 source/target manifest and label-purge checks passed. Real training/score/reload still pending execution.",
+  "remote": "/data2/zian/kp_runs/wind-extensions-20261203/farm_transfer",
+  "scheduling": "Shared physical locks GPU4/5/6/7; one transfer job at a time, waits for current tasks without preemption"
+}
