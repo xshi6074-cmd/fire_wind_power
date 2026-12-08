@@ -1,0 +1,213 @@
+"""Physical feature table and similarity for wind farms.
+
+Features are grouped into terrain / climate / farm / power. Distances use
+physically meaningful scales so the result can be interpreted without a
+large training set.
+"""
+
+from __future__ import annotations
+
+import json
+import urllib.request
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import yaml
+from scipy.spatial import ConvexHull
+from scipy.stats import weibull_min
+
+ROOT = Path(__file__).resolve().parents[2]
+CLEAN = ROOT / "data" / "cleaned"
+ERA5 = ROOT / "data" / "raw" / "era5"
+OUT = ROOT / "data" / "physical"
+
+
+def terrain_grid(lat: float, lon: float, n: int = 5, dlat: float = 0.02,
+                 dlon: float = 0.03) -> dict:
+    lats = [lat + (i - (n - 1) / 2) * dlat for i in range(n)]
+    lons = [lon + (j - (n - 1) / 2) * dlon for j in range(n)]
+    la = ",".join(f"{v:.5f}" for v in lats for _ in lons)
+    lo = ",".join(f"{v:.5f}" for _ in lats for v in lons)
+    url = ("https://api.open-meteo.com/v1/elevation?latitude=" + la +
+           "&longitude=" + lo)
+    with urllib.request.urlopen(url, timeout=60) as fh:
+        elev = np.array(json.loads(fh.read())["elevation"], dtype=float).reshape(n, n)
+    dy = dlat * 111320.0
+    dx = dlon * 111320.0 * np.cos(np.deg2rad(lat))
+    gy, gx = np.gradient(elev, dy, dx)
+    slope = np.degrees(np.arctan(np.hypot(gx, gy)))
+    tri = np.mean(np.abs(elev[:, 1:] - elev[:, :-1])) + \
+        np.mean(np.abs(elev[1:, :] - elev[:-1, :]))
+    return {
+        "elev_mean_m": float(elev.mean()),
+        "elev_std_m": float(elev.std()),
+        "elev_range_m": float(elev.max() - elev.min()),
+        "slope_mean_deg": float(slope.mean()),
+        "tri_m": float(tri / 2),
+    }
+
+
+def climate_features(site: str) -> dict:
+    d = pd.read_parquet(CLEAN / site / f"{site}_10min_2023.parquet")
+    d["timestamp_utc"] = pd.to_datetime(d.timestamp_utc, utc=True)
+    d = d[d.timestamp_utc < pd.Timestamp("2023-09-01", tz="UTC")]
+    g = d.groupby("timestamp_utc").agg(
+        ws=("wind_speed_ms", "mean"), wd=("wind_dir_deg", "mean"),
+        p=("p_clean_kw", "sum"), temp=("ambient_temp_c", "mean")).dropna()
+    ws = g.ws.to_numpy()
+    a, k = weibull_min.fit(ws, floc=0)[2], weibull_min.fit(ws, floc=0)[0]
+    a, k = float(a), float(k)
+
+    rose = np.histogram((g.wd % 360), bins=np.arange(0, 361, 30))[0].astype(float)
+    rose /= rose.sum()
+
+    ti = d.groupby("turbine_id").wind_speed_ms.agg(["std", "mean"])
+    ti = float((ti["std"] / ti["mean"]).mean())
+
+    e = pd.read_parquet(ERA5 / f"openmeteo_{site}_2016_2024.parquet")
+    e["timestamp_utc"] = pd.to_datetime(e.timestamp_utc).dt.tz_localize("UTC")
+    e = e[(e.timestamp_utc >= g.index.min()) & (e.timestamp_utc <= g.index.max())]
+    alpha = float(np.mean(np.log(e.ws100_ms / e.ws10_ms) / np.log(10.0)))
+    rho = float(np.mean(e.pressure_pa / (287.05 * (e.temp_c + 273.15))))
+
+    hourly = g.ws.resample("1h").mean()
+    diurnal = float(hourly.groupby(hourly.index.hour).mean().max() -
+                    hourly.groupby(hourly.index.hour).mean().min())
+    monthly = g.ws.resample("MS").mean()
+    seasonal = float(monthly.max() - monthly.min())
+    diff = np.abs(np.diff(ws))
+    ac1 = float(np.corrcoef(ws[:-1], ws[1:])[0, 1])
+    ac6 = float(pd.Series(ws).autocorr(6))
+    ac144 = float(pd.Series(ws).autocorr(144))
+
+    from scipy.signal import welch
+    f, p = welch(ws - ws.mean(), fs=1 / 600, nperseg=2048)
+    m = (f > 1e-5) & (f < 1e-3)
+    slope = float(np.polyfit(np.log10(f[m]), np.log10(p[m]), 1)[0])
+
+    return {
+        "ws_mean": float(ws.mean()),
+        "weibull_A": a,
+        "weibull_k": k,
+        "rose": rose.tolist(),
+        "ti": ti,
+        "shear_alpha": alpha,
+        "density_kgm3": rho,
+        "diurnal_amp": diurnal,
+        "seasonal_amp": seasonal,
+        "ramp_q95": float(np.quantile(diff, 0.95)),
+        "ramp_q99": float(np.quantile(diff, 0.99)),
+        "ac1": ac1,
+        "ac6": ac6,
+        "ac144": ac144,
+        "psd_slope": slope,
+        "cf": float((g.p / (d.turbine_id.nunique() * 2050)).mean()),
+        "mean_power_kw": float(g.p.mean()),
+    }
+
+
+def farm_features(cfg: dict) -> dict:
+    xy = np.array([[t["x"], t["y"]] for t in cfg["layout"]], float)
+    area = float(ConvexHull(xy).volume / 1e6)  # 2D hull area in km^2
+    from scipy.spatial import distance_matrix
+    dm = distance_matrix(xy, xy)
+    np.fill_diagonal(dm, np.inf)
+    spacing = float(np.min(dm, axis=1).mean() / cfg["rotor_diameter"])
+    # principal axis of the layout
+    c = xy - xy.mean(axis=0)
+    w, v = np.linalg.eigh(c.T @ c)
+    axis = np.degrees(np.arctan2(v[1, -1], v[0, -1])) % 180
+    return {
+        "n_turbines": int(cfg["n_turbines"]),
+        "rated_mw": float(cfg["n_turbines"] * cfg["rated_power"] / 1000),
+        "hub_height_m": float(cfg["hub_height"]),
+        "rotor_m": float(cfg["rotor_diameter"]),
+        "layout_area_km2": area,
+        "spacing_d": spacing,
+        "layout_axis_deg": float(axis),
+    }
+
+
+def circular_diff(a: float, b: float) -> float:
+    d = abs(a - b) % 180
+    return float(min(d, 180 - d))
+
+
+def build() -> tuple[pd.DataFrame, dict]:
+    cfg = yaml.safe_load((ROOT / "configs" / "turbine_params.yaml").read_text(encoding="utf-8"))
+    wake = pd.read_csv(OUT / "_summary.csv").groupby("site").wake_loss_mean.mean()
+    rows = {}
+    for site, key in (("kelmarsh", "kelmarsh"), ("penmanshiel", "penmanshiel")):
+        c = cfg[key]
+        f = {"site": c["name"]}
+        f.update(terrain_grid(c["latitude"], c["longitude"]))
+        f.update(climate_features(site))
+        f.update(farm_features(c))
+        f["wake_loss"] = float(wake[site])
+        rows[c["name"]] = f
+    df = pd.DataFrame(rows).T
+    return df, cfg
+
+
+def similarity(df: pd.DataFrame) -> dict:
+    groups = {
+        "terrain": {
+            "elev_mean_m": 100.0, "elev_std_m": 20.0, "elev_range_m": 50.0,
+            "slope_mean_deg": 5.0, "tri_m": 20.0,
+        },
+        "climate": {
+            "ws_mean": 1.0, "weibull_A": 1.0, "weibull_k": 0.5,
+            "ti": 0.05, "shear_alpha": 0.05, "density_kgm3": 0.05,
+            "diurnal_amp": 0.5, "seasonal_amp": 0.5,
+            "ramp_q95": 0.5, "ramp_q99": 1.0,
+            "ac1": 0.05, "ac6": 0.05, "ac144": 0.05, "psd_slope": 0.2,
+        },
+        "farm": {
+            "n_turbines": 10.0, "rated_mw": 10.0, "hub_height_m": 20.0,
+            "rotor_m": 20.0, "layout_area_km2": 2.0, "spacing_d": 1.0,
+            "wake_loss": 0.05,
+        },
+        "power": {"cf": 0.1, "mean_power_kw": 2000.0},
+    }
+    weights = {"terrain": 0.25, "climate": 0.35, "farm": 0.20, "power": 0.20}
+    a, b = df.index[0], df.index[1]
+    rose_a = np.array(df.loc[a, "rose"], float)
+    rose_b = np.array(df.loc[b, "rose"], float)
+    m = 0.5 * (rose_a + rose_b)
+    js = 0.5 * np.sum(rose_a * np.log((rose_a + 1e-12) / (m + 1e-12))) + \
+        0.5 * np.sum(rose_b * np.log((rose_b + 1e-12) / (m + 1e-12)))
+    axis_diff = circular_diff(float(df.loc[a, "layout_axis_deg"]),
+                              float(df.loc[b, "layout_axis_deg"]))
+
+    out, contrib = {}, {}
+    for g, feats in groups.items():
+        s = 0.0
+        for k, scale in feats.items():
+            s += ((float(df.loc[a, k]) - float(df.loc[b, k])) / scale) ** 2
+        n = len(feats)
+        if g == "climate":
+            s += (js / 0.5) ** 2
+            n += 1
+        if g == "farm":
+            s += (axis_diff / 30.0) ** 2
+            n += 1
+        d = float(np.sqrt(s / n))
+        out[g] = d
+        contrib[g] = weights[g] * d ** 2
+    out["wind_rose_js"] = float(js)
+    out["layout_axis_diff_deg"] = axis_diff
+    d = float(np.sqrt(sum(weights[g] * out[g] ** 2 for g in groups)))
+    total = sum(contrib.values())
+    contrib = {k: v / total for k, v in contrib.items()} if total else contrib
+    return {"pair": [a, b], "group_distance": out, "weighted_contribution": contrib,
+            "distance": d, "similarity": float(np.exp(-d))}
+
+
+if __name__ == "__main__":
+    df, _ = build()
+    df.to_csv(OUT / "farm_features.csv", encoding="utf-8-sig")
+    sim = similarity(df)
+    (OUT / "farm_similarity.json").write_text(json.dumps(sim, indent=1), encoding="utf-8")
+    print(df.T.to_string())
+    print(json.dumps(sim, indent=1))
