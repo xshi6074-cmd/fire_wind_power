@@ -62,8 +62,13 @@ def climate_features(site: str) -> dict:
     rose = np.histogram((g.wd % 360), bins=np.arange(0, 361, 30))[0].astype(float)
     rose /= rose.sum()
 
-    ti = d.groupby("turbine_id").wind_speed_ms.agg(["std", "mean"])
-    ti = float((ti["std"] / ti["mean"]).mean())
+    d = d.sort_values(["turbine_id", "timestamp_utc"]).copy()
+    d["resid"] = d.groupby("turbine_id").wind_speed_ms.transform(
+        lambda s: s - s.rolling(18, center=True, min_periods=18).mean())
+    ti_raw = d.groupby("turbine_id").wind_speed_ms.agg(["std", "mean"])
+    ti_raw = float((ti_raw["std"] / ti_raw["mean"]).mean())
+    ti_hf = d.groupby("turbine_id").agg(r=("resid", "std"), m=("wind_speed_ms", "mean"))
+    ti = float((ti_hf.r / ti_hf.m).mean())
 
     e = pd.read_parquet(ERA5 / f"openmeteo_{site}_2016_2024.parquet")
     e["timestamp_utc"] = pd.to_datetime(e.timestamp_utc).dt.tz_localize("UTC")
@@ -92,6 +97,7 @@ def climate_features(site: str) -> dict:
         "weibull_k": k,
         "rose": rose.tolist(),
         "ti": ti,
+        "ti_raw": ti_raw,
         "shear_alpha": alpha,
         "density_kgm3": rho,
         "diurnal_amp": diurnal,
