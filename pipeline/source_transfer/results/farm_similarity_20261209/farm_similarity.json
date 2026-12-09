@@ -1,22 +1,70 @@
 {
- "pair": [
-  "Kelmarsh",
-  "Penmanshiel"
- ],
- "group_distance": {
-  "terrain": 2.0714558095735383,
-  "climate": 1.5285976653346094,
-  "farm": 0.9111496005604652,
-  "power": 1.1171237176313447,
-  "wind_rose_js": 0.02915505802793398,
-  "layout_axis_diff_deg": 14.94582806928176
- },
- "weighted_contribution": {
-  "terrain": 0.46515591976934006,
-  "climate": 0.3546186940237996,
-  "farm": 0.07199735995493768,
-  "power": 0.10822802625192277
- },
- "distance": 1.5186105095238973,
- "similarity": 0.21901599626571447
+ "pairs": {
+  "Kelmarsh | Penmanshiel": {
+   "pair": [
+    "Kelmarsh",
+    "Penmanshiel"
+   ],
+   "group_distance": {
+    "terrain": 2.0714558095735383,
+    "climate": 1.5285976653346094,
+    "farm": 0.9111496005604652,
+    "power": 1.1171237176313447,
+    "wind_rose_js": 0.02915505802793398,
+    "layout_axis_diff_deg": 14.94582806928176
+   },
+   "weighted_contribution": {
+    "terrain": 0.46515591976934006,
+    "climate": 0.3546186940237996,
+    "farm": 0.07199735995493768,
+    "power": 0.10822802625192277
+   },
+   "distance": 1.5186105095238973,
+   "similarity": 0.21901599626571447
+  },
+  "Kelmarsh | La Haute Borne": {
+   "pair": [
+    "Kelmarsh",
+    "La Haute Borne"
+   ],
+   "group_distance": {
+    "terrain": 4.164494543870635,
+    "climate": 0.5480046149136192,
+    "farm": 1.0928230277185655,
+    "power": 0.9611892571975658,
+    "wind_rose_js": 0.020652357284642063,
+    "layout_axis_diff_deg": 50.62929469858807
+   },
+   "weighted_contribution": {
+    "terrain": 0.8913067095255949,
+    "climate": 0.02160722768267799,
+    "farm": 0.049101215533127705,
+    "power": 0.03798484725859942
+   },
+   "distance": 2.205559172496441,
+   "similarity": 0.11018889347603435
+  },
+  "Penmanshiel | La Haute Borne": {
+   "pair": [
+    "Penmanshiel",
+    "La Haute Borne"
+   ],
+   "group_distance": {
+    "terrain": 5.612940090903781,
+    "climate": 1.4001724311971868,
+    "farm": 1.3475418580111171,
+    "power": 1.766285944163537,
+    "wind_rose_js": 0.015601526463885282,
+    "layout_axis_diff_deg": 65.57512276786983
+   },
+   "weighted_contribution": {
+    "terrain": 0.8247778706625182,
+    "climate": 0.07185339065248862,
+    "farm": 0.0380303832471727,
+    "power": 0.06533835543782046
+   },
+   "distance": 3.0902378756540263,
+   "similarity": 0.045491131884716124
+  }
+ }
 }

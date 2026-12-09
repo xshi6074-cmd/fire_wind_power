@@ -48,10 +48,13 @@ def terrain_grid(lat: float, lon: float, n: int = 5, dlat: float = 0.02,
     }
 
 
-def climate_features(site: str) -> dict:
-    d = pd.read_parquet(CLEAN / site / f"{site}_10min_2023.parquet")
+def climate_features(site: str, path: Path | None = None,
+                     cutoff: pd.Timestamp | None = None, rated: float = 2050.0) -> dict:
+    path = path or (CLEAN / site / f"{site}_10min_2023.parquet")
+    d = pd.read_parquet(path)
     d["timestamp_utc"] = pd.to_datetime(d.timestamp_utc, utc=True)
-    d = d[d.timestamp_utc < pd.Timestamp("2023-09-01", tz="UTC")]
+    if cutoff is not None:
+        d = d[d.timestamp_utc < cutoff]
     g = d.groupby("timestamp_utc").agg(
         ws=("wind_speed_ms", "mean"), wd=("wind_dir_deg", "mean"),
         p=("p_clean_kw", "sum"), temp=("ambient_temp_c", "mean")).dropna()
@@ -70,11 +73,15 @@ def climate_features(site: str) -> dict:
     ti_hf = d.groupby("turbine_id").agg(r=("resid", "std"), m=("wind_speed_ms", "mean"))
     ti = float((ti_hf.r / ti_hf.m).mean())
 
-    e = pd.read_parquet(ERA5 / f"openmeteo_{site}_2016_2024.parquet")
-    e["timestamp_utc"] = pd.to_datetime(e.timestamp_utc).dt.tz_localize("UTC")
-    e = e[(e.timestamp_utc >= g.index.min()) & (e.timestamp_utc <= g.index.max())]
-    alpha = float(np.mean(np.log(e.ws100_ms / e.ws10_ms) / np.log(10.0)))
-    rho = float(np.mean(e.pressure_pa / (287.05 * (e.temp_c + 273.15))))
+    e = ERA5 / f"openmeteo_{site}_2016_2024.parquet"
+    if e.exists():
+        e = pd.read_parquet(e)
+        e["timestamp_utc"] = pd.to_datetime(e.timestamp_utc).dt.tz_localize("UTC")
+        e = e[(e.timestamp_utc >= g.index.min()) & (e.timestamp_utc <= g.index.max())]
+        alpha = float(np.mean(np.log(e.ws100_ms / e.ws10_ms) / np.log(10.0)))
+        rho = float(np.mean(e.pressure_pa / (287.05 * (e.temp_c + 273.15))))
+    else:
+        alpha, rho = np.nan, np.nan
 
     hourly = g.ws.resample("1h").mean()
     diurnal = float(hourly.groupby(hourly.index.hour).mean().max() -
@@ -108,7 +115,7 @@ def climate_features(site: str) -> dict:
         "ac6": ac6,
         "ac144": ac144,
         "psd_slope": slope,
-        "cf": float((g.p / (d.turbine_id.nunique() * 2050)).mean()),
+        "cf": float((g.p / (d.turbine_id.nunique() * rated)).mean()),
         "mean_power_kw": float(g.p.mean()),
     }
 
@@ -143,14 +150,34 @@ def circular_diff(a: float, b: float) -> float:
 def build() -> tuple[pd.DataFrame, dict]:
     cfg = yaml.safe_load((ROOT / "configs" / "turbine_params.yaml").read_text(encoding="utf-8"))
     wake = pd.read_csv(OUT / "_summary.csv").groupby("site").wake_loss_mean.mean()
+    asset = pd.read_csv(ROOT / "data" / "external" / "lahauteborne" / "la-haute-borne_asset_table.csv")
+    lat0, lon0 = asset.Latitude.mean(), asset.Longitude.mean()
+    layout = []
+    for r in asset.itertuples():
+        layout.append({
+            "id": r.Wind_turbine_name,
+            "x": (r.Longitude - lon0) * 111320 * np.cos(np.deg2rad(lat0)),
+            "y": (r.Latitude - lat0) * 111320,
+        })
+    cfg["lahauteborne"] = {
+        "name": "La Haute Borne", "n_turbines": len(layout), "rated_power": 2050,
+        "hub_height": float(asset.Hub_height_m.mean()),
+        "rotor_diameter": float(asset.Rotor_diameter_m.mean()),
+        "latitude": float(lat0), "longitude": float(lon0), "layout": layout,
+    }
     rows = {}
-    for site, key in (("kelmarsh", "kelmarsh"), ("penmanshiel", "penmanshiel")):
+    for site, key in (("kelmarsh", "kelmarsh"), ("penmanshiel", "penmanshiel"),
+                      ("lahauteborne", "lahauteborne")):
         c = cfg[key]
         f = {"site": c["name"]}
         f.update(terrain_grid(c["latitude"], c["longitude"]))
-        f.update(climate_features(site))
+        if site == "lahauteborne":
+            f.update(climate_features(
+                site, path=ROOT / "data" / "cleaned" / "lahauteborne" / "lahauteborne_10min.parquet"))
+        else:
+            f.update(climate_features(site, cutoff=pd.Timestamp("2023-09-01", tz="UTC")))
         f.update(farm_features(c))
-        f["wake_loss"] = float(wake[site])
+        f["wake_loss"] = float(wake[site]) if site in wake.index else np.nan
         rows[c["name"]] = f
     df = pd.DataFrame(rows).T
     geo = OUT / "geo_features.csv"
@@ -159,7 +186,7 @@ def build() -> tuple[pd.DataFrame, dict]:
     return df, cfg
 
 
-def similarity(df: pd.DataFrame) -> dict:
+def _pair(df: pd.DataFrame, a: str, b: str) -> dict:
     groups = {
         "terrain": {
             "elev_mean_m": 100.0, "elev_std_m": 20.0, "elev_range_m": 50.0,
@@ -182,7 +209,6 @@ def similarity(df: pd.DataFrame) -> dict:
         "power": {"cf": 0.1, "mean_power_kw": 2000.0},
     }
     weights = {"terrain": 0.25, "climate": 0.35, "farm": 0.20, "power": 0.20}
-    a, b = df.index[0], df.index[1]
     rose_a = np.array(df.loc[a, "rose"], float)
     rose_b = np.array(df.loc[b, "rose"], float)
     m = 0.5 * (rose_a + rose_b)
@@ -193,17 +219,20 @@ def similarity(df: pd.DataFrame) -> dict:
 
     out, contrib = {}, {}
     for g, feats in groups.items():
-        s = 0.0
+        s, n = 0.0, 0
         for k, scale in feats.items():
-            s += ((float(df.loc[a, k]) - float(df.loc[b, k])) / scale) ** 2
-        n = len(feats)
+            va, vb = float(df.loc[a, k]), float(df.loc[b, k])
+            if np.isnan(va) or np.isnan(vb):
+                continue
+            s += ((va - vb) / scale) ** 2
+            n += 1
         if g == "climate":
             s += (js / 0.5) ** 2
             n += 1
         if g == "farm":
             s += (axis_diff / 30.0) ** 2
             n += 1
-        d = float(np.sqrt(s / n))
+        d = float(np.sqrt(s / max(n, 1)))
         out[g] = d
         contrib[g] = weights[g] * d ** 2
     out["wind_rose_js"] = float(js)
@@ -213,6 +242,12 @@ def similarity(df: pd.DataFrame) -> dict:
     contrib = {k: v / total for k, v in contrib.items()} if total else contrib
     return {"pair": [a, b], "group_distance": out, "weighted_contribution": contrib,
             "distance": d, "similarity": float(np.exp(-d))}
+
+
+def similarity(df: pd.DataFrame) -> dict:
+    from itertools import combinations
+    return {"pairs": {f"{a} | {b}": _pair(df, a, b)
+                      for a, b in combinations(df.index, 2)}}
 
 
 if __name__ == "__main__":
