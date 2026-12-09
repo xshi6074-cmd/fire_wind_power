@@ -215,6 +215,7 @@ S(f, s) = exp(-d(f, s) / τ)
 | Kelmarsh | 已有 | 6 × MM92，2023 |
 | Penmanshiel | 已有 | 14 × MM82，2023 |
 | La Haute Borne | 已接入 | 4 × MM82，2014–2015，含 ERA5/MERRA2 |
+| SDWPF | 数据已转 canonical | 134 × 1.5 MW，2020–2022，含 Wspd_w NWP、x/y/elevation；经纬度/轮毂待补 |
 | 公开场站 3–5 个 | 待接入 | OpenOA / ENGIE / 其他公开 SCADA |
 | 合作方场站 | 待争取 | 最理想，含布局与 NWP |
 
