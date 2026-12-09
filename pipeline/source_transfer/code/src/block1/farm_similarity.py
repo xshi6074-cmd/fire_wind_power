@@ -159,6 +159,14 @@ def build() -> tuple[pd.DataFrame, dict]:
             "x": (r.Longitude - lon0) * 111320 * np.cos(np.deg2rad(lat0)),
             "y": (r.Latitude - lat0) * 111320,
         })
+    sd = pd.read_csv(ROOT / "data" / "raw" / "sdwpf" / "sdwpf_turb_location_elevation.csv")
+    cfg["sdwpf"] = {
+        "name": "SDWPF", "n_turbines": len(sd), "rated_power": 1500,
+        "hub_height": 80.0, "rotor_diameter": 82.9,
+        "latitude": None, "longitude": None,
+        "layout": [{"id": int(r.TurbID), "x": float(r.x), "y": float(r.y),
+                     "z": float(r.Ele)} for r in sd.itertuples()],
+    }
     cfg["lahauteborne"] = {
         "name": "La Haute Borne", "n_turbines": len(layout), "rated_power": 2050,
         "hub_height": float(asset.Hub_height_m.mean()),
@@ -167,13 +175,22 @@ def build() -> tuple[pd.DataFrame, dict]:
     }
     rows = {}
     for site, key in (("kelmarsh", "kelmarsh"), ("penmanshiel", "penmanshiel"),
-                      ("lahauteborne", "lahauteborne")):
+                      ("lahauteborne", "lahauteborne"), ("sdwpf", "sdwpf")):
         c = cfg[key]
         f = {"site": c["name"]}
-        f.update(terrain_grid(c["latitude"], c["longitude"]))
+        if c.get("latitude") is None:
+            z = np.array([p["z"] for p in c["layout"]], float)
+            f.update({"elev_mean_m": float(z.mean()), "elev_std_m": float(z.std()),
+                      "elev_range_m": float(z.max() - z.min()),
+                      "slope_mean_deg": np.nan, "tri_m": np.nan})
+        else:
+            f.update(terrain_grid(c["latitude"], c["longitude"]))
         if site == "lahauteborne":
             f.update(climate_features(
                 site, path=ROOT / "data" / "cleaned" / "lahauteborne" / "lahauteborne_10min.parquet"))
+        elif site == "sdwpf":
+            f.update(climate_features(
+                site, path=ROOT / "data" / "cleaned" / "sdwpf" / "sdwpf_10min.parquet"))
         else:
             f.update(climate_features(site, cutoff=pd.Timestamp("2023-09-01", tz="UTC")))
         f.update(farm_features(c))
@@ -189,7 +206,7 @@ def build() -> tuple[pd.DataFrame, dict]:
 def _pair(df: pd.DataFrame, a: str, b: str) -> dict:
     groups = {
         "terrain": {
-            "elev_mean_m": 100.0, "elev_std_m": 20.0, "elev_range_m": 50.0,
+            "elev_mean_m": 500.0, "elev_std_m": 20.0, "elev_range_m": 50.0,
             "slope_mean_deg": 5.0, "tri_m": 20.0,
             "z0_m": 0.2, "coast_km": 20.0,
             "forest_frac": 0.3, "moor_frac": 0.3,

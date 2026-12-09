@@ -6,7 +6,7 @@
     "Penmanshiel"
    ],
    "group_distance": {
-    "terrain": 2.0714558095735383,
+    "terrain": 2.071243525698824,
     "climate": 1.5285976653346094,
     "farm": 0.9111496005604652,
     "power": 1.1171237176313447,
@@ -14,13 +14,13 @@
     "layout_axis_diff_deg": 14.94582806928176
    },
    "weighted_contribution": {
-    "terrain": 0.46515591976934006,
-    "climate": 0.3546186940237996,
-    "farm": 0.07199735995493768,
-    "power": 0.10822802625192277
+    "terrain": 0.4651049261044716,
+    "climate": 0.3546525044510017,
+    "farm": 0.07200422440269108,
+    "power": 0.10823834504183567
    },
-   "distance": 1.5186105095238973,
-   "similarity": 0.21901599626571447
+   "distance": 1.5185381202227899,
+   "similarity": 0.21903185125447436
   },
   "Kelmarsh | La Haute Borne": {
    "pair": [
@@ -28,7 +28,7 @@
     "La Haute Borne"
    ],
    "group_distance": {
-    "terrain": 4.164494543870635,
+    "terrain": 4.079674701353237,
     "climate": 0.5480046149136192,
     "farm": 1.0928230277185655,
     "power": 0.9611892571975658,
@@ -36,13 +36,35 @@
     "layout_axis_diff_deg": 50.62929469858807
    },
    "weighted_contribution": {
-    "terrain": 0.8913067095255949,
-    "climate": 0.02160722768267799,
-    "farm": 0.049101215533127705,
-    "power": 0.03798484725859942
+    "terrain": 0.8872549426131489,
+    "climate": 0.022412681725077953,
+    "farm": 0.05093156476250223,
+    "power": 0.03940081089927098
    },
-   "distance": 2.205559172496441,
-   "similarity": 0.11018889347603435
+   "distance": 2.1655655102343405,
+   "similarity": 0.11468506068003506
+  },
+  "Kelmarsh | SDWPF": {
+   "pair": [
+    "Kelmarsh",
+    "SDWPF"
+   ],
+   "group_distance": {
+    "terrain": 1.4925138156716014,
+    "climate": 1.9927368321745624,
+    "farm": 14.457443115138457,
+    "power": 15.3162512702028,
+    "wind_rose_js": 0.42278373601505886,
+    "layout_axis_diff_deg": 67.33840318838175
+   },
+   "weighted_contribution": {
+    "terrain": 0.006142196236184135,
+    "climate": 0.015329037950945302,
+    "farm": 0.4610626467648691,
+    "power": 0.5174661190480014
+   },
+   "distance": 9.521963677791998,
+   "similarity": 7.32257313352992e-05
   },
   "Penmanshiel | La Haute Borne": {
    "pair": [
@@ -50,7 +72,7 @@
     "La Haute Borne"
    ],
    "group_distance": {
-    "terrain": 5.612940090903781,
+    "terrain": 5.545750737619595,
     "climate": 1.4001724311971868,
     "farm": 1.3475418580111171,
     "power": 1.766285944163537,
@@ -58,13 +80,57 @@
     "layout_axis_diff_deg": 65.57512276786983
    },
    "weighted_contribution": {
-    "terrain": 0.8247778706625182,
-    "climate": 0.07185339065248862,
-    "farm": 0.0380303832471727,
-    "power": 0.06533835543782046
+    "terrain": 0.8212698041138394,
+    "climate": 0.07329194454468371,
+    "farm": 0.0387917774603767,
+    "power": 0.06664647388110018
    },
-   "distance": 3.0902378756540263,
-   "similarity": 0.045491131884716124
+   "distance": 3.0597604192256687,
+   "similarity": 0.04689892995607555
+  },
+  "Penmanshiel | SDWPF": {
+   "pair": [
+    "Penmanshiel",
+    "SDWPF"
+   ],
+   "group_distance": {
+    "terrain": 2.811651386291234,
+    "climate": 1.596520517692387,
+    "farm": 13.906569737918254,
+    "power": 14.243069881674437,
+    "wind_rose_js": 0.44310813422816775,
+    "layout_axis_diff_deg": 82.2842312576635
+   },
+   "weighted_contribution": {
+    "terrain": 0.02406656042397843,
+    "climate": 0.010863458906605403,
+    "farm": 0.4710002143017396,
+    "power": 0.4940697663676765
+   },
+   "distance": 9.06200846405872,
+   "similarity": 0.00011598978117483744
+  },
+  "La Haute Borne | SDWPF": {
+   "pair": [
+    "La Haute Borne",
+    "SDWPF"
+   ],
+   "group_distance": {
+    "terrain": 1.3394803294996558,
+    "climate": 1.5062158868345845,
+    "farm": 14.527057222122997,
+    "power": 15.972105546015532,
+    "wind_rose_js": 0.44105231615560037,
+    "layout_axis_diff_deg": 16.709108489793678
+   },
+   "weighted_contribution": {
+    "terrain": 0.0047480227443708195,
+    "climate": 0.008405094367152734,
+    "farm": 0.4467714282594094,
+    "power": 0.540075454629067
+   },
+   "distance": 9.719634844687935,
+   "similarity": 6.0091939431871254e-05
   }
  }
 }
