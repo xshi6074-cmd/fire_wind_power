@@ -153,6 +153,9 @@ def build() -> tuple[pd.DataFrame, dict]:
         f["wake_loss"] = float(wake[site])
         rows[c["name"]] = f
     df = pd.DataFrame(rows).T
+    geo = OUT / "geo_features.csv"
+    if geo.exists():
+        df = df.join(pd.read_csv(geo, index_col=0))
     return df, cfg
 
 
@@ -161,6 +164,8 @@ def similarity(df: pd.DataFrame) -> dict:
         "terrain": {
             "elev_mean_m": 100.0, "elev_std_m": 20.0, "elev_range_m": 50.0,
             "slope_mean_deg": 5.0, "tri_m": 20.0,
+            "z0_m": 0.2, "coast_km": 20.0,
+            "forest_frac": 0.3, "moor_frac": 0.3,
         },
         "climate": {
             "ws_mean": 1.0, "weibull_A": 1.0, "weibull_k": 0.5,
