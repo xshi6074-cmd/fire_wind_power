@@ -1,0 +1,32 @@
+﻿{
+ "kelmarsh->penmanshiel": {
+  "source_init": 2.839573621749878,
+  "target_only": 2.91115665435791,
+  "delta_pct": -2.4589206664943575
+ },
+ "penmanshiel->kelmarsh": {
+  "source_init": 2.4502882957458496,
+  "target_only": 2.5159449577331543,
+  "delta_pct": -2.609622352249741
+ },
+ "kelmarsh->lahauteborne": {
+  "source_init": 2.694138526916504,
+  "target_only": 2.6234076023101807,
+  "delta_pct": 2.6961469709867902
+ },
+ "lahauteborne->kelmarsh": {
+  "source_init": 2.5145206451416016,
+  "target_only": 2.4986159801483154,
+  "delta_pct": 0.6365389927723841
+ },
+ "penmanshiel->lahauteborne": {
+  "source_init": 2.6642990112304688,
+  "target_only": 2.644826650619507,
+  "delta_pct": 0.7362433604637397
+ },
+ "lahauteborne->penmanshiel": {
+  "source_init": 2.835731267929077,
+  "target_only": 2.9129815101623535,
+  "delta_pct": -2.651930400648883
+ }
+}
