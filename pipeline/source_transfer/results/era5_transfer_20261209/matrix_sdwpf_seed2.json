@@ -1,0 +1,32 @@
+﻿{
+ "kelmarsh->sdwpf": {
+  "source_init": 2.1882848739624023,
+  "target_only": 2.118356704711914,
+  "delta_pct": 3.301057328774948
+ },
+ "penmanshiel->sdwpf": {
+  "source_init": 2.176705837249756,
+  "target_only": 2.090064287185669,
+  "delta_pct": 4.145401201067944
+ },
+ "lahauteborne->sdwpf": {
+  "source_init": 2.169891834259033,
+  "target_only": 2.127681255340576,
+  "delta_pct": 1.9838769934409362
+ },
+ "sdwpf->kelmarsh": {
+  "source_init": 2.4611594676971436,
+  "target_only": 2.418231725692749,
+  "delta_pct": 1.7751707393590221
+ },
+ "sdwpf->penmanshiel": {
+  "source_init": 2.81990122795105,
+  "target_only": 2.847853899002075,
+  "delta_pct": -0.981534588583366
+ },
+ "sdwpf->lahauteborne": {
+  "source_init": 2.6316604614257812,
+  "target_only": 2.609367609024048,
+  "delta_pct": 0.8543392783997739
+ }
+}

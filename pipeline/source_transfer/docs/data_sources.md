@@ -12,6 +12,7 @@
 | **Kelmarsh** | 6 × Senvion MM92，12.3 MW，10 min，2016–2024 | Zenodo: https://doi.org/10.5281/zenodo.16807551 | v4 | CC-BY-4.0 | `data/raw/kelmarsh/`、`data/cleaned/kelmarsh/` | 二级 SCADA（Greenbyte）；无 NWP；本实验用 2023 |
 | **Penmanshiel** | 14 台（WT03 缺失，13 台可用），Senvion MM82，28.7 MW，10 min，2016–2024 | Zenodo: https://doi.org/10.5281/zenodo.16807304 | v3 | CC-BY-4.0 | `data/raw/penmanshiel/`、`data/cleaned/penmanshiel/` | 本实验用 2023 |
 | **La Haute Borne** | 4 × Senvion MM82，8.2 MW，10 min，2014–2015 | ENGIE Open Data（原门户）；OpenOA 镜像: https://github.com/NatLabRockies/OpenOA `examples/data/la_haute_borne.zip` | OpenOA main（2026-12 下载） | Etalab 2.0（与 CC-BY-4.0 兼容） | `data/external/lahauteborne/`、`data/cleaned/lahauteborne/` | 原始门户 `opendata-renewables.engie.com` 已不稳定；用 OpenOA 镜像 |
+| **EDP Portugal** | 4 台（T01/T06/T07/T11），10 min，2016 | Zenodo: https://doi.org/10.5281/zenodo.17668278 | v1（2016） | CC-BY-4.0 | data/external/edp/、data/cleaned/edp/ | 无布局/经纬度，NWP 待补 |
 | **SDWPF** | 134 × 1.5 MW（Sinovel SL1500/82，风轮 82.9 m，轮毂约 80 m），10 min，2020-01–2022-01 | SDWPF / Baidu KDD Cup 2022: https://arxiv.org/abs/2208.04360 | KDD Cup 2022 发布版 | 竞赛条款（**待核实，不复分发**） | `data/raw/sdwpf/`、`data/cleaned/sdwpf/` | 含 `Wspd_w` 天气场；经纬度/轮毂待补 |
 
 > K/P 的“2023 年清洗数据”是从上述 Zenodo 原始文件按本项目 QA 流程生成；清洗规则见 `docs/` 与 `src/block1/qa/`。
