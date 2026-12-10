@@ -16,6 +16,7 @@ import pandas as pd
 import yaml
 from scipy.spatial import ConvexHull
 from scipy.stats import weibull_min
+from scipy.special import gamma
 
 ROOT = Path(__file__).resolve().parents[2]
 CLEAN = ROOT / "data" / "cleaned"
@@ -57,10 +58,15 @@ def climate_features(site: str, path: Path | None = None,
         d = d[d.timestamp_utc < cutoff]
     g = d.groupby("timestamp_utc").agg(
         ws=("wind_speed_ms", "mean"), wd=("wind_dir_deg", "mean"),
-        p=("p_clean_kw", "sum"), temp=("ambient_temp_c", "mean")).dropna()
+        p=("p_clean_kw", "sum"), temp=("ambient_temp_c", "mean")).dropna(subset=["ws", "wd", "p"])
     ws = g.ws.to_numpy()
-    a, k = weibull_min.fit(ws, floc=0)[2], weibull_min.fit(ws, floc=0)[0]
-    a, k = float(a), float(k)
+    try:
+        a, k = weibull_min.fit(ws, floc=0)[2], weibull_min.fit(ws, floc=0)[0]
+        a, k = float(a), float(k)
+    except Exception:
+        cv = float(ws.std() / ws.mean())
+        k = float(max(0.5, min(10.0, cv ** -1.086)))
+        a = float(ws.mean() / gamma(1.0 + 1.0 / k))
 
     rose = np.histogram((g.wd % 360), bins=np.arange(0, 361, 30))[0].astype(float)
     rose /= rose.sum()
@@ -160,6 +166,16 @@ def build() -> tuple[pd.DataFrame, dict]:
             "y": (r.Latitude - lat0) * 111320,
         })
     sd = pd.read_csv(ROOT / "data" / "raw" / "sdwpf" / "sdwpf_turb_location_elevation.csv")
+    hot = pd.read_csv(ROOT / "data" / "external" / "hill_of_towie_metadata.csv")
+    lat0, lon0 = hot.Latitude.mean(), hot.Longitude.mean()
+    cfg["hill_of_towie"] = {
+        "name": "Hill of Towie", "n_turbines": len(hot), "rated_power": 2300,
+        "hub_height": float(hot["Hub Height (m)"].mean()),
+        "rotor_diameter": float(hot["Rotor Diameter (m)"].mean()),
+        "latitude": float(lat0), "longitude": float(lon0),
+        "layout": [{"id": r._2, "x": (r.Longitude - lon0) * 111320 * np.cos(np.deg2rad(lat0)),
+                     "y": (r.Latitude - lat0) * 111320} for r in hot.itertuples()],
+    }
     cfg["sdwpf"] = {
         "name": "SDWPF", "n_turbines": len(sd), "rated_power": 1500,
         "hub_height": 80.0, "rotor_diameter": 82.9,
@@ -175,7 +191,8 @@ def build() -> tuple[pd.DataFrame, dict]:
     }
     rows = {}
     for site, key in (("kelmarsh", "kelmarsh"), ("penmanshiel", "penmanshiel"),
-                      ("lahauteborne", "lahauteborne"), ("sdwpf", "sdwpf")):
+                      ("lahauteborne", "lahauteborne"), ("sdwpf", "sdwpf"),
+                      ("hill_of_towie", "hill_of_towie")):
         c = cfg[key]
         f = {"site": c["name"]}
         if c.get("latitude") is None:
@@ -188,6 +205,8 @@ def build() -> tuple[pd.DataFrame, dict]:
         if site == "lahauteborne":
             f.update(climate_features(
                 site, path=ROOT / "data" / "cleaned" / "lahauteborne" / "lahauteborne_10min.parquet"))
+        elif site == "hill_of_towie":
+            f.update(climate_features(site, path=ROOT / "data" / "cleaned" / "hill_of_towie" / "hill_of_towie_10min.parquet"))
         elif site == "sdwpf":
             f.update(climate_features(
                 site, path=ROOT / "data" / "cleaned" / "sdwpf" / "sdwpf_10min.parquet"))
