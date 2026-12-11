@@ -1,0 +1,71 @@
+{
+  "purpose": "K/P single-farm Chronos-2 transfer, copying penalty, five-point joint forecast",
+  "status": "running; benefits unassessed",
+  "root": "/data2/zian/kp_runs/chronos-transfer-joint-20261205",
+  "phase_order": [
+    "Kelmarsh -> Penmanshiel",
+    "Penmanshiel -> Kelmarsh"
+  ],
+  "model": "Chronos-2; W_NWP_ERROR; QKVO LoRA",
+  "D_days": [
+    7,
+    14,
+    30,
+    90
+  ],
+  "H_hours": [
+    1,
+    4,
+    24
+  ],
+  "arms": {
+    "A": "S0 ordinary adaptation",
+    "B": "S0 adaptation + copying penalty",
+    "C": "S1 ordinary adaptation",
+    "D": "S1 adaptation + copying penalty",
+    "T": "original pretrained Chronos target-only ordinary adaptation",
+    "Z0_Z1": "source zero-shot, reusable across D",
+    "J0": "A P50",
+    "J2": "frozen A; 3 whole-five-point Gaussian components, learned offsets and softmax weights"
+  },
+  "source": {
+    "S0": "source farm FULL ordinary finetuning before deployment",
+    "S1": "source farm FULL with copying penalty"
+  },
+  "training": {
+    "epochs_max": 30,
+    "steps_max": 30000,
+    "min_epochs": 3,
+    "patience": 5,
+    "D_includes_selection": true
+  },
+  "copy_penalty": {
+    "tau_ms": 1.0,
+    "alpha": 0.5,
+    "lambda": 0.1,
+    "hinge_unit_ms": 1.0,
+    "denominator": "all valid target points",
+    "nwp_availability_hours": 7
+  },
+  "sigma": "training A five-point residual RMSE; floor 0.3m/s; shared fixed scalar",
+  "selection": {
+    "lora": "D-internal physical wind RMSE",
+    "J2": "D-internal 5D mixture NLL"
+  },
+  "report": "same original point mask; RMSE, copy-good/bad MAE, common five-point RMSE, signed events, Brier/calibration/PR/base rates, continuous correction and fixed cases",
+  "baseline_reuse": "old pooled-farm FM or GRU transfer is not this single-farm Chronos transfer; retrain",
+  "resources": {
+    "physical_gpu": [
+      5,
+      6,
+      7
+    ],
+    "max_concurrent": 3
+  },
+  "evidence": [
+    "real_model_preflight.json",
+    "copy_same_run_check.json",
+    "source_manifest.json",
+    "plan.json"
+  ]
+}
