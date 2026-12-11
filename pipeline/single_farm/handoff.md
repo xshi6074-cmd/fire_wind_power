@@ -1,5 +1,7 @@
 # 风速与功率预测交接
 
+2026-12-04 补充归档：[参考风速校准公式与接入交接](../../physics/docs/site_calibration_20261203/README.md)。对应已有 D30／4h 的冻结 Chronos-2、TimesFM 3.0 风速残差路线，沿用原功率曲线；不含新的 CatBoost／LoRA 融合结果，不覆盖下述队友实验。完整网格、数据指纹与接口仍待对齐，参数包尚未共享。
+
 权重复用：[62份LoRA清单与下载](results/kp_lora_adapters_20261201/README.md)，含原24h及冷启动权重、4份原功率映射。旧CatBoost残差4份需另取原base；整场功率重放差异在核验记录中单列。权重留Release，Git只保存清单和加载说明。
 
 当前新增：[冷启动风速／整场功率结果](results/kp_coldstart_grid_20261201/README.md)与[24h重训、物理及清洗配对运行交接](docs/kp_24h_extension_handoff.md)。1h／4h结果已完成；新增GPU实验等空卡，代码的CPU检查已通过。队友默认清洗与原始mask对照、有／无物理基线均在同数据内配对；第3／4项尚未入库。

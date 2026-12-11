@@ -12,6 +12,7 @@
 | --- | --- | --- |
 | CNC 风速研究 | [主结果](../pipeline/single_farm/results/README.md) | 原CNC数据/单位/选择协议 |
 | K&P U/M 冻结模型 | [结果](../pipeline/single_farm/results/kp_frozen_baseline_20261125/README.md) | 四日起报等原协议 |
+| D30／4h 场站校准（历史探索） | [公式与既有结果](../physics/results/site_calibration_D30_H4_20261201/README.md) | 同批冻结 Chronos-2／TimesFM 3.0；非全网格、待共同协议复核 |
 | K&P 物理参考 | [结果](../pipeline/single_farm/results/kp_physics_20261126/README.md) | 直接与残差组；后处理差异见原记录 |
 | K&P FM LoRA | [结果](../pipeline/single_farm/results/kp_fm_lora_20261127/README.md) | 原300步实验 |
 | 十月结构单点适配 | [结果](../pipeline/single_farm/results/kp_october_point_gefs_20261128/README.md) | 修正版三seed；均值与集成分别记 |

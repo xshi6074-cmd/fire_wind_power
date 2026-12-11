@@ -1,0 +1,15 @@
+{
+  "days": 60,
+  "windows": 26167,
+  "points_per_arm": 628008,
+  "scored_horizon_points": 24,
+  "power_keys": {
+    "Kelmarsh": 27040,
+    "Penmanshiel": 21136
+  },
+  "previous_scores_max_error": 4.547473508864641e-13,
+  "all_arms_same_keys_labels_and_power_map": true,
+  "weights_unchanged": true,
+  "no_refit_calibration_or_power_map": true,
+  "zero_failed_windows": true
+}
