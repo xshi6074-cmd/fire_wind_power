@@ -1,5 +1,7 @@
 # 风速与功率预测主结果
 
+新增：[适配范围与功率拟合结果](parameter_scope_20261211/README.md)，[季节评测设计与运行状态](seasonal_20261211/README.md)，[部署方案工作台demo](../../../demo/wind_planner/README.md)。
+
 新增：[Kelmarsh／Penmanshiel冷启动风速与整场功率结果](kp_coldstart_grid_20261201/README.md)，含已完成1h／4h及原24h历史结果；新24h和物理／清洗配对仍待GPU。
 
 ## 十月结构的单点GEFS适配补充（2026-11-28）

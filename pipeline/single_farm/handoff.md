@@ -1,5 +1,7 @@
 # 风速与功率预测交接
 
+2026-12-11。36适配范围与9功率回传配置已完成，见[完整汇总](results/parameter_scope_20261211/README.md)。季节96任务按三卡排队，首两格已验收，见[设计与状态](results/seasonal_20261211/README.md)。[方案demo](../../demo/wind_planner/README.md)为规则和证据驱动原型。
+
 权重复用：[62份LoRA清单与下载](results/kp_lora_adapters_20261201/README.md)，含原24h及冷启动权重、4份原功率映射。旧CatBoost残差4份需另取原base；整场功率重放差异在核验记录中单列。权重留Release，Git只保存清单和加载说明。
 
 当前新增：[冷启动风速／整场功率结果](results/kp_coldstart_grid_20261201/README.md)与[24h重训、物理及清洗配对运行交接](docs/kp_24h_extension_handoff.md)。1h／4h结果已完成；新增GPU实验等空卡，代码的CPU检查已通过。队友默认清洗与原始mask对照、有／无物理基线均在同数据内配对；第3／4项尚未入库。
