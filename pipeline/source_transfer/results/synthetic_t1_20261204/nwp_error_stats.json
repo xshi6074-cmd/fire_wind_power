@@ -1,0 +1,246 @@
+{
+ "rows": 4374,
+ "period": [
+  "2023-01-01",
+  "2023-08-31"
+ ],
+ "by_lead": [
+  {
+   "farm": "Kelmarsh",
+   "lead_h": 0,
+   "n": 243,
+   "bias": 0.7015,
+   "std": 1.417,
+   "rmse": 1.5786
+  },
+  {
+   "farm": "Kelmarsh",
+   "lead_h": 3,
+   "n": 243,
+   "bias": 1.1726,
+   "std": 1.6497,
+   "rmse": 2.0212
+  },
+  {
+   "farm": "Kelmarsh",
+   "lead_h": 6,
+   "n": 243,
+   "bias": 1.2505,
+   "std": 1.6707,
+   "rmse": 2.0841
+  },
+  {
+   "farm": "Kelmarsh",
+   "lead_h": 9,
+   "n": 243,
+   "bias": 1.3936,
+   "std": 1.4448,
+   "rmse": 2.0053
+  },
+  {
+   "farm": "Kelmarsh",
+   "lead_h": 12,
+   "n": 243,
+   "bias": 1.1876,
+   "std": 1.3999,
+   "rmse": 1.8335
+  },
+  {
+   "farm": "Kelmarsh",
+   "lead_h": 15,
+   "n": 243,
+   "bias": 1.2915,
+   "std": 1.3532,
+   "rmse": 1.8686
+  },
+  {
+   "farm": "Kelmarsh",
+   "lead_h": 18,
+   "n": 243,
+   "bias": 1.4806,
+   "std": 1.5508,
+   "rmse": 2.1418
+  },
+  {
+   "farm": "Kelmarsh",
+   "lead_h": 21,
+   "n": 243,
+   "bias": 1.3621,
+   "std": 1.4999,
+   "rmse": 2.0238
+  },
+  {
+   "farm": "Kelmarsh",
+   "lead_h": 24,
+   "n": 243,
+   "bias": 1.3109,
+   "std": 1.4599,
+   "rmse": 1.9598
+  },
+  {
+   "farm": "Penmanshiel",
+   "lead_h": 0,
+   "n": 243,
+   "bias": 0.9346,
+   "std": 2.1547,
+   "rmse": 2.3446
+  },
+  {
+   "farm": "Penmanshiel",
+   "lead_h": 3,
+   "n": 243,
+   "bias": 0.9814,
+   "std": 1.9465,
+   "rmse": 2.1763
+  },
+  {
+   "farm": "Penmanshiel",
+   "lead_h": 6,
+   "n": 243,
+   "bias": 1.1057,
+   "std": 1.8736,
+   "rmse": 2.1722
+  },
+  {
+   "farm": "Penmanshiel",
+   "lead_h": 9,
+   "n": 243,
+   "bias": 0.5815,
+   "std": 1.9643,
+   "rmse": 2.0447
+  },
+  {
+   "farm": "Penmanshiel",
+   "lead_h": 12,
+   "n": 243,
+   "bias": 0.0906,
+   "std": 1.8161,
+   "rmse": 1.8146
+  },
+  {
+   "farm": "Penmanshiel",
+   "lead_h": 15,
+   "n": 243,
+   "bias": 0.5669,
+   "std": 1.9812,
+   "rmse": 2.0568
+  },
+  {
+   "farm": "Penmanshiel",
+   "lead_h": 18,
+   "n": 243,
+   "bias": 1.1192,
+   "std": 1.8001,
+   "rmse": 2.1165
+  },
+  {
+   "farm": "Penmanshiel",
+   "lead_h": 21,
+   "n": 243,
+   "bias": 1.0974,
+   "std": 2.0576,
+   "rmse": 2.3282
+  },
+  {
+   "farm": "Penmanshiel",
+   "lead_h": 24,
+   "n": 243,
+   "bias": 1.15,
+   "std": 2.3295,
+   "rmse": 2.5936
+  }
+ ],
+ "ar1": [
+  {
+   "farm": "Kelmarsh",
+   "lead_h": 0,
+   "ar1": 0.2346
+  },
+  {
+   "farm": "Kelmarsh",
+   "lead_h": 3,
+   "ar1": 0.3604
+  },
+  {
+   "farm": "Kelmarsh",
+   "lead_h": 6,
+   "ar1": 0.3821
+  },
+  {
+   "farm": "Kelmarsh",
+   "lead_h": 9,
+   "ar1": 0.3026
+  },
+  {
+   "farm": "Kelmarsh",
+   "lead_h": 12,
+   "ar1": 0.2809
+  },
+  {
+   "farm": "Kelmarsh",
+   "lead_h": 15,
+   "ar1": 0.2498
+  },
+  {
+   "farm": "Kelmarsh",
+   "lead_h": 18,
+   "ar1": 0.1985
+  },
+  {
+   "farm": "Kelmarsh",
+   "lead_h": 21,
+   "ar1": 0.2084
+  },
+  {
+   "farm": "Kelmarsh",
+   "lead_h": 24,
+   "ar1": 0.2348
+  },
+  {
+   "farm": "Penmanshiel",
+   "lead_h": 0,
+   "ar1": 0.0748
+  },
+  {
+   "farm": "Penmanshiel",
+   "lead_h": 3,
+   "ar1": 0.0831
+  },
+  {
+   "farm": "Penmanshiel",
+   "lead_h": 6,
+   "ar1": 0.1511
+  },
+  {
+   "farm": "Penmanshiel",
+   "lead_h": 9,
+   "ar1": 0.2228
+  },
+  {
+   "farm": "Penmanshiel",
+   "lead_h": 12,
+   "ar1": 0.0742
+  },
+  {
+   "farm": "Penmanshiel",
+   "lead_h": 15,
+   "ar1": 0.0767
+  },
+  {
+   "farm": "Penmanshiel",
+   "lead_h": 18,
+   "ar1": 0.0541
+  },
+  {
+   "farm": "Penmanshiel",
+   "lead_h": 21,
+   "ar1": 0.1243
+  },
+  {
+   "farm": "Penmanshiel",
+   "lead_h": 24,
+   "ar1": 0.0659
+  }
+ ],
+ "note": "lead_h is lead from 00Z init; GEFS is 3-hourly, interpolate for 10-min use"
+}

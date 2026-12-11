@@ -1,0 +1,42 @@
+﻿{
+ "hill_of_towie->kelmarsh": {
+  "source_init": 2.4136385917663574,
+  "target_only": 2.4234750270843506,
+  "delta_pct": -0.40588143917568154
+ },
+ "kelmarsh->hill_of_towie": {
+  "source_init": 1.8516749143600464,
+  "target_only": 1.8045672178268433,
+  "delta_pct": 2.6104705919424154
+ },
+ "hill_of_towie->penmanshiel": {
+  "source_init": 2.856285572052002,
+  "target_only": 2.817068338394165,
+  "delta_pct": 1.3921292970901833
+ },
+ "penmanshiel->hill_of_towie": {
+  "source_init": 1.819629430770874,
+  "target_only": 1.8066332340240479,
+  "delta_pct": 0.7193599952702412
+ },
+ "hill_of_towie->lahauteborne": {
+  "source_init": 2.6383750438690186,
+  "target_only": 2.59907865524292,
+  "delta_pct": 1.5119353370406596
+ },
+ "lahauteborne->hill_of_towie": {
+  "source_init": 1.8687556982040405,
+  "target_only": 1.798997163772583,
+  "delta_pct": 3.8776344863807655
+ },
+ "hill_of_towie->sdwpf": {
+  "source_init": 2.2053143978118896,
+  "target_only": 2.0916638374328613,
+  "delta_pct": 5.433500275958014
+ },
+ "sdwpf->hill_of_towie": {
+  "source_init": 1.8673737049102783,
+  "target_only": 1.8017785549163818,
+  "delta_pct": 3.6405777954739094
+ }
+}
