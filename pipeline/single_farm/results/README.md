@@ -1,3 +1,5 @@
+2026-12-12 [最新图册与评分表](coldstart_delivery_20261212/README.md)。81组季节风速/功率、天气相关性与输入消融、迁移复算、全量微调附表及交互演示。
+
 # 风速与功率预测主结果
 
 新增：[适配范围与功率拟合结果](parameter_scope_20261211/README.md)，[季节评测设计与运行状态](seasonal_20261211/README.md)，[部署方案工作台demo](../../../demo/wind_planner/README.md)。

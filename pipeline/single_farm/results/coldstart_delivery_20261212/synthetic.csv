@@ -1,0 +1,6 @@
+dynamic_pct,mps,n,method
+0.0,2.605,3,smooth
+25.0,2.523,3,mix25
+50.0,2.678,1,mix50
+100.0,2.683,2,dynamic
+,2.693,1,target_only

@@ -62,5 +62,5 @@ if __name__=='__main__':
         (ROOT/'power_status.json').write_text(json.dumps({'done':len(list(ROOT.glob('runs/*/power_score.json'))),'errors':errors},indent=2))
         if (ROOT/'status.json').exists():
             status=json.loads((ROOT/'status.json').read_text())
-            if status['done']==status['total']:break
+            if status['done']==status['total'] or (not status['pending'] and not status['active']):break
         time.sleep(60)

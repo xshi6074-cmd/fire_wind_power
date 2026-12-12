@@ -12,11 +12,12 @@ GPUS=[1,4,6]
 
 if __name__=='__main__':
     jobs=json.loads((ROOT/'plan.json').read_text());pending=list(jobs);active={};done=set();failed={}
+    blocked=json.loads((ROOT/'blocked.json').read_text()) if (ROOT/'blocked.json').exists() else {}
     # Existing results remain reusable, partial jobs require deliberate repair.
     for job in jobs:
         target=ROOT/'runs'/job['id']/('pipeline.json' if job['kind']=='source' else 'summary.json')
         if target.exists():done.add(job['id'])
-    pending=[j for j in pending if j['id'] not in done]
+    pending=[j for j in pending if j['id'] not in done and j['id'] not in blocked]
     while pending or active:
         for gpu,(process,job,log) in list(active.items()):
             code=process.poll()
@@ -37,7 +38,7 @@ if __name__=='__main__':
             env=dict(os.environ,CUDA_VISIBLE_DEVICES=str(gpu),OMP_NUM_THREADS='4',MKL_NUM_THREADS='4')
             proc=subprocess.Popen([sys.executable,str(ROOT/'run.py'),'--job',str(file)],env=env,stdout=log,stderr=log)
             active[gpu]=(proc,runnable,log)
-        status=dict(total=len(jobs),done=len(done),failed=failed,pending=len(pending),
+        status=dict(total=len(jobs),done=len(done),failed=failed,blocked=blocked,pending=len(pending),
                     active=[dict(id=j['id'],gpu=g,pid=p.pid) for g,(p,j,_) in active.items()])
         temp=ROOT/'status.tmp';temp.write_text(json.dumps(status,indent=2));temp.replace(ROOT/'status.json')
         if not active and pending and all(any(d in failed for d in j['deps']) for j in pending):break

@@ -1,3 +1,5 @@
+2026-12-12 [最新图册与评分表](results/coldstart_delivery_20261212/README.md)。81组季节风速/功率、天气相关性与输入消融、迁移复算、全量微调附表及交互演示。
+
 # 风速与功率预测交接
 
 2026-12-11。36适配范围与9功率回传配置已完成，见[完整汇总](results/parameter_scope_20261211/README.md)。季节96任务按三卡排队，首两格已验收，见[设计与状态](results/seasonal_20261211/README.md)。[方案demo](../../demo/wind_planner/README.md)为规则和证据驱动原型。

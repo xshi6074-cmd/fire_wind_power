@@ -1,3 +1,5 @@
+[2026-12-12 完成结果与评分更正](../coldstart_delivery_20261212/README.md)。93/96管线完成，81组报告评分。下方保留原设计。
+
 # 季节研究进行中
 
 [季节对照与设计](season_review.html)，[部署方案demo](../../../../demo/wind_planner/README.md)。

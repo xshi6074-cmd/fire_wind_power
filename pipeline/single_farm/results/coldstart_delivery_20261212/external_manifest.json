@@ -1,0 +1,18 @@
+{
+  "input_origins.csv": {
+    "sha256": "0882a6899cffa7f5d765afede148457fbfe08fc6af913e75d4e9661bd9f17428",
+    "bytes": 1669920
+  },
+  "grid_snapshots.json": {
+    "sha256": "5accda07020f0188bc714a116a9fabb08b4855d90526fd38128203d208bfc1a2",
+    "bytes": 15615
+  },
+  "three_days.csv": {
+    "sha256": "d11f81d3676b3b06cc34d04b1015f726ee3c4ccfe27ace7a404c0bbad5ad2522",
+    "bytes": 836259
+  },
+  "demo_data.json": {
+    "sha256": "f03dded86db973ad469a569759a3c7d3c5a737861cd2c14698f14d1b72011bef",
+    "bytes": 646559
+  }
+}

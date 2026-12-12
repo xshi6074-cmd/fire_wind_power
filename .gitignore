@@ -130,3 +130,8 @@ Thumbs.db
 
 !pipeline/source_transfer/results/block1_coldstart_multiseed_20261201/*.csv
 !pipeline/source_transfer/results/block1_coldstart_multiseed_20261201/figures/*.png
+
+# Reviewed December 12 aggregate tables and figures
+!pipeline/single_farm/results/coldstart_delivery_20261212/*.csv
+!pipeline/single_farm/results/coldstart_delivery_20261212/*.png
+!pipeline/single_farm/results/coldstart_delivery_20261212/*.svg

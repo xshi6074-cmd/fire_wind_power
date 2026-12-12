@@ -1,0 +1,224 @@
+{
+ "pairs": {
+  "Kelmarsh | Penmanshiel": {
+   "pair": [
+    "Kelmarsh",
+    "Penmanshiel"
+   ],
+   "group_distance": {
+    "terrain": 2.071243525698824,
+    "climate": 1.5285976653346094,
+    "farm": 0.9111496005604652,
+    "power": 1.1171237176313447,
+    "wind_rose_js": 0.02915505802793398,
+    "layout_axis_diff_deg": 14.94582806928176
+   },
+   "weighted_contribution": {
+    "terrain": 0.4651049261044716,
+    "climate": 0.3546525044510017,
+    "farm": 0.07200422440269108,
+    "power": 0.10823834504183567
+   },
+   "distance": 1.5185381202227899,
+   "similarity": 0.21903185125447436
+  },
+  "Kelmarsh | La Haute Borne": {
+   "pair": [
+    "Kelmarsh",
+    "La Haute Borne"
+   ],
+   "group_distance": {
+    "terrain": 4.223392729953227,
+    "climate": 0.5480046149136192,
+    "farm": 1.0928230277185655,
+    "power": 0.9611892571975658,
+    "wind_rose_js": 0.020652357284642063,
+    "layout_axis_diff_deg": 50.62929469858807
+   },
+   "weighted_contribution": {
+    "terrain": 0.8939980638875977,
+    "climate": 0.021072211158467986,
+    "farm": 0.047885420427211355,
+    "power": 0.03704430452672291
+   },
+   "distance": 2.233382882480422,
+   "similarity": 0.10716528867210166
+  },
+  "Kelmarsh | SDWPF": {
+   "pair": [
+    "Kelmarsh",
+    "SDWPF"
+   ],
+   "group_distance": {
+    "terrain": 1.4925138156716014,
+    "climate": 1.9927368321745624,
+    "farm": 14.457443115138457,
+    "power": 15.3162512702028,
+    "wind_rose_js": 0.42278373601505886,
+    "layout_axis_diff_deg": 67.33840318838175
+   },
+   "weighted_contribution": {
+    "terrain": 0.006142196236184135,
+    "climate": 0.015329037950945302,
+    "farm": 0.4610626467648691,
+    "power": 0.5174661190480014
+   },
+   "distance": 9.521963677791998,
+   "similarity": 7.32257313352992e-05
+  },
+  "Kelmarsh | Hill of Towie": {
+   "pair": [
+    "Kelmarsh",
+    "Hill of Towie"
+   ],
+   "group_distance": {
+    "terrain": 1.6107614972818778,
+    "climate": 1.281873201338462,
+    "farm": 1.8423775397888247,
+    "power": 2.539314427459303,
+    "wind_rose_js": 0.04708449180018155,
+    "layout_axis_diff_deg": 28.44417772360137
+   },
+   "weighted_contribution": {
+    "terrain": 0.20319137883877708,
+    "climate": 0.180161077212104,
+    "farm": 0.212662074298248,
+    "power": 0.40398546965087084
+   },
+   "distance": 1.7866875269375164,
+   "similarity": 0.16751413772717538
+  },
+  "Penmanshiel | La Haute Borne": {
+   "pair": [
+    "Penmanshiel",
+    "La Haute Borne"
+   ],
+   "group_distance": {
+    "terrain": 5.441309555357614,
+    "climate": 1.4001724311971868,
+    "farm": 1.3475418580111171,
+    "power": 1.766285944163537,
+    "wind_rose_js": 0.015601526463885282,
+    "layout_axis_diff_deg": 65.57512276786983
+   },
+   "weighted_contribution": {
+    "terrain": 0.8156200151484648,
+    "climate": 0.07560875518480155,
+    "farm": 0.04001801321285413,
+    "power": 0.06875321645387954
+   },
+   "distance": 3.012516959523131,
+   "similarity": 0.04916776960277671
+  },
+  "Penmanshiel | SDWPF": {
+   "pair": [
+    "Penmanshiel",
+    "SDWPF"
+   ],
+   "group_distance": {
+    "terrain": 2.811651386291234,
+    "climate": 1.596520517692387,
+    "farm": 13.906569737918254,
+    "power": 14.243069881674437,
+    "wind_rose_js": 0.44310813422816775,
+    "layout_axis_diff_deg": 82.2842312576635
+   },
+   "weighted_contribution": {
+    "terrain": 0.02406656042397843,
+    "climate": 0.010863458906605403,
+    "farm": 0.4710002143017396,
+    "power": 0.4940697663676765
+   },
+   "distance": 9.06200846405872,
+   "similarity": 0.00011598978117483744
+  },
+  "Penmanshiel | Hill of Towie": {
+   "pair": [
+    "Penmanshiel",
+    "Hill of Towie"
+   ],
+   "group_distance": {
+    "terrain": 0.9525879644346974,
+    "climate": 0.5140931559439252,
+    "farm": 1.015583809105433,
+    "power": 1.4804836693598478,
+    "wind_rose_js": 0.026726222032269806,
+    "layout_axis_diff_deg": 13.498349654319611
+   },
+   "weighted_contribution": {
+    "terrain": 0.2353261573624008,
+    "climate": 0.09595590442577681,
+    "farm": 0.21398412104988315,
+    "power": 0.45473381716193917
+   },
+   "distance": 0.9818383531692245,
+   "similarity": 0.37462177830481896
+  },
+  "La Haute Borne | SDWPF": {
+   "pair": [
+    "La Haute Borne",
+    "SDWPF"
+   ],
+   "group_distance": {
+    "terrain": 2.2163189151515814,
+    "climate": 1.5062158868345845,
+    "farm": 14.527057222122997,
+    "power": 15.972105546015532,
+    "wind_rose_js": 0.44105231615560037,
+    "layout_axis_diff_deg": 16.709108489793678
+   },
+   "weighted_contribution": {
+    "terrain": 0.012892467136731449,
+    "climate": 0.008336312967818485,
+    "farm": 0.4431153641302148,
+    "power": 0.5356558557652352
+   },
+   "distance": 9.759649942964522,
+   "similarity": 5.773482908132418e-05
+  },
+  "La Haute Borne | Hill of Towie": {
+   "pair": [
+    "La Haute Borne",
+    "Hill of Towie"
+   ],
+   "group_distance": {
+    "terrain": 5.163014094336845,
+    "climate": 1.0102365790563836,
+    "farm": 2.14881075416374,
+    "power": 3.244104202198419,
+    "wind_rose_js": 0.04286172202266815,
+    "layout_axis_diff_deg": 79.07347242218944
+   },
+   "weighted_contribution": {
+    "terrain": 0.6631220895154086,
+    "climate": 0.03554357347438267,
+    "farm": 0.09189104672145232,
+    "power": 0.20944329028875638
+   },
+   "distance": 3.170126316402661,
+   "similarity": 0.04199829249514666
+  },
+  "SDWPF | Hill of Towie": {
+   "pair": [
+    "SDWPF",
+    "Hill of Towie"
+   ],
+   "group_distance": {
+    "terrain": 2.2163189151515814,
+    "climate": 1.3401986138069928,
+    "farm": 12.98134866524095,
+    "power": 12.777986100934182,
+    "wind_rose_js": 0.5324861919764805,
+    "layout_axis_diff_deg": 84.21741908801688
+   },
+   "weighted_contribution": {
+    "terrain": 0.0180021257130718,
+    "climate": 0.009215643132228345,
+    "farm": 0.49407047382588126,
+    "power": 0.4787117573288186
+   },
+   "distance": 8.259245249404831,
+   "similarity": 0.0002588542879405205
+  }
+ }
+}

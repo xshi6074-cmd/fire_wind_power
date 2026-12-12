@@ -40,5 +40,12 @@
     "protocol": "Block1 W0–W3",
     "status": "历史记录，未按新门槛重审",
     "record": "pipeline/source_transfer/results/README.md"
+  },
+  {
+    "id": "coldstart_delivery_20261212",
+    "module": "wind",
+    "protocol": "D14/30 H1/4/24 seasonal and Sep-Oct input ablations",
+    "status": "实测汇总与迁移评分更正，覆盖口径逐表说明",
+    "record": "pipeline/single_farm/results/coldstart_delivery_20261212/README.md"
   }
 ]

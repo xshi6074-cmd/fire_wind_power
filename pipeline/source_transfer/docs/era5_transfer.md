@@ -1,3 +1,5 @@
+> 2026-12-12 更正。旧摘要把delta_pct（RMSE增幅）误作收益。[52次原始误差复算](../../single_farm/results/coldstart_delivery_20261212/README.md)为新图表和结论入口，Hill方向已汇总两次运行。
+
 # ERA5 公共 NWP 下的三场迁移矩阵（第一版）
 
 > 日期：2026-12-09 · 目的：在同一 NWP 口径下比较 K/P/LHB 的源场迁移，检验“气候相似 vs 地形相似”

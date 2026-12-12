@@ -1,0 +1,9 @@
+﻿farm,source,target,wind_wasserstein_ms,supported_full_source
+Kelmarsh,winter,spring,1.4641444738003204,False
+Kelmarsh,spring,summer,0.49059631315648944,True
+Kelmarsh,summer,autumn,0.6211442538503165,True
+Kelmarsh,autumn,winter,1.431809197549719,False
+Penmanshiel,winter,spring,3.103778825006578,False
+Penmanshiel,spring,summer,0.09674010597761318,True
+Penmanshiel,summer,autumn,1.2425081494856947,True
+Penmanshiel,autumn,winter,1.8481699998079892,False

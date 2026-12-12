@@ -18,6 +18,7 @@ EXT=Path('/data2/zian/kp_runs/wind-extensions-20261203/code')
 sys.path[:0]=[str(LEGACY),str(EXT)]
 from fm_finetune import configs as C, models
 from fm_finetune.data import WindowMaker, STATIC, STEP_NS
+from fm_finetune.data import daily_run_inits_ns
 from fm_finetune.train import make_batches, set_seed
 from fm_finetune.evaluate import score
 from coldstart import train_lora as trainer
@@ -28,9 +29,17 @@ ROOT=Path(__file__).resolve().parent
 GRID=Path('/data2/zian/kp_runs/wind-extensions-20261203/gefs-grid')
 
 
+class SeasonalWindowMaker(WindowMaker):
+    """Cover the registered 2023 seasons; keep the original +7h issue rule."""
+    def run_inits(self, farm):
+        if farm not in self._runs:
+            self._runs[farm] = daily_run_inits_ns('2022-12-20', '2023-12-31')
+        return self._runs[farm]
+
+
 def keys(farm,start,end,horizon,report=False):
     start,end=pd.Timestamp(start),pd.Timestamp(end)
-    maker=WindowMaker('W_NWP_ERROR',432,144)
+    maker=SeasonalWindowMaker('W_NWP_ERROR',432,144)
     low=start if report else start+pd.Timedelta(days=3)
     high=end-pd.Timedelta(minutes=10*(horizon+1))
     selection_low=high-pd.Timedelta(days=1)
@@ -51,7 +60,7 @@ def keys(farm,start,end,horizon,report=False):
 
 
 def records(items,horizon):
-    maker=WindowMaker('W_NWP_ERROR',432,144)
+    maker=SeasonalWindowMaker('W_NWP_ERROR',432,144)
     return trainer.build_windows(items,horizon,maker)
 
 
@@ -68,7 +77,18 @@ def train_fm(folder,groups,days,horizon,init=None):
         net=PeftModel.from_pretrained(base,str(init),is_trainable=True)
         return net,{'matched_modules':targets,'trainable_params':sum(p.numel() for p in net.parameters() if p.requires_grad)}
     trainer.RUN_ROOT=folder;trainer.attach_lora=attach
-    trainer.train_cell('chronos2',str(days),horizon)
+    # The native trainer constructs its maker internally, so pass the same
+    # seasonal calendar there as used for manifests and inference.
+    from coldstart import arm_blocks
+    original_maker=arm_blocks.make_window_maker
+    def seasonal_maker(wind_arm, cleaning, **kwargs):
+        assert wind_arm is None and cleaning=='original'
+        return SeasonalWindowMaker('W_NWP_ERROR',432,144)
+    arm_blocks.make_window_maker=seasonal_maker
+    try:
+        trainer.train_cell('chronos2',str(days),horizon)
+    finally:
+        arm_blocks.make_window_maker=original_maker
     gc.collect();torch.cuda.empty_cache()
     return adapter
 

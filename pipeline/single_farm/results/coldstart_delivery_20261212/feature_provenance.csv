@@ -1,0 +1,40 @@
+group,feature,source_type,raw_input,formula,caveat
+terrain,elev_mean_m,external_api,Open-Meteo elevation 5x5 grid,mean(elev),"~2 km grid, 25 points, not a full DEM"
+terrain,elev_std_m,external_api,Open-Meteo elevation 5x5 grid,std(elev),same
+terrain,elev_range_m,external_api,Open-Meteo elevation 5x5 grid,max-min,same
+terrain,slope_mean_deg,external_api_derived,elev grid + spacing,mean(atan(|grad z|)),coarse grid; not Copernicus DEM
+terrain,tri_m,external_api_derived,elev grid,mean |dz| neighbors,coarse roughness proxy
+climate,ws_mean,derived_scada,wind_speed_ms,farm mean,2023 Jan-Aug only
+climate,weibull_A,derived_scada,wind_speed_ms,weibull_min.fit,all hours; no seasonal split
+climate,weibull_k,derived_scada,wind_speed_ms,weibull_min.fit,same
+climate,rose,derived_scada,wind_dir_deg,12-sector histogram,turbine-average direction
+climate,ti,derived_scada,wind_speed_ms,std(ws - rolling 3h mean)/mean(ws),high-frequency TI; still includes sub-3h mesoscale
+climate,ti_raw,derived_scada,wind_speed_ms,std(ws)/mean(ws),"legacy; includes diurnal/seasonal, not pure turbulence"
+climate,shear_alpha,era5_derived,"ws10_ms, ws100_ms",mean(log(ws100/ws10)/log(10)),"ERA5 large-scale shear, not hub/nacelle"
+climate,density_kgm3,era5_derived,"pressure_pa, temp_c",mean(p/(R*T)),R=287.05
+climate,diurnal_amp,derived_scada,wind_speed_ms,max-min of hourly climatology,2023 only
+climate,seasonal_amp,derived_scada,wind_speed_ms,max-min of monthly means,2023 only
+climate,ramp_q95,derived_scada,wind_speed_ms,"quantile(|diff 10min|,0.95)",
+climate,ramp_q99,derived_scada,wind_speed_ms,"quantile(|diff 10min|,0.99)",
+climate,ac1,derived_scada,wind_speed_ms,"corr(x_t,x_t-1)",
+climate,ac6,derived_scada,wind_speed_ms,autocorr lag 1h,
+climate,ac144,derived_scada,wind_speed_ms,autocorr lag 24h,
+climate,psd_slope,derived_scada,wind_speed_ms,Welch PSD log-log slope,10min-1h band
+power,cf,derived_scada,p_clean_kw,mean(p)/(n*rated),rated from config
+power,mean_power_kw,derived_scada,p_clean_kw,farm sum mean,
+farm,n_turbines,config,turbine_params.yaml,direct,
+farm,rated_mw,config,turbine_params.yaml,n*rated_power,
+farm,hub_height_m,config,turbine_params.yaml,direct,K has 2 turbines at 68.5m
+farm,rotor_m,config,turbine_params.yaml,direct,
+farm,layout_area_km2,derived_config,layout x/y,2D convex hull area,
+farm,spacing_d,derived_config,layout x/y + rotor,mean nearest-neighbor / D,
+farm,layout_axis_deg,derived_config,layout x/y,PCA principal axis,
+farm,wake_loss,physical_summary,data/physical/_summary.csv,annual mean wake_loss_mean,"from earlier PyWake/FLORIS run, not recomputed"
+terrain,z0_m,osm_derived,OSM landuse/natural 5km,weighted lookup by land-cover fraction,"simple z0 lookup, not site-specific measurement"
+terrain,coast_km,external_geo,Natural Earth 10m coastline,nearest distance to coastline,"10m resolution, local projection"
+terrain,farmland_frac,osm_derived,OSM landuse 5km,area fraction within 5km,OSM completeness varies
+terrain,forest_frac,osm_derived,OSM landuse/natural 5km,area fraction,same
+terrain,grass_frac,osm_derived,OSM landuse/natural 5km,area fraction,same
+terrain,urban_frac,osm_derived,OSM landuse 5km,area fraction,same
+terrain,water_frac,osm_derived,OSM landuse/natural 5km,area fraction,same
+terrain,moor_frac,osm_derived,OSM natural 5km,area fraction,same

@@ -1,3 +1,7 @@
+# 当前结果
+
+93/96管线完成，81组风速与功率。[评分与覆盖](../../results/coldstart_delivery_20261212/README.md)。extract_v3.py默认复算P春秋与时效相关性，demo()导出三天曲线。profile_available.py按每时刻可测机组均值计算季节分布。
+
 # 季节评测与同场跨季迁移
 
 固定墙报组合：Chronos-2 QKVO LoRA预测风速NWP残差，1/4h加中心天气直接修正，24h加中心天气逐步修正。每场独立训练，禁止加载另一场权重。
@@ -15,3 +19,5 @@
 FlyGCL /data2/zian/kp_runs/seasonal-20261211，最多GPU1/4/6三卡。status.json与各任务train_log/head_progress记录进度；pipeline.json存权重与拟合边界，summary.json与points.parquet存评分和同次起报逐点预测。
 
 power_collect.py在CPU接续已完成的风速预测，使用旧逐机分箱中位数＋线性插值拟合功率，严格早于选择段。零样本使用前季曲线；当季冷启动和适配使用目标D内曲线，因此零样本到适配的功率变化同时包含曲线更新。完整机组共同功率mask下计算整场RMSE，记录在power_score.json，不占额外GPU。
+
+2026-12-12收集：已完成51项报告、45项功率、12项前季训练。秋季30项因旧WindowMaker的11月1日天气索引上限失败，实际文件齐备；本轮清单、原生训练工厂及推理统一使用SeasonalWindowMaker至2023年底，不改公共模块或+7h规则。24个旧日期窗口数组一致，12组秋季清单及1572个原生训练窗口通过。原任务按三卡补跑。K春季D30三项因4月27日真实缺测阻塞；P春季6项缺少10号机功率曲线拟合配对，不擅自补曲线或移动选轮。
